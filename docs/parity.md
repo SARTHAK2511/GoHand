@@ -4,7 +4,7 @@
 failure or missing layer. It needs the pinned upstream at `../freehand` (commit `67a9683`, never edited) and `uv`
 (it creates `parity/.venv`). Full details, binary contract and runtime-test plumbing: [parity/README.md](../parity/README.md).
 
-Layers: (1) golden vectors from the Python runtime reproduced by Go tests; (2) 283 differential sessions through both
+Layers: (1) golden vectors from the Python runtime reproduced by Go tests; (2) 375 differential sessions through both
 implementations with a normalised diff; (3) Freehand's own runtime tests against the Go binary.
 Tolerated differences live only in [parity/ALLOWLIST.md](../parity/ALLOWLIST.md). The original design and rules are in
 [design.md](design.md); status in [status.md](status.md).

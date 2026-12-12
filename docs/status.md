@@ -1,20 +1,23 @@
 # Status
 
-This is what I have done so far, and it is all still in progress: the headless runtime path of Freehand is ported
-(`python3 src/agent.py` driven by `run.sh`, pinned at upstream `67a9683`) — the agent loop, the openai-chat, Responses
-and Anthropic providers, auth, the bash tool, compaction, call tracing — and checked against the Python original with
-golden vectors and 283 scripted differential sessions (macOS and Linux).
+I ported Freehand's runtime, pinned at upstream `67a9683`: the headless entry (`python3 src/agent.py` driven by
+`run.sh`), the agent loop with the interactive entry points the terminal and web interfaces use (observer, hooks, inbox,
+`switch_api`, `tools_gate`), the openai-chat, Responses (HTTP and WebSocket steering), Anthropic and Copilot providers,
+auth, the bash tool, compaction and call tracing. It is checked against the Python original with golden vectors and 375
+scripted differential sessions (macOS and Linux). The interactive entry points are driven by `gohand drive <plan.json>`
+in the parity harness; the headless binary never calls them, as in Python.
 
-Still in progress: the Copilot provider (selecting it returns an error for now); the interactive loop pieces
-(observer, hooks, inbox, `switch_api`, `tools_gate`) and WebSocket steering for the Responses provider, whose package
-code (`wsclient` and the others) exists and is covered by golden/unit tests but is not wired into the loop yet; and the
-TUI, web, desktop, ACP and MCP parts. I will keep updating this as they land.
+Freehand's TUI, web, desktop, ACP and MCP interfaces are not ported. `gohand` carries `login`, `logout`, `status`,
+`models`, `trace` and `copilot` subcommands for the parts of Freehand's command line that serve the runtime.
 
 ## Behavioural notes
 - Python raises on integers above 4300 digits and on lone surrogates when writing JSON; Go does not (ALLOWLIST A-004
   and neighbouring rows).
 - TLS error text differs (Python `CERTIFICATE_VERIFY_FAILED` vs Go `x509: ...`), and proxy / localhost exemption
   details differ between the two HTTP stacks.
+- The Copilot bridge is launched like the oracle does it (`python -u -m freehand.copilot_bridge`, inheriting the working
+  directory and environment, copilot.py:102); I kept that for parity and did not harden it. It needs
+  `FREEHAND_COPILOT_PYTHON` to name an interpreter (ALLOWLIST A-C01).
 - Anthropic streaming partial tool JSON follows Python's jiter semantics; the error text for invalid JSON is approximated.
 - Differences in meta (`src_hash`, `version`), traces, UUIDs, timestamps and wall-clock durations are normalised:
   see [parity/ALLOWLIST.md](../parity/ALLOWLIST.md).

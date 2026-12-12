@@ -6,6 +6,9 @@ All notable changes to GoHand are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- The interactive pieces of the agent (observer, hooks, inbox, `switch_api` including Anthropic, tools gate), Responses WebSocket steering, the Copilot provider and its `gohand copilot` commands, `gohand login|logout|status|models|trace`, and `gohand drive <plan.json>` for the parity harness. 375 differential sessions.
+
 ### Changed
 - Docs: replaced the scope page with `docs/status.md` and a Status section in the README: what is done so far and what is still in progress.
 

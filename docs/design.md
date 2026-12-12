@@ -21,7 +21,7 @@ workspace/
 | Item | Decision |
 |---|---|
 | Name | gohand |
-| Target | `freehand/src/freehand/runtime/`, ported 1:1: agent.py, providers.py (Responses incl. SSE + WebSocket steering, Chat Completions incl. vendor quirk tables, Anthropic incl. Vertex/Bedrock/Foundry presets), compaction.py, progress.py, calltrace.py, shellenv.py, auth.py (ChatGPT OAuth PKCE + refresh + Google ADC), wsclient.py, run.sh. Still in progress: copilot.py/copilot_bridge, the interactive loop pieces and WebSocket steering wiring, TUI, web, desktop, ACP, MCP. |
+| Target | `freehand/src/freehand/runtime/`, ported 1:1: agent.py, providers.py (Responses incl. SSE + WebSocket steering, Chat Completions incl. vendor quirk tables, Anthropic incl. Vertex/Bedrock/Foundry presets), compaction.py, progress.py, calltrace.py, shellenv.py, auth.py (ChatGPT OAuth PKCE + refresh + Google ADC), wsclient.py, run.sh. copilot.py with its bridge client, and the interactive loop pieces (observer, hooks, inbox, switch_api, tools gate) are ported too; TUI, web, desktop, ACP and MCP are not. |
 | Benchmark | Terminal-Bench 4 (`terminal-bench/terminal-bench@4.0.0`), via Harbor pinned to **0.22.0** (paper's version). |
 | Model (revised 2026-12-12) | **GLM-5 over an OpenAI-compatible chat endpoint** (the only LLM available to the author). Freehand provider `openai-chat`, `model=zai.glm-5`, base URL and key env var set per run (see `bench/run_tasks.sh`); the key goes as `Authorization: Bearer`, so no custom headers are needed. The paper has **no GLM-5 number**, so accuracy is compared Python-Freehand vs gohand only. |
 | Subset (revised) | **5 tasks** in `bench/tasks.txt` (2 CPU / 4 GB / single container / short). Same 5 for both harnesses → 10 trials total. |

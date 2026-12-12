@@ -23,8 +23,9 @@ Pinned to upstream commit `67a9683`.
 > "Freehand" and "Microsoft" belong to their owners. This is an independent derived work under the MIT license; see
 > [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 >
-> **The port is in progress.** The headless runtime path is done and parity-tested; the rest is still being ported
-> ([Status](#status)). The differential parity run passes on both macOS and Linux (283/283 sessions on each; the one Linux-specific normalisation is
+> **What is ported:** Freehand's runtime (`freehand/runtime/`), including the interactive pieces of the agent
+> (observer, hooks, inbox, `switch_api`, tools gate), WebSocket steering and the Copilot provider ([Status](#status)).
+> The differential parity run passes on both macOS and Linux (375/375 sessions on each; the one Linux-specific normalisation is
 > `x-stainless-runtime-version`, [A-012](parity/ALLOWLIST.md)).
 
 > Alpha. **GoHand has no sandbox**, like Freehand: the model's commands run with your permissions and nothing asks
@@ -79,8 +80,8 @@ presets), ChatGPT OAuth and Google ADC. The session and config format is Freehan
 
 `make parity` runs offline with no API calls and exits 0 only if every layer passes ([docs/parity.md](docs/parity.md)):
 
-1. **Golden vectors.** The real Python functions run on generated inputs and Go reproduces the outputs (343 Go tests).
-2. **Differential sessions.** 283 scripted fake-server sessions run through Python and through GoHand; every artifact
+1. **Golden vectors.** The real Python functions run on generated inputs and Go reproduces the outputs (542 Go tests).
+2. **Differential sessions.** 375 scripted fake-server sessions run through Python and through GoHand; every artifact
    (requests, transcript, state files, logs, exit code) is compared after normalisation.
 3. **Freehand's own runtime tests**, retargeted at the Go binary (68 pass, 47 skipped because they reach into the
    Python process).
@@ -115,20 +116,19 @@ To reproduce: `make bench-oracle`, `make bench-smoke`, `make bench`, `make repor
 
 ## Status
 
-This is what I have done so far, and it is all still in progress: the headless runtime path of Freehand is ported — the
-agent loop, the openai-chat, Responses and Anthropic providers, auth, the bash tool, compaction, call tracing — and
-checked against the Python original with golden vectors and 283 scripted differential sessions (macOS and Linux).
+I ported Freehand's runtime: the agent loop with its interactive entry points (observer, hooks, inbox, `switch_api`,
+tools gate), the openai-chat, Responses (HTTP and WebSocket steering), Anthropic and Copilot providers, auth, the bash
+tool, compaction and call tracing, pinned at upstream `67a9683`. I checked it against the Python original with golden vectors and 375 scripted differential sessions (macOS and Linux).
 
-Still in progress: the Copilot provider; the interactive loop pieces (observer, hooks, inbox, `switch_api`, tools gate)
-and WebSocket steering for the Responses provider, whose package code exists but is not wired into the loop yet; and
-the TUI, web, desktop, ACP and MCP parts. I will keep updating this as they land.
+Freehand's TUI, web, desktop, ACP and MCP interfaces sit on top of that runtime and I have not ported them; I use them
+from Freehand itself. `gohand` has `login`, `logout`, `status`, `models`, `trace`, `copilot` and `drive` subcommands for
+the parts of Freehand's command line that serve the runtime.
 
 - [x] Agent loop, state files, `run.sh` contract
 - [x] openai-chat, Responses and Anthropic providers (Vertex, Bedrock, Foundry presets)
 - [x] Auth (ChatGPT OAuth, Google ADC), bash tool, compaction, call tracing
-- [ ] Copilot provider
-- [ ] Observer, hooks, inbox, `switch_api`, tools gate, Responses WebSocket steering (package code exists, not wired in)
-- [ ] TUI, web, desktop, ACP, MCP
+- [x] Copilot provider
+- [x] Observer, hooks, inbox, `switch_api`, tools gate, Responses WebSocket steering
 - [ ] Full Terminal-Bench 2.0 results (next)
 
 Behavioural notes and what has been run live are in [docs/status.md](docs/status.md) and
@@ -139,7 +139,7 @@ Behavioural notes and what has been run live are in [docs/status.md](docs/status
 | | Python Freehand | GoHand |
 |---|---|---|
 | Runtime | Python 3.10+ and dependencies | one static Go binary, standard library only |
-| Surface | CLI, TUI, web, desktop, ACP, MCP | headless runtime path so far; the rest in progress |
+| Surface | CLI, TUI, web, desktop, ACP, MCP | the runtime and its command line; no TUI, web, desktop, ACP or MCP |
 | Idle memory / startup (host macOS) | 37.1 MiB / 322 ms | 8.0 MiB / 91 ms |
 | Behaviour | the oracle | verified against it ([parity](#how-parity-is-verified)) |
 
@@ -151,13 +151,14 @@ example inside evaluation containers.
 **What is GoHand?** An unofficial Go port of the headless runtime of Microsoft Freehand, an LLM coding agent harness
 that gives a model one `bash` tool and control of its own context.
 
-**Is there a Go version of Microsoft Freehand?** This one, with the headless runtime path done so far and the rest in progress. It is community-made
+**Is there a Go version of Microsoft Freehand?** This one, which ports the runtime. It is community-made
 and not endorsed by Microsoft.
 
-**Is GoHand a complete port of Freehand?** Not yet. The headless runtime path is done; the Copilot provider, the
-interactive loop pieces and the TUI, web, desktop, ACP and MCP parts are still in progress ([Status](#status)).
+**Is GoHand a complete port of Freehand?** It ports the runtime (`freehand/runtime/`), including the Copilot provider,
+the interactive loop pieces and WebSocket steering. The TUI, web, desktop, ACP and MCP interfaces are not ported
+([Status](#status)).
 
-**How do you know a Go port behaves like the Python original?** Golden vectors, 283 differential sessions and
+**How do you know a Go port behaves like the Python original?** Golden vectors, 375 differential sessions and
 Freehand's own runtime tests, with every tolerated difference listed in [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
 The differential sessions pass on macOS and on Linux (a GitHub Actions run on ubuntu).
 
@@ -184,7 +185,7 @@ docs/           index.md; design, status, parity, benchmarks, results
 ## Documentation
 
 - [docs/index.md](docs/index.md) - Documentation index
-- [docs/status.md](docs/status.md) - What is done, what is in progress, behavioural notes
+- [docs/status.md](docs/status.md) - What is ported, what has been run, behavioural notes
 - [docs/parity.md](docs/parity.md) - How the verifier works
 - [docs/design.md](docs/design.md) - Design decisions
 - [docs/benchmarks.md](docs/benchmarks.md) - Running the benchmarks with Harbor

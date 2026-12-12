@@ -8,6 +8,8 @@ import (
 	"path/filepath"
 	"runtime/debug"
 	"syscall"
+
+	"github.com/SARTHAK2511/GoHand/internal/providers/copilot"
 )
 
 // SessionDir is H: $FREEHAND_SESSION (default /freehand), normalised like pathlib.Path.
@@ -21,6 +23,7 @@ func SessionDir() string {
 
 // Main is agent.main(): the process exit code.
 func Main() int {
+	defer copilot.CloseAll() // the bridge's atexit hook
 	agent, err := NewAgent(SessionDir())
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Traceback (most recent call last):\n"+err.Error())
@@ -32,6 +35,7 @@ func Main() int {
 	go func() {
 		<-sig
 		agent.KillProc()
+		copilot.CloseAll()
 		os.Exit(agent.crash("KeyboardInterrupt"))
 	}()
 	return agent.main()

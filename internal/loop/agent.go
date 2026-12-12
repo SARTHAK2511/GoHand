@@ -801,6 +801,9 @@ func planSigns(cfg *jsonx.Object) bool {
 
 // credentials is the secret for the next call and which credential it is.
 func (a *Agent) credentials(force bool) (string, string, error) {
+	if a.provider.Name() == COPILOT {
+		return "", "copilot", nil
+	}
 	mode := "auto"
 	if v := get(a.cfg, "auth"); truthy(v) {
 		mode = str(v)
@@ -1023,6 +1026,8 @@ func (a *Agent) FailureText(exc *ModelError) string {
 	switch {
 	case status == 0:
 		return "No answer from " + host + retried + ": " + detail
+	case status == 401 && a.provider.Name() == COPILOT:
+		return "GitHub Copilot sign-in was not accepted. Run `freehand login copilot` to sign in again."
 	case status == 401:
 		if !chatgpt && env == "" {
 			return host + " asked for an API key and none was sent (HTTP 401): " + detail + " Name the variable that " +

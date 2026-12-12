@@ -25,7 +25,8 @@ Pinned to upstream commit `67a9683`.
 >
 > **It is a parity-verified port of the headless runtime path, not a complete 1:1 port of Freehand.** The TUI, web UI,
 > desktop app, ACP, MCP and the Copilot provider are out of scope ([docs/scope.md](docs/scope.md)). The differential
-> parity run on Linux is still being verified, so no Linux parity is claimed yet; the checks so far ran on macOS.
+> parity run passes on both macOS and Linux (283/283 sessions on each; the one Linux-specific normalisation is
+> `x-stainless-runtime-version`, [A-012](parity/ALLOWLIST.md)).
 
 > Alpha. **GoHand has no sandbox**, like Freehand: the model's commands run with your permissions and nothing asks
 > first. Use a container or VM for code you do not trust.
@@ -121,8 +122,7 @@ Responses) are ported at package level but are not reachable from the headless e
 
 Known differences: Python raises on ints over 4300 digits and on lone surrogates; TLS error text; proxy and localhost
 exemption details; approximated invalid-JSON error text for Anthropic partial tool JSON. The limits of the
-verification are that it used offline fakes, only `openai-chat` ran against a real endpoint, and Linux differential
-parity is not yet verified. All of it is in [docs/scope.md](docs/scope.md) and [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
+verification are that it used offline fakes and only `openai-chat` ran against a real endpoint. All of it is in [docs/scope.md](docs/scope.md) and [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
 
 ## Comparison with Python Freehand
 
@@ -149,7 +149,7 @@ scope ([scope](docs/scope.md)).
 
 **How do you know a Go port behaves like the Python original?** Golden vectors, 283 differential sessions and
 Freehand's own runtime tests, with every tolerated difference listed in [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
-Linux differential parity is still being verified.
+The differential sessions pass on macOS and on Linux (a GitHub Actions run on ubuntu).
 
 **How do I run Terminal-Bench with Harbor and GoHand?** Use the Harbor adapter in `bench/`; see
 [docs/benchmarks.md](docs/benchmarks.md).

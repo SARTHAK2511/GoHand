@@ -89,6 +89,8 @@ def collect(s: Session, cap: dict) -> dict[str, str]:
     out: dict[str, str] = {"exit_code": str(cap["rc"]) + "\n"}
     for i, rq in enumerate(cap["requests"]):
         hdr = {k.lower(): v for k, v in rq["headers"].items() if k.lower() != "user-agent"}
+        if re.fullmatch(r"\d+\.\d+\.\d+", hdr.get("x-stainless-runtime-version", "")):
+            hdr["x-stainless-runtime-version"] = "<py-version>"  # A-012
         out[f"http/{i:03d}.json"] = json.dumps({"path": rq["path"], "headers": dict(sorted(hdr.items())),
                                                  "body": rq["body"]}, indent=1, ensure_ascii=False) + "\n"
     for rel in ("transcript.json", ".state/meta.json", "log/result.md", "log/journal.jsonl", "log/stderr.log",

@@ -35,6 +35,9 @@ class Session:
     setup: Callable[[Path, Path], None] | None = None
     expect_rc: int | None = None
     doc: str = ""
+    # Interactive session: a plan of Agent entry-point calls (observer, hooks, inbox, switch_api, ...) run by
+    # drive.py (Python) and `gohand drive` (Go) instead of the headless run; see README.md. Writes log/drive.json.
+    drive: list | None = None
 
 
 # ---- running one side ------------------------------------------------------------------------------------------ #
@@ -63,7 +66,15 @@ def run_side(s: Session, root: Path, impl: str, go_bin: str | None, timeout: int
             s.setup(h, work)
         home = root / "freehand-home"
         env = _env(h, home, s.env)
-        if impl == "python":
+        if s.drive is not None:
+            plan = root / "drive_plan.json"
+            plan.write_text(json.dumps({"ops": s.drive}))
+            runner = [str(common.VENV_PY), str(Path(__file__).resolve().parent / "drive.py")] if impl == "python" \
+                else [str(go_bin), "drive"]
+            cmd = ["bash", "-c", 'cd "$FREEHAND_SESSION" || exit 2; mkdir -p log .state; exec "$@" "$DRIVE_PLAN" 2>> log/stderr.log',
+                   "drive"] + runner
+            env["DRIVE_PLAN"] = str(plan)
+        elif impl == "python":
             cmd = ["bash", str(h / "src" / "run.sh")]
         else:
             # run.sh, minus python: cd to the session, make log/.state, send stderr to log/stderr.log.
@@ -94,7 +105,7 @@ def collect(s: Session, cap: dict) -> dict[str, str]:
         out[f"http/{i:03d}.json"] = json.dumps({"path": rq["path"], "headers": dict(sorted(hdr.items())),
                                                  "body": rq["body"]}, indent=1, ensure_ascii=False) + "\n"
     for rel in ("transcript.json", ".state/meta.json", "log/result.md", "log/journal.jsonl", "log/stderr.log",
-                ".state/last_error.txt"):
+                "log/drive.json", ".state/last_error.txt"):
         p = h / rel
         if p.exists():
             out[rel] = _read(p)

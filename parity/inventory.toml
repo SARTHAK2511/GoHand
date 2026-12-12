@@ -2,7 +2,7 @@
 # Each entry: go = "internal/pkg.Type.Method" [wire = "loop"], or pending/unported = "reason" (both fail P1).
 
 ["agent.py::_per_million"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.pm"
 
 ["agent.py::cached_pricing"]
 go = "internal/loop.cachedPricing"
@@ -29,7 +29,7 @@ go = "internal/loop.readJSON"
 go = "internal/loop.writeJSON"
 
 ["agent.py::src_hash"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.srcHash"
 
 ["agent.py::image_part"]
 go = "internal/loop.ImagePart"
@@ -68,7 +68,7 @@ go = "internal/loop.devMessage"
 go = "internal/loop.userMessage"
 
 ["agent.py::truncate_middle"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/bashtool.TruncateMiddle"
 
 ["agent.py::ModelError"]
 go = "internal/loop.ModelError"
@@ -98,10 +98,10 @@ go = "internal/loop.innermost"
 go = "internal/loop.RetryDelay"
 
 ["agent.py::connection_failure"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.netError.connectionFailure"
 
 ["agent.py::network_error"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.netError.networkError"
 
 ["agent.py::Cancelled"]
 go = "internal/loop.Cancelled"
@@ -125,7 +125,8 @@ go = "internal/loop.Agent.tools"
 go = "internal/loop.Agent.log"
 
 ["agent.py::Agent.observe"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.observe"
+wire = "loop"
 
 ["agent.py::Agent.reset_cancel"]
 go = "internal/loop.Agent.resetCancel"
@@ -143,19 +144,24 @@ go = "internal/loop.Agent.checkCancel"
 go = "internal/loop.Agent.sleep"
 
 ["agent.py::Agent.queue_message"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.QueueMessage"
+wire = "loop"
 
 ["agent.py::Agent.steered"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.steered"
+wire = "loop"
 
 ["agent.py::Agent.unqueue"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.Unqueue"
+wire = "loop"
 
 ["agent.py::Agent.take_pending"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.takePending"
+wire = "loop"
 
 ["agent.py::Agent.take_inbox"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.TakeInbox"
+wire = "loop"
 
 ["agent.py::Agent._on_stream"]
 go = "internal/loop.Agent.onStream"
@@ -170,7 +176,8 @@ go = "internal/loop.Agent.loadConfig"
 go = "internal/loop.Agent.loadPrompt"
 
 ["agent.py::Agent.switch_api"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.SwitchAPI"
+wire = "loop"
 
 ["agent.py::Agent.append_note"]
 go = "internal/loop.Agent.appendNote"
@@ -191,7 +198,8 @@ go = "internal/loop.Agent.saveTranscript"
 go = "internal/loop.Agent.loadTranscriptIfEdited"
 
 ["agent.py::Agent.sync"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.Sync"
+wire = "loop"
 
 ["agent.py::Agent.save_meta"]
 go = "internal/loop.Agent.saveMeta"
@@ -248,7 +256,8 @@ go = "internal/loop.Agent.outPath"
 go = "internal/loop.Agent.toolBash"
 
 ["agent.py::Agent._session_lock"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.sessionLock"
+wire = "loop"
 
 ["agent.py::Agent.status_line"]
 go = "internal/loop.Agent.StatusLine"
@@ -263,13 +272,16 @@ go = "internal/loop.Agent.start"
 go = "internal/loop.Agent.Run"
 
 ["agent.py::Agent.add_user_context"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.AddUserContext"
+wire = "loop"
 
 ["agent.py::Agent.submit"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.Submit"
+wire = "loop"
 
 ["agent.py::Agent.interrupted"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Agent.Interrupted"
+wire = "loop"
 
 ["agent.py::Agent.run_turn"]
 go = "internal/loop.Agent.runTurn"

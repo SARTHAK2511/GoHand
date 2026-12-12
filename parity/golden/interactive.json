@@ -1,0 +1,3237 @@
+{
+ "package": "interactive",
+ "upstream": "67a968330f376e5b3791e2778caf27cd908c5781",
+ "cases": [
+  {
+   "fn": "per_million",
+   "name": "pm0",
+   "args": [
+    8,
+    0.4,
+    10,
+    40
+   ],
+   "want": {
+    "input": 8e-06,
+    "cached_input": 4.0000000000000003e-07,
+    "cache_write": 1e-05,
+    "output": 4e-05
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm1",
+   "args": [
+    0.1,
+    0.01,
+    0.125,
+    0.5
+   ],
+   "want": {
+    "input": 1.0000000000000001e-07,
+    "cached_input": 1e-08,
+    "cache_write": 1.25e-07,
+    "output": 5e-07
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm2",
+   "args": [
+    1.25,
+    0.125,
+    1.25,
+    10
+   ],
+   "want": {
+    "input": 1.25e-06,
+    "cached_input": 1.25e-07,
+    "cache_write": 1.25e-06,
+    "output": 1e-05
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm3",
+   "args": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "want": {
+    "input": 0.0,
+    "cached_input": 0.0,
+    "cache_write": 0.0,
+    "output": 0.0
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm4",
+   "args": [
+    3,
+    0.3,
+    3.75,
+    15
+   ],
+   "want": {
+    "input": 3e-06,
+    "cached_input": 3e-07,
+    "cache_write": 3.75e-06,
+    "output": 1.5e-05
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm5",
+   "args": [
+    2.5,
+    0.25,
+    2.5,
+    7.5
+   ],
+   "want": {
+    "input": 2.5e-06,
+    "cached_input": 2.5e-07,
+    "cache_write": 2.5e-06,
+    "output": 7.5e-06
+   }
+  },
+  {
+   "fn": "per_million",
+   "name": "pm6",
+   "args": [
+    0.001,
+    1000.0,
+    1000000000.0,
+    3.3333
+   ],
+   "want": {
+    "input": 1e-09,
+    "cached_input": 0.001,
+    "cache_write": 1000.0,
+    "output": 3.3333e-06
+   }
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree0",
+   "args": [
+    []
+   ],
+   "want": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree1",
+   "args": [
+    [
+     [
+      "a.txt",
+      "A"
+     ]
+    ]
+   ],
+   "want": "e0cb5fd4c73e984e64f7113a507b9196a0ce75c14913266be1ca341208859bd4"
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree2",
+   "args": [
+    [
+     [
+      "a/b.txt",
+      "inner"
+     ],
+     [
+      "a.txt",
+      "outer"
+     ],
+     [
+      "a-b",
+      "dash"
+     ],
+     [
+      "a0",
+      "zero"
+     ]
+    ]
+   ],
+   "want": "0791daf7731081f8e5911a8a46fc6d89943e121de8cffb42114d336f77a9f546"
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree3",
+   "args": [
+    [
+     [
+      "__pycache__/x.pyc",
+      "skip"
+     ],
+     [
+      "m.py",
+      "code"
+     ],
+     [
+      "pkg/__pycache__/y.pyc",
+      "skip2"
+     ],
+     [
+      "pkg/__init__.py",
+      ""
+     ]
+    ]
+   ],
+   "want": "b6c41bcf0e7f9c578fc566821a46abf5b3c456761838e6f12fdfab777476aef6"
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree4",
+   "args": [
+    [
+     [
+      "\u00e9.txt",
+      "uni"
+     ],
+     [
+      "z/\u00e9/\u00fc.txt",
+      "deep"
+     ],
+     [
+      "Zed",
+      "upper"
+     ],
+     [
+      "Yed",
+      "lower2"
+     ]
+    ]
+   ],
+   "want": "9cf5569c4f52b109a2efd6d2f8bbf6c28eb02a990802e6ef9a2ea116ced56f1c"
+  },
+  {
+   "fn": "src_hash",
+   "name": "tree5",
+   "args": [
+    [
+     [
+      "x\ny",
+      "newline in name"
+     ],
+     [
+      "sp ace",
+      "s"
+     ],
+     [
+      "a/b/c/d/e.txt",
+      "deep"
+     ]
+    ]
+   ],
+   "want": "2689df456104ad724b0ad2e153e860a9870005f6f6f195f60c663d9b7a29b363"
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg0/pre_bash",
+   "args": [
+    "",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg0/post_bash",
+   "args": [
+    "",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg0/post_turn",
+   "args": [
+    "",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg0/on_session_start",
+   "args": [
+    "",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg0/other",
+   "args": [
+    "",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg1/pre_bash",
+   "args": [
+    "{not json",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg1/post_bash",
+   "args": [
+    "{not json",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg1/post_turn",
+   "args": [
+    "{not json",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg1/on_session_start",
+   "args": [
+    "{not json",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg1/other",
+   "args": [
+    "{not json",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg2/pre_bash",
+   "args": [
+    "[]",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg2/post_bash",
+   "args": [
+    "[]",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg2/post_turn",
+   "args": [
+    "[]",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg2/on_session_start",
+   "args": [
+    "[]",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg2/other",
+   "args": [
+    "[]",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg3/pre_bash",
+   "args": [
+    "{\"hooks\": 5}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg3/post_bash",
+   "args": [
+    "{\"hooks\": 5}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg3/post_turn",
+   "args": [
+    "{\"hooks\": 5}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg3/on_session_start",
+   "args": [
+    "{\"hooks\": 5}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg3/other",
+   "args": [
+    "{\"hooks\": 5}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg4/pre_bash",
+   "args": [
+    "{\"hooks\": [\"x\"]}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg4/post_bash",
+   "args": [
+    "{\"hooks\": [\"x\"]}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg4/post_turn",
+   "args": [
+    "{\"hooks\": [\"x\"]}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg4/on_session_start",
+   "args": [
+    "{\"hooks\": [\"x\"]}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg4/other",
+   "args": [
+    "{\"hooks\": [\"x\"]}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg5/pre_bash",
+   "args": [
+    "{\"hooks\": {}}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg5/post_bash",
+   "args": [
+    "{\"hooks\": {}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg5/post_turn",
+   "args": [
+    "{\"hooks\": {}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg5/on_session_start",
+   "args": [
+    "{\"hooks\": {}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg5/other",
+   "args": [
+    "{\"hooks\": {}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg6/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": \"  echo a  \"}}",
+    "pre_bash"
+   ],
+   "want": [
+    [
+     "echo a",
+     15.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg6/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": \"  echo a  \"}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg6/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": \"  echo a  \"}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg6/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": \"  echo a  \"}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg6/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": \"  echo a  \"}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg7/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"a\", \"  \", \"b \", 3, null, {\"command\": \"c\"}, {\"command\": \" d \", \"timeout_s\": 3}]}}",
+    "pre_bash"
+   ],
+   "want": [
+    [
+     "a",
+     15.0
+    ],
+    [
+     "b",
+     15.0
+    ],
+    [
+     "c",
+     15.0
+    ],
+    [
+     "d",
+     3.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg7/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"a\", \"  \", \"b \", 3, null, {\"command\": \"c\"}, {\"command\": \" d \", \"timeout_s\": 3}]}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg7/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"a\", \"  \", \"b \", 3, null, {\"command\": \"c\"}, {\"command\": \" d \", \"timeout_s\": 3}]}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg7/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"a\", \"  \", \"b \", 3, null, {\"command\": \"c\"}, {\"command\": \" d \", \"timeout_s\": 3}]}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg7/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"a\", \"  \", \"b \", 3, null, {\"command\": \"c\"}, {\"command\": \" d \", \"timeout_s\": 3}]}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg8/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": {\"command\": \"single\", \"timeout_s\": 0.2}}}",
+    "pre_bash"
+   ],
+   "want": [
+    [
+     "single",
+     1.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg8/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": {\"command\": \"single\", \"timeout_s\": 0.2}}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg8/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": {\"command\": \"single\", \"timeout_s\": 0.2}}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg8/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": {\"command\": \"single\", \"timeout_s\": 0.2}}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg8/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": {\"command\": \"single\", \"timeout_s\": 0.2}}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg9/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"t\", \"timeout_s\": \"5\"}, {\"command\": \"t\", \"timeout_s\": \"x\"}, {\"command\": \"t\", \"timeout_s\": null}, {\"command\": \"t\", \"timeout_s\": true}, {\"command\": \"t\", \"timeout_s\": 1000}, {\"command\": \"t\", \"timeout_s\": -4}, {\"command\": \"t\", \"timeout_s\": [1]}, {\"command\": \"t\", \"timeout_s\": 1e400}, {\"command\": \"t\", \"timeout_s\": \"nan\"}, {\"command\": \"t\", \"timeout_s\": \"inf\"}, {\"command\": 7}, {\"nocommand\": 1}]}}",
+    "pre_bash"
+   ],
+   "want": [
+    [
+     "t",
+     5.0
+    ],
+    [
+     "t",
+     15.0
+    ],
+    [
+     "t",
+     15.0
+    ],
+    [
+     "t",
+     1.0
+    ],
+    [
+     "t",
+     120.0
+    ],
+    [
+     "t",
+     1.0
+    ],
+    [
+     "t",
+     15.0
+    ],
+    [
+     "t",
+     120.0
+    ],
+    [
+     "t",
+     1.0
+    ],
+    [
+     "t",
+     120.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg9/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"t\", \"timeout_s\": \"5\"}, {\"command\": \"t\", \"timeout_s\": \"x\"}, {\"command\": \"t\", \"timeout_s\": null}, {\"command\": \"t\", \"timeout_s\": true}, {\"command\": \"t\", \"timeout_s\": 1000}, {\"command\": \"t\", \"timeout_s\": -4}, {\"command\": \"t\", \"timeout_s\": [1]}, {\"command\": \"t\", \"timeout_s\": 1e400}, {\"command\": \"t\", \"timeout_s\": \"nan\"}, {\"command\": \"t\", \"timeout_s\": \"inf\"}, {\"command\": 7}, {\"nocommand\": 1}]}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg9/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"t\", \"timeout_s\": \"5\"}, {\"command\": \"t\", \"timeout_s\": \"x\"}, {\"command\": \"t\", \"timeout_s\": null}, {\"command\": \"t\", \"timeout_s\": true}, {\"command\": \"t\", \"timeout_s\": 1000}, {\"command\": \"t\", \"timeout_s\": -4}, {\"command\": \"t\", \"timeout_s\": [1]}, {\"command\": \"t\", \"timeout_s\": 1e400}, {\"command\": \"t\", \"timeout_s\": \"nan\"}, {\"command\": \"t\", \"timeout_s\": \"inf\"}, {\"command\": 7}, {\"nocommand\": 1}]}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg9/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"t\", \"timeout_s\": \"5\"}, {\"command\": \"t\", \"timeout_s\": \"x\"}, {\"command\": \"t\", \"timeout_s\": null}, {\"command\": \"t\", \"timeout_s\": true}, {\"command\": \"t\", \"timeout_s\": 1000}, {\"command\": \"t\", \"timeout_s\": -4}, {\"command\": \"t\", \"timeout_s\": [1]}, {\"command\": \"t\", \"timeout_s\": 1e400}, {\"command\": \"t\", \"timeout_s\": \"nan\"}, {\"command\": \"t\", \"timeout_s\": \"inf\"}, {\"command\": 7}, {\"nocommand\": 1}]}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg9/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"t\", \"timeout_s\": \"5\"}, {\"command\": \"t\", \"timeout_s\": \"x\"}, {\"command\": \"t\", \"timeout_s\": null}, {\"command\": \"t\", \"timeout_s\": true}, {\"command\": \"t\", \"timeout_s\": 1000}, {\"command\": \"t\", \"timeout_s\": -4}, {\"command\": \"t\", \"timeout_s\": [1]}, {\"command\": \"t\", \"timeout_s\": 1e400}, {\"command\": \"t\", \"timeout_s\": \"nan\"}, {\"command\": \"t\", \"timeout_s\": \"inf\"}, {\"command\": 7}, {\"nocommand\": 1}]}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg10/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": 5}}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg10/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": 5}}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg10/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": 5}}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg10/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": 5}}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg10/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": 5}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg11/pre_bash",
+   "args": [
+    "{\"hooks\": {\"post_bash\": [\"p\"], \"post_turn\": \"q\", \"on_session_start\": {\"command\": \"s\"}}, \"compaction\": {\"enabled\": true}}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg11/post_bash",
+   "args": [
+    "{\"hooks\": {\"post_bash\": [\"p\"], \"post_turn\": \"q\", \"on_session_start\": {\"command\": \"s\"}}, \"compaction\": {\"enabled\": true}}",
+    "post_bash"
+   ],
+   "want": [
+    [
+     "p",
+     15.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg11/post_turn",
+   "args": [
+    "{\"hooks\": {\"post_bash\": [\"p\"], \"post_turn\": \"q\", \"on_session_start\": {\"command\": \"s\"}}, \"compaction\": {\"enabled\": true}}",
+    "post_turn"
+   ],
+   "want": [
+    [
+     "q",
+     15.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg11/on_session_start",
+   "args": [
+    "{\"hooks\": {\"post_bash\": [\"p\"], \"post_turn\": \"q\", \"on_session_start\": {\"command\": \"s\"}}, \"compaction\": {\"enabled\": true}}",
+    "on_session_start"
+   ],
+   "want": [
+    [
+     "s",
+     15.0
+    ]
+   ]
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg11/other",
+   "args": [
+    "{\"hooks\": {\"post_bash\": [\"p\"], \"post_turn\": \"q\", \"on_session_start\": {\"command\": \"s\"}}, \"compaction\": {\"enabled\": true}}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg12/pre_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"kept?\"]}, \"compaction\": 5}",
+    "pre_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg12/post_bash",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"kept?\"]}, \"compaction\": 5}",
+    "post_bash"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg12/post_turn",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"kept?\"]}, \"compaction\": 5}",
+    "post_turn"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg12/on_session_start",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"kept?\"]}, \"compaction\": 5}",
+    "on_session_start"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_configured",
+   "name": "cfg12/other",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [\"kept?\"]}, \"compaction\": 5}",
+    "other"
+   ],
+   "want": []
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run0/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"pre_bash\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run0/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"pre_bash\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run0/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"post_turn\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run0/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"post_turn\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run1/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "err text",
+    "stdin": "{\"event\": \"pre_bash\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run1/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "err text",
+    "stdin": "{\"event\": \"pre_bash\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run1/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "err text",
+    "stdin": "{\"event\": \"post_turn\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run1/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; echo \\\"err text\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "err text",
+    "stdin": "{\"event\": \"post_turn\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run2/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "out text",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run2/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "out text",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run2/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "out text",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run2/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"out text\\\"; exit 2\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "out text",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run3/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 5\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook exited with status 5",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run3/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 5\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook exited with status 5",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run3/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 5\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook exited with status 5",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run3/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 5\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook exited with status 5",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run4/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"pre_bash\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run4/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"pre_bash\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run4/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"post_turn\", \"command\": \"ls \u00e9\", \"n\": 1}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run4/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"cat > stdin.json; exit 0\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": null,
+    "stdin": "{\"event\": \"post_turn\"}\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run5/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "padded",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run5/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "padded",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run5/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "padded",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run5/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\\"  padded  \\\" >&2; echo out; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "padded",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run6/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run6/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run6/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run6/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"python3 -c \\\"print('x'*3000)\\\" >&2; exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run7/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook exited with status -9",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run7/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook exited with status -9",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run7/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook exited with status -9",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run7/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"kill -9 $$\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook exited with status -9",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run8/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook timed out after 1s",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run8/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook timed out after 1s",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run8/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "hook timed out after 1s",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run8/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"sleep 5\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "hook timed out after 1s",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run9/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo ok\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo ok\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run9/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo ok\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo ok\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run9/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo ok\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo ok\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run9/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo ok\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo ok\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run10/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run10/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 1\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run10/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run10/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"exit 1\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"exit 1\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run11/pre_bash/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "\u00e9 \u2713",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run11/pre_bash/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {},
+    true
+   ],
+   "want": {
+    "result": "\u00e9 \u2713",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run11/post_turn/2",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {
+     "command": "ls \u00e9",
+     "n": 1
+    },
+    true
+   ],
+   "want": {
+    "result": "\u00e9 \u2713",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "run11/post_turn/0",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}], \"post_turn\": [{\"command\": \"echo \\u00e9 \\u2713 >&2; exit 4\", \"timeout_s\": 1}]}}",
+    "post_turn",
+    {},
+    true
+   ],
+   "want": {
+    "result": "\u00e9 \u2713",
+    "stdin": null
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "two/True",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo one >> trail\", \"timeout_s\": 1}, {\"command\": \"echo two >&2; exit 3\", \"timeout_s\": 1}, {\"command\": \"echo three >> trail\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "x"
+    },
+    true
+   ],
+   "want": {
+    "result": "two",
+    "stdin": null,
+    "trail": "one\n"
+   }
+  },
+  {
+   "fn": "hooks_run_event",
+   "name": "two/False",
+   "args": [
+    "{\"hooks\": {\"pre_bash\": [{\"command\": \"echo one >> trail\", \"timeout_s\": 1}, {\"command\": \"echo two >&2; exit 3\", \"timeout_s\": 1}, {\"command\": \"echo three >> trail\", \"timeout_s\": 1}]}}",
+    "pre_bash",
+    {
+     "command": "x"
+    },
+    false
+   ],
+   "want": {
+    "result": null,
+    "stdin": null,
+    "trail": "one\nthree\n"
+   }
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/openai-responses/openai-chat",
+   "args": [
+    [],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/openai-responses/openai-responses",
+   "args": [
+    [],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/openai-responses/bogus",
+   "args": [
+    [],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/bogus/openai-chat",
+   "args": [
+    [],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/openai-chat/openai-responses",
+   "args": [
+    [],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/openai-chat/openai-chat",
+   "args": [
+    [],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv0/chat-roundtrip",
+   "args": [
+    [],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/openai-responses/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": "hi"
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/openai-responses/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/openai-responses/bogus",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/bogus/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/openai-chat/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/openai-chat/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv1/chat-roundtrip",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": "hi"
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/openai-responses/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": "hi"
+    },
+    {
+     "role": "assistant",
+     "content": "yo",
+     "tool_calls": [
+      {
+       "id": "c1",
+       "type": "function",
+       "function": {
+        "name": "bash",
+        "arguments": "{\"command\": \"ls\"}"
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "tool_call_id": "c1",
+     "content": "a\nb\n[exit 0, 0.0s]"
+    },
+    {
+     "role": "assistant",
+     "content": "done"
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/openai-responses/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    },
+    {
+     "type": "reasoning",
+     "id": "r1",
+     "summary": [],
+     "encrypted_content": "e"
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "yo"
+      }
+     ]
+    },
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c1",
+     "output": "a\nb\n[exit 0, 0.0s]"
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/openai-responses/bogus",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/bogus/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/openai-chat/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "yo"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/openai-chat/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "hi"
+       }
+      ]
+     },
+     {
+      "type": "reasoning",
+      "id": "r1",
+      "summary": [],
+      "encrypted_content": "e"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "yo"
+       }
+      ]
+     },
+     {
+      "type": "function_call",
+      "call_id": "c1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}"
+     },
+     {
+      "type": "function_call_output",
+      "call_id": "c1",
+      "output": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "done"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    },
+    {
+     "type": "reasoning",
+     "id": "r1",
+     "summary": [],
+     "encrypted_content": "e"
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "yo"
+      }
+     ]
+    },
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c1",
+     "output": "a\nb\n[exit 0, 0.0s]"
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv2/chat-roundtrip",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": "hi"
+     },
+     {
+      "role": "assistant",
+      "content": "yo",
+      "tool_calls": [
+       {
+        "id": "c1",
+        "type": "function",
+        "function": {
+         "name": "bash",
+         "arguments": "{\"command\": \"ls\"}"
+        }
+       }
+      ]
+     },
+     {
+      "role": "tool",
+      "tool_call_id": "c1",
+      "content": "a\nb\n[exit 0, 0.0s]"
+     },
+     {
+      "role": "assistant",
+      "content": "done"
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "hi"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "yo"
+      }
+     ]
+    },
+    {
+     "type": "function_call",
+     "call_id": "c1",
+     "name": "bash",
+     "arguments": "{\"command\": \"ls\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "c1",
+     "output": "a\nb\n[exit 0, 0.0s]"
+    },
+    {
+     "type": "message",
+     "role": "assistant",
+     "content": [
+      {
+       "type": "output_text",
+       "text": "done"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/openai-responses/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": "[harness] note"
+    },
+    {
+     "role": "user",
+     "content": "x"
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/openai-responses/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "[harness] note"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/openai-responses/bogus",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/bogus/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/openai-chat/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "[harness] note"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/openai-chat/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "developer",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "[harness] note"
+       }
+      ]
+     },
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "[harness] note"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv3/chat-roundtrip",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": "[harness] note"
+     },
+     {
+      "role": "user",
+      "content": "x"
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "[harness] note"
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "x"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/openai-responses/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "look"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/png;base64,AAAA"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/openai-responses/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "look"
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,AAAA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/openai-responses/bogus",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/bogus/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/openai-chat/openai-responses",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "look"
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,AAAA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/openai-chat/openai-chat",
+   "args": [
+    [
+     {
+      "type": "message",
+      "role": "user",
+      "content": [
+       {
+        "type": "input_text",
+        "text": "look"
+       },
+       {
+        "type": "input_image",
+        "image_url": "data:image/png;base64,AAAA"
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "look"
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,AAAA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv4/chat-roundtrip",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "look"
+       },
+       {
+        "type": "image_url",
+        "image_url": {
+         "url": "data:image/png;base64,AAAA"
+        }
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "look"
+      },
+      {
+       "type": "input_image",
+       "image_url": "data:image/png;base64,AAAA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/openai-responses/openai-chat",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "openai-responses",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "id": "c2",
+       "type": "function",
+       "function": {
+        "name": "bash",
+        "arguments": "{}"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/openai-responses/openai-responses",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "openai-responses",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "function_call",
+     "call_id": "c2",
+     "name": "bash",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/openai-responses/bogus",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "openai-responses",
+    "bogus"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/bogus/openai-chat",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "bogus",
+    "openai-chat"
+   ],
+   "want": null
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/openai-chat/openai-responses",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": []
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/openai-chat/openai-chat",
+   "args": [
+    [
+     {
+      "type": "function_call",
+      "call_id": "c2",
+      "name": "bash",
+      "arguments": "{}"
+     }
+    ],
+    "openai-chat",
+    "openai-chat"
+   ],
+   "want": [
+    {
+     "type": "function_call",
+     "call_id": "c2",
+     "name": "bash",
+     "arguments": "{}"
+    }
+   ]
+  },
+  {
+   "fn": "convert",
+   "name": "conv5/chat-roundtrip",
+   "args": [
+    [
+     {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+       {
+        "id": "c2",
+        "type": "function",
+        "function": {
+         "name": "bash",
+         "arguments": "{}"
+        }
+       }
+      ]
+     }
+    ],
+    "openai-chat",
+    "openai-responses"
+   ],
+   "want": [
+    {
+     "type": "function_call",
+     "call_id": "c2",
+     "name": "bash",
+     "arguments": "{}"
+    }
+   ]
+  }
+ ]
+}

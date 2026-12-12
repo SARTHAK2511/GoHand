@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"syscall"
@@ -50,6 +51,15 @@ type Agent struct {
 	resp      io.Closer
 	abort     func()
 	steer     func(string) bool
+
+	// Interactive pieces (see interactive.go): the display callback, the human-side bash hooks, the snapshot gate and
+	// the queued messages. Nil/empty in the headless runtime.
+	observer     func(kind string, data *jsonx.Object)
+	preBashHook  func(cmd string) string
+	postBashHook func(cmd string, rc int, dur float64)
+	toolsGate    *Gate
+	inbox        []queued
+	inboxMu      sync.Mutex
 
 	Steerable       bool // an interface someone types into (never in the headless runtime)
 	wsOff           bool
@@ -168,8 +178,58 @@ func NewAgent(root string) (*Agent, error) {
 	a.trace = t
 	a.user = getUser()
 	a.provider, _ = GetProvider(nil)
-	a.srcHashFn = execHash
+	a.srcHashFn = func() string { // the code running now is what is on disk: the session's src/ if it has one
+		if st, err := os.Stat(filepath.Join(root, "src")); err == nil && st.IsDir() {
+			return srcHash(filepath.Join(root, "src"))
+		}
+		return execHash()
+	}
 	return a, nil
+}
+
+// srcHash is src_hash(src): sha256 over every file under src (sorted by path parts, __pycache__ skipped), each
+// contributing its relative path and its bytes.
+func srcHash(src string) string {
+	type ent struct {
+		parts []string
+		path  string
+	}
+	var files []ent
+	_ = filepath.WalkDir(src, func(p string, d os.DirEntry, err error) error {
+		if err != nil || p == src {
+			return nil
+		}
+		rel, _ := filepath.Rel(src, p)
+		parts := strings.Split(rel, string(filepath.Separator))
+		if st, serr := os.Stat(p); serr == nil && st.Mode().IsRegular() {
+			for _, x := range parts {
+				if x == "__pycache__" {
+					return nil
+				}
+			}
+			files = append(files, ent{parts, p})
+		}
+		return nil
+	})
+	sort.Slice(files, func(i, j int) bool {
+		a, b := files[i].parts, files[j].parts
+		for k := 0; k < len(a) && k < len(b); k++ {
+			if a[k] != b[k] {
+				return a[k] < b[k]
+			}
+		}
+		return len(a) < len(b)
+	})
+	h := sha256.New()
+	for _, f := range files {
+		h.Write([]byte(strings.Join(f.parts, "/")))
+		b, err := os.ReadFile(f.path)
+		if err != nil {
+			panic(err)
+		}
+		h.Write(b)
+	}
+	return hex.EncodeToString(h.Sum(nil))
 }
 
 func execHash() string {
@@ -241,6 +301,7 @@ func (a *Agent) log(msg string) {
 	if a.LogToStderr {
 		fmt.Fprintln(a.Stderr, line)
 	}
+	a.observe("log", "message", msg)
 }
 
 func (a *Agent) journal(kind string, kv ...any) {
@@ -360,6 +421,7 @@ func (a *Agent) onStream(kind string, data *jsonx.Object) error {
 		a.pendingSummaries = append(a.pendingSummaries, textutil.Prefix(a.summary, 20000))
 		a.summary = ""
 	}
+	a.observe("stream", "event", kind, "data", data)
 	return nil
 }
 
@@ -377,6 +439,7 @@ func (a *Agent) fallbackHTTP(detail string) {
 	a.wsOff = true
 	message := "Falling back from WebSockets to HTTPS transport."
 	a.log(message + " " + detail)
+	a.observe("transport_fallback", "message", message, "detail", textutil.Prefix(detail, 2000))
 }
 
 // sending is called by the provider with the request exactly as it is about to go out.
@@ -693,6 +756,9 @@ func (a *Agent) loadTranscriptIfEdited(when string) {
 	a.journal("transcript_edit", "when", when, "items_before", int64(before), "items_after", int64(len(items)), "tail", int64(len(tail)),
 		"bytes_before", int64(a.savedBytes), "bytes_after", int64(len(raw)), "tokens_before", tb, "tokens_after_est", ta,
 		"images_before", i0, "images_after", i1, "viewed", viewed)
+	a.observe("transcript_edit", "when", when, "before", int64(before), "after", int64(len(items)), "bytes_before", int64(a.savedBytes),
+		"bytes_after", int64(len(raw)), "tokens_before", tb, "tokens_after_est", ta, "images_before", i0, "images_after", i1,
+		"viewed", viewed)
 }
 
 func (a *Agent) saveMeta() {
@@ -841,7 +907,7 @@ func (a *Agent) retryLimit(key string) int {
 }
 
 // backoff waits wait seconds before another attempt; false when the legacy retry_budget_s cap is exhausted.
-func (a *Agent) backoff(wait float64, reason string, attempt int, status *int, layer string) (bool, error) {
+func (a *Agent) backoff(wait float64, reason string, attempt int, status *int, detail, layer string, maxRetries *int) (bool, error) {
 	if b := get(a.cfg, "retry_budget_s"); b != nil {
 		f, err := asFloat(b)
 		if err != nil {
@@ -852,6 +918,16 @@ func (a *Agent) backoff(wait float64, reason string, attempt int, status *int, l
 		}
 	}
 	a.log(fmt.Sprintf("model call failed (%s); retrying in %ss (%s retry %d)", reason, fmtG(wait), layer, attempt+1))
+	var st, mr any
+	if status != nil {
+		st = int64(*status)
+	}
+	if maxRetries != nil {
+		mr = int64(*maxRetries)
+	}
+	a.observe("retry", "reason", reason, "status", st, "wait_s", wait, "attempt", int64(attempt+1),
+		"detail", textutil.Prefix(detail, 2000), "layer", layer, "max_retries", mr,
+		"retry_at", float64(time.Now().UnixNano())/1e9+wait, "waiting_for_network", layer == "connection")
 	if err := a.sleep(wait); err != nil {
 		return false, err
 	}
@@ -925,7 +1001,7 @@ func (a *Agent) sendRequest(token, kind string) (*jsonx.Object, error) {
 				wait = *hse.RetryAfter
 			}
 			st := hse.Status
-			ok, serr := a.backoff(wait, fmt.Sprintf("HTTP %d", hse.Status), attempt, &st, "request")
+			ok, serr := a.backoff(wait, fmt.Sprintf("HTTP %d", hse.Status), attempt, &st, ErrorDetail(me.Body), "request", &limit)
 			if serr != nil {
 				return nil, serr
 			}
@@ -957,7 +1033,11 @@ func (a *Agent) sendRequest(token, kind string) (*jsonx.Object, error) {
 		if attempt == limit {
 			return nil, err
 		}
-		ok, serr := a.backoff(RetryDelay(attempt), connectionProblem(err, a.responseStarted), attempt, nil, "request")
+		reqMax := limit
+		if local {
+			reqMax = minInt(limit, 2)
+		}
+		ok, serr := a.backoff(RetryDelay(attempt), connectionProblem(err, a.responseStarted), attempt, nil, "", "request", &reqMax)
 		if serr != nil {
 			return nil, serr
 		}
@@ -1086,7 +1166,7 @@ func (a *Agent) callModel() (*jsonx.Object, error) {
 				if retries >= limit {
 					return nil, a.gaveUp(err, false)
 				}
-				ok, serr := a.backoff(RetryDelay(retries), "sign-in refresh: "+err.Error(), retries, nil, "stream")
+				ok, serr := a.backoff(RetryDelay(retries), "sign-in refresh: "+err.Error(), retries, nil, "", "stream", &limit)
 				if serr != nil {
 					return nil, serr
 				}
@@ -1200,7 +1280,7 @@ func (a *Agent) callModel() (*jsonx.Object, error) {
 				if wait > 60 {
 					wait = 60
 				}
-				ok, serr := a.backoff(wait, reason, connRetries, nil, "connection")
+				ok, serr := a.backoff(wait, reason, connRetries, nil, reason, "connection", nil)
 				if serr != nil {
 					return nil, serr
 				}
@@ -1217,7 +1297,7 @@ func (a *Agent) callModel() (*jsonx.Object, error) {
 		if retries >= limit {
 			if a.lastTransport == "websocket" && !a.wsOff {
 				if retryAfter != nil {
-					ok, serr := a.backoff(*retryAfter, reason, retries, status, "stream")
+					ok, serr := a.backoff(*retryAfter, reason, retries, status, detail, "stream", &limit)
 					if serr != nil {
 						return nil, serr
 					}
@@ -1239,7 +1319,7 @@ func (a *Agent) callModel() (*jsonx.Object, error) {
 		if retryAfter != nil {
 			wait = *retryAfter
 		}
-		ok, serr := a.backoff(wait, reason, retries, status, "stream")
+		ok, serr := a.backoff(wait, reason, retries, status, detail, "stream", &limit)
 		if serr != nil {
 			return nil, serr
 		}
@@ -1357,7 +1437,10 @@ func (a *Agent) compactionContext() compaction.Context {
 		Tools: a.tools(), CompactionUsage: get(a.meta, "compaction_usage")}
 }
 
-func (a *Agent) compactionEvent(kind string, kv ...any) { a.journal(kind, kv...) }
+func (a *Agent) compactionEvent(kind string, kv ...any) {
+	a.journal(kind, kv...)
+	a.observe(kind, kv...)
+}
 
 type compactProvider struct{ p Provider }
 
@@ -1396,6 +1479,7 @@ func (a *Agent) compactContext(force bool) (bool, error) {
 	} else if !opts.Enabled {
 		reason = "fallback"
 	}
+	a.observe("compaction_start", "tokens_before", before, "reason", reason)
 	summary, ferr, cerr := a.summarize(prepared, originalCfg, lastContext, contextEst)
 	if cerr != nil {
 		return false, cerr
@@ -1572,6 +1656,11 @@ func (a *Agent) outPath(k int) string {
 }
 
 func (a *Agent) toolBash(args *jsonx.Object, k int) (string, error) {
+	for g := a.toolsGate; g != nil && !g.Wait(200*time.Millisecond); { // no command before the snapshot it could be undone to
+		if err := a.checkCancel(); err != nil {
+			return "", err
+		}
+	}
 	outfile := a.outPath(k)
 	env := map[string]string{}
 	for _, kv := range os.Environ() {
@@ -1594,6 +1683,8 @@ func (a *Agent) toolBash(args *jsonx.Object, k int) (string, error) {
 			a.mu.Unlock()
 		},
 		AfterWait: a.checkCancel,
+		PreHook:   a.preBashHook,
+		PostHook:  a.postBashHook,
 	})
 	if err != nil {
 		return "", err
@@ -1609,22 +1700,35 @@ func (a *Agent) toolBash(args *jsonx.Object, k int) (string, error) {
 
 // ---- session lock --------------------------------------------------------------------------------------------------- //
 
-func (a *Agent) withSessionLock(f func() int) (int, error) {
+// sessionLock is Agent._session_lock: an advisory lock per session directory so two processes (e.g. CLI and Web)
+// cannot corrupt one session. The returned function releases it.
+func (a *Agent) sessionLock() (func(), error) {
 	if err := os.MkdirAll(a.stateDir, 0o777); err != nil {
-		return 0, err
+		return nil, err
 	}
 	lf, err := os.OpenFile(filepath.Join(a.stateDir, "session.lock"), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o666)
 	if err != nil {
-		return 0, err
+		return nil, err
 	}
-	defer lf.Close()
 	if err := syscall.Flock(int(lf.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
+		lf.Close()
 		if errors.Is(err, syscall.EWOULDBLOCK) {
-			return 0, &SessionBusy{fmt.Sprintf("session %s is already running in another Freehand process", pathName(a.h))}
+			return nil, &SessionBusy{fmt.Sprintf("session %s is already running in another Freehand process", pathName(a.h))}
 		}
+		return nil, err
+	}
+	return func() {
+		syscall.Flock(int(lf.Fd()), syscall.LOCK_UN)
+		lf.Close()
+	}, nil
+}
+
+func (a *Agent) withSessionLock(f func() int) (int, error) {
+	unlock, err := a.sessionLock()
+	if err != nil {
 		return 0, err
 	}
-	defer syscall.Flock(int(lf.Fd()), syscall.LOCK_UN)
+	defer unlock()
 	return f(), nil
 }
 
@@ -1785,6 +1889,11 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 		}
 		a.loadTranscriptIfEdited("before the call")
 		a.flushNotes()
+		for _, q := range a.takePending(-1) {
+			a.items = append(a.items, a.provider.User(append([]any{obj("type", "input_text", "text", q.text)}, q.images...)))
+			a.journal("user", "text", q.text, "queued", true, "images", int64(len(q.images)))
+			a.observe("delivered", "text", q.text, "images", q.imagesList())
+		}
 		a.addInt("turn", 1)
 		if !overflowCompacted {
 			if _, err := a.compactContext(false); err != nil {
@@ -1801,6 +1910,7 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 				a.saveTranscript(true)
 			}
 		}
+		a.observe("model_call", "turn", a.metaInt("turn"))
 		var checkpoint *jsonx.Object
 		if s, err := compaction.SettingsFor(a.cfg); err != nil {
 			panic(&pyx.Error{Type: "ValueError", Msg: err.Error()})
@@ -1904,9 +2014,7 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 		}
 		a.editedPending = false // the API accepted what we sent
 		if st, ok := get(resp, "_steered").([]any); ok && len(st) > 0 {
-			for _, t := range st {
-				a.journal("user", "text", t, "queued", true, "steered", true)
-			}
+			a.steered(st) // steering enters the loop here: the transport reports what the running response took in
 		}
 		a.account(resp)
 		overflowCompacted = false
@@ -1936,6 +2044,8 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 					"no final answer was received", nil
 			}
 			a.log(fmt.Sprintf("model returned no assistant text or tool calls; retrying in %ss (%d/2)", fmtG(RetryDelayS), emptyReplies))
+			a.observe("retry", "reason", "the model sent an empty reply", "status", nil, "wait_s", RetryDelayS,
+				"attempt", int64(emptyReplies), "max_retries", int64(2), "layer", "empty")
 			if err := a.sleep(RetryDelayS); err != nil {
 				return "", "", err
 			}
@@ -1984,6 +2094,11 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 			}
 			a.addInt("tool_calls", 1)
 			a.journal("tool_call", "tool", name, "args", dumpsU(args))
+			var startOut any
+			if name == "bash" && !haveResult {
+				startOut = a.outPath(k)
+			}
+			a.observe("tool_start", "name", name, "args", args, "output", startOut)
 			if !haveResult {
 				var terr error
 				func() {
@@ -2012,6 +2127,7 @@ func (a *Agent) runTurn(interactive bool) (string, string, error) {
 				}
 			}
 			a.items = append(a.items, a.provider.ToolResult(call.ID, result))
+			a.observe("tool_end", "name", name, "args", args, "result", result)
 		}
 		a.loadTranscriptIfEdited("mid-turn") // edited through bash during this turn: keep the edit
 		a.flushNotes()                       // so transcript.json is exactly what the next call sends

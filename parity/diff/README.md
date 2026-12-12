@@ -22,3 +22,17 @@ tests/test_runtime.py, test_compaction.py, test_providers.py (config keys go in 
 factory runs once per side so scripts must be stateless closures. If a new volatile field appears in a diff,
 extend `normalise()` AND add an ALLOWLIST row; otherwise fix the Go port.
 Existing: `hello` (bash call then finish).
+
+## Interactive sessions (`drive=`)
+The oracle's headless `run()` never calls the interactive half of `Agent` (observer, hooks, inbox, steering,
+`switch_api`, tools gate, `sync`, session lock, `submit`, `interrupted`): the terminal/web interfaces do. A session with
+`drive=[{"op": ...}, ...]` runs a plan of those calls instead: `drive.py` drives the oracle's `Agent` (and
+`hooks.attach`/`run_event`), `gohand drive <plan.json>` (internal/loop/drive.go) drives the Go one, and both write
+`log/drive.json` (op results, observer events, steer calls), compared with everything else. Ops: `start`, `hooks`,
+`observe` (`on`), `observe_raises`, `gate` (`after_ms` | `closed`), `no_gate`, `steer` (`on`), `queue`/`queue_after`
+(text, images), `unqueue`, `take_pending` (limit), `take_inbox`, `steered`, `submit` (text, images, clear_cancel),
+`cancel`/`cancel_after`, `interrupted`, `switch_api` (model, provider, settings), `add_user_context`, `sync`,
+`lock_conflict`, `other_process`/`edit_transcript` (items), `post_turn`, `finish`, `sleep`, `state` (cfg_keys).
+User hooks and a two-API fake server are in `sessions/_interactive.py`. Files: observer_cases, hooks_cases, inbox_cases,
+switch_api_cases, tools_gate_cases, interactive_cases.
+

@@ -2,7 +2,7 @@
 
 Written by `make verify-goal` (scripts/verify_goal.py); do not edit. How to read it: [goal.md](goal.md).
 
-- commit: `cb8ed9bbeb0371df1613841171937be9fb49bf7f`
+- commit: `e0fd43f4f9e7898f83582b3be0543e81337f7fa8`
 - mode: FAST (no local make parity rerun)
 - budget: $100.00
 - **6/13 checks pass** (goal NOT met)
@@ -49,8 +49,8 @@ Written by `make verify-goal` (scripts/verify_goal.py); do not edit. How to read
 
 ### P5 FAIL: parity green locally and on GitHub (ubuntu)
 - FAST: local make parity rerun skipped
-- parity.yml: no run on HEAD cb8ed9bb (push, then dispatch it)
-- ci.yml: no run on HEAD cb8ed9bb (push, then dispatch it)
+- ci.yml: success on e0fd43f4
+- parity.yml: no run on HEAD e0fd43f4 (push, then dispatch it)
 
 ### P6 FAIL: README/status docs say done
 - 3 unchecked box(es) in README Status
@@ -76,10 +76,10 @@ Written by `make verify-goal` (scripts/verify_goal.py); do not edit. How to read
 - report sha 7b44706e matches HEAD (docs-only difference)
 
 ### R1 PASS: repo hygiene
-- clean tree; 170 tracked files, none junk; ignore rules cover 6 sample paths
+- clean tree; 171 tracked files, none junk; ignore rules cover 6 sample paths
 
 ### R2 PASS: identity and secrets
-- 12 commits and 1 tags all 90795608+SARTHAK2511@users.noreply.github.com; secrets scan ok; no forbidden strings
+- 13 commits and 1 tags all 90795608+SARTHAK2511@users.noreply.github.com; secrets scan ok; no forbidden strings
 
 ### R3 PASS: wording
-- 12 files scanned, none contain 'out of scope', 'not a complete', 'honest', 'portkey'
+- 13 files scanned, none contain 'out of scope', 'not a complete', 'honest', 'portkey'

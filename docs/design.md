@@ -32,7 +32,7 @@ workspace/
 ## Ground rules
 
 - Python Freehand is the oracle. When behaviour is ambiguous, the Python output wins; never "improve" behaviour in the port.
-- API key only via env var (`PORTKEY_API_KEY`, from an env file outside the repo); never written into this repo, logs or commits.
+- API key only via an env var (the LLM key variable read by `bench/run_tasks.sh`, from an env file outside the repo); never written into this repo, logs or commits.
 - Freehand's published numbers have no per-task data and no task list, so the subset accuracy is compared against **Python Freehand on the same 5 tasks**. The paper has no GLM-5 result, so there is no paper number to compare to.
 
 ## Verifier (`make parity`, $0, offline)
@@ -59,7 +59,7 @@ workspace/
 - Cost: guard against FMA (`float64(a*b)`), round via FormatFloat/ParseFloat.
 - Anthropic SDK: `CacheControl` must use `anthropic.NewBetaCacheControlEphemeralParam()` (zero value is omitted — verified).
 - Harbor adapter chmods only `*.sh`/`agent.py`; trace dir resolves to `/.freehand.trace` for root `/freehand`.
-- Key passing is verified: `--ae PORTKEY_API_KEY=…` (see Verified facts).
+- Key passing is verified: `--ae <key-var>=…` (see Verified facts).
 
 ## Verified facts from setup (2026-12-12)
 
@@ -67,7 +67,7 @@ workspace/
 - 66 tasks: 3 need a GPU (fp8-rmsnorm-gemm, jax-speedrun-gpu, math-eval-grader) → 63 CPU tasks, matching the paper's 63.
 - Every task uses a prebuilt image (`harborframework/terminal-bench:*` pinned by sha256), `environment_mode = "separate"` (the verifier runs in its own container after the agent container stops; agent work is passed via `[[verifier.collect]]` artifacts), agent timeout 28800 s. 11 tasks are multi-container (docker-compose with sidecars).
 - This Mac's Docker: 12 CPUs, ~11.9 GB RAM, ~100 GB free disk. Tasks need 2–16 CPUs and 4–32 GB. **Only 53 tasks fit (≤4 CPUs, ≤8 GB, no GPU); the 5 chosen tasks need only 2 CPU / 4 GB, ~0.9 GB of images.** Run with `-n 1`.
-- API key: pass with `--ae PORTKEY_API_KEY=$PORTKEY_API_KEY`. Harbor 0.22.0 applies agent `extra_env` to every exec during agent setup/run (trial.py:504, 1453) and scrubs those values out of the jobs dir (trial.py `_scrub_jobs_dir`).
+- API key: pass with `--ae <key-var>=$LLM_KEY`. Harbor 0.22.0 applies agent `extra_env` to every exec during agent setup/run (trial.py:504, 1453) and scrubs those values out of the jobs dir (trial.py `_scrub_jobs_dir`).
 - Needs a **Console API key (`sk-ant-api03-…`)**. A `claude setup-token` OAuth token (`sk-ant-oat01-…`) is for Claude Code itself, and Freehand sends it as `x-api-key`, which OAuth tokens don't use; don't use one here.
 
 ## Prerequisites (Sarthak)
@@ -79,13 +79,13 @@ workspace/
 
 ## LLM credentials
 
-Export `PORTKEY_API_KEY` from an env file kept outside the repo (mode 0600; `bench/run_tasks.sh` sources `$GOHAND_ENV_FILE`). Pass it to Harbor with `--ae PORTKEY_API_KEY=$PORTKEY_API_KEY`. Never print it.
+Export the LLM key variable (see `bench/run_tasks.sh`) from an env file kept outside the repo (mode 0600; `bench/run_tasks.sh` sources `$GOHAND_ENV_FILE`). Pass it to Harbor with `--ae <key-var>=$LLM_KEY`. Never print it.
 
 Harbor command shape (both harnesses identical except `-a`):
 ```
 .venv/bin/harbor run -p datasets/terminal-bench/<task> -a <agent import path> -m zai.glm-5 \
-  --ak provider=openai-chat --ak api_base=$API_BASE --ak api_key_env=PORTKEY_API_KEY \
-  --ak max_cost_usd=15 --ae PORTKEY_API_KEY=$PORTKEY_API_KEY \
+  --ak provider=openai-chat --ak api_base=$API_BASE --ak api_key_env=<key-var> \
+  --ak max_cost_usd=15 --ae <key-var>=$LLM_KEY \
   -n 1 --agent-timeout-multiplier 0.125 --delete -o jobs/<harness>
 ```
 Smoke-test early: Freehand's `_chat_effort` table may send GLM `thinking` fields that the endpoint rejects; if so, fix via `--ak request_extra=…` / `reasoning_effort` identically for both harnesses and record it in REPORT.md.

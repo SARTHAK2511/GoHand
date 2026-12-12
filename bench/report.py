@@ -2,7 +2,7 @@
 """Build docs/results/REPORT.md from Harbor job dirs. stdlib only.
 usage: bench/.venv/bin/python bench/report.py [--jobs bench/jobs] [--out docs/results/REPORT.md] [--title-suffix S]
 Read-only on the job dirs."""
-import argparse, datetime as dt, json, re
+import argparse, datetime as dt, json, os, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -130,8 +130,65 @@ def tb2_tasks():
     return [l.strip() for l in f.read_text().splitlines() if l.strip() and not l.strip().startswith("#")] if f.exists() else []
 
 
+TB2_DIR = ROOT / "bench/datasets/terminal-bench-2/terminal-bench-2"
+TB2_SKIPPED = ROOT / "bench/tb2_skipped.txt"   # lines "task: reason" for dataset tasks that do not fit this machine
+DEFAULT_FULL_BUDGET = 100.0
+
+
+def head_sha():
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def tb2_dataset():
+    return sorted(p.name for p in TB2_DIR.iterdir() if (p / "task.toml").exists()) if TB2_DIR.is_dir() else []
+
+
+def tb2_skipped():
+    out = {}
+    if TB2_SKIPPED.exists():
+        for l in TB2_SKIPPED.read_text().splitlines():
+            if l.strip() and not l.lstrip().startswith("#") and ":" in l:
+                t, r = l.split(":", 1)
+                out[t.strip()] = r.strip()
+    return out
+
+
+def full_manifest(jobs, budget, sha, generated):
+    """Machine-readable coverage of the whole TB 2.0 dataset (latest trial per task and harness)."""
+    skipped = tb2_skipped()
+    trials = {h: find_trials(jobs, h + "-tb2") for h in HARNESSES}
+    tasks_out, spend, metered = [], 0.0, 0.0
+    bad = {h: 0 for h in HARNESSES}
+    for t in tb2_dataset():
+        row = {"task": t, "skipped": skipped.get(t), "harnesses": {}}
+        if t not in skipped:
+            for h in HARNESSES:
+                if t not in trials[h]:
+                    continue
+                r = analyse(trials[h][t][-1])
+                row["harnesses"][h] = {
+                    "reward": r["reward"], "class": r["cls"], "trial": r["trial"],
+                    "tokens": {"input": r["inp"], "cached": r["cac"], "output": r["out"]},
+                    "real_cost_usd": r["recomputed"], "metered_cost_usd": r["metered"], "wall_seconds": r["wall"]}
+                spend += r["recomputed"] or 0
+                metered += r["metered"] or 0
+                bad[h] += r["cls"] == "harness-caused"
+        tasks_out.append(row)
+    return {"generated": generated.isoformat(), "generated_epoch": generated.timestamp(), "git_sha": sha,
+            "dataset": "terminal-bench-2", "price_usd_per_1m": {"input": P_IN, "output": P_OUT},
+            "budget_usd": budget, "real_cost_usd_total": spend, "metered_cost_usd_total": metered,
+            "harness_caused": bad, "tasks": tasks_out}
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--budget", type=float, default=float(os.environ.get("BUDGET", DEFAULT_FULL_BUDGET)),
+                    help="USD cap on real GLM-5 cost of the full TB 2.0 run (env BUDGET)")
+    ap.add_argument("--manifest", default=str(ROOT / "docs/results/results.json"))
     ap.add_argument("--jobs", default=str(ROOT / "bench/jobs"))
     ap.add_argument("--out", default=str(ROOT / "docs/results/REPORT.md"))
     ap.add_argument("--title-suffix", default="")
@@ -157,7 +214,9 @@ def main():
     L = []
     w = L.append
     w(f"# gohand vs Freehand on Terminal-Bench 4 and custom sanity tasks{a.title_suffix}\n")
-    w(f"Generated {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} by `bench/report.py` from `{Path(a.jobs).name}` job dirs.\n")
+    now = dt.datetime.now(dt.timezone.utc).astimezone()
+    sha = head_sha()
+    w(f"Generated {now.strftime('%Y-%m-%d %H:%M')} by `bench/report.py` from `{Path(a.jobs).name}` job dirs at commit `{sha}`.\n")
     w("## Configuration\n")
     for l in [
         "Harbor 0.22.0; Terminal-Bench 4 dataset 4.0.0; one trial per task, `-n 1` (one trial at a time)",
@@ -266,6 +325,16 @@ def main():
         "Cost uses a Bedrock list price taken from third-party trackers, while the model was actually served through an OpenAI-compatible endpoint; the dollar figures are a standardised estimate, not an invoice.",
     ]:
         w(f"- {l}")
+    man = full_manifest(jobs, a.budget, sha, now)
+    done = sum(1 for r in man["tasks"] if len(r["harnesses"]) == 2)
+    nskip = sum(1 for r in man["tasks"] if r["skipped"])
+    w("")
+    w("## Full Terminal-Bench 2.0 coverage\n")
+    w(f"Machine-readable: `docs/results/results.json`. {len(man['tasks'])} dataset tasks: {done} run on both harnesses, {nskip} skipped with a recorded reason (`bench/tb2_skipped.txt`).\n")
+    w(f"- Real GLM-5 spend (full TB 2.0, ${P_IN:.2f} / ${P_OUT:.2f} per 1M tokens, cached billed as input): **${man['real_cost_usd_total']:.2f}** of budget **${a.budget:.2f}**. The flat status-line meter (${man['metered_cost_usd_total']:.2f}) is shown for reference only and is not used for the budget.")
+    w(f"- GoHand harness-caused failures: **{man['harness_caused']['gohand']}**. Freehand harness-caused failures: **{man['harness_caused']['freehand']}**.")
+    Path(a.manifest).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.manifest).write_text(json.dumps(man, indent=1, sort_keys=True) + "\n")
     outp.parent.mkdir(parents=True, exist_ok=True)
     outp.write_text("\n".join(L) + "\n")
     print(f"wrote {outp}")

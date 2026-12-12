@@ -5,7 +5,7 @@ BIN := bin/gohand
 LOGS := parity/logs
 
 .DEFAULT_GOAL := help
-.PHONY: help parity golden test build venv vet bench-venv bench-oracle bench-smoke bench report clean
+.PHONY: help parity golden test build venv vet bench-venv bench-oracle bench-smoke bench report verify-goal clean
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/'
@@ -28,6 +28,7 @@ test: venv ## go vet, go test and parity tooling tests
 	go vet ./...
 	go test ./...
 	cd parity/diff && ../../$(PY) -m pytest -q -p no:cacheprovider test_diffkit.py
+	$(PY) -m pytest -q -p no:cacheprovider scripts/test_verify_goal.py
 
 build: ## build bin/gohand and the static linux/amd64 binary
 	@mkdir -p bin
@@ -59,8 +60,13 @@ bench: build bench-venv ## run the benchmark subset on both harnesses
 	-bench/run_tasks.sh freehand $(TASKS)
 	-bench/run_tasks.sh gohand $(TASKS)
 
-report: bench-venv ## regenerate docs/results/REPORT.md
-	bench/.venv/bin/python bench/report.py
+report: bench-venv ## regenerate docs/results/REPORT.md and results.json (BUDGET=usd)
+	bench/.venv/bin/python bench/report.py $(if $(BUDGET),--budget $(BUDGET))
+
+# The goal check: prints a checklist, writes docs/GOAL_STATUS.md, exits non-zero on any failure (docs/goal.md).
+# FAST=1 skips the local `make parity` rerun; BUDGET=<usd> sets the spend cap (default 100).
+verify-goal: venv ## check the project goal mechanically (FAST=1, BUDGET=usd)
+	@$(PY) scripts/verify_goal.py $(if $(FAST),--fast) $(if $(BUDGET),--budget $(BUDGET))
 
 clean: ## remove bin and parity logs
 	rm -rf bin $(LOGS)

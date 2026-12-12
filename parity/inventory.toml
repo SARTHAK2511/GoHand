@@ -1,0 +1,962 @@
+# Oracle runtime symbol -> Go symbol. See docs/goal.md. Keys are `file.py::Class.method`.
+# Each entry: go = "internal/pkg.Type.Method" [wire = "loop"], or pending/unported = "reason" (both fail P1).
+
+["agent.py::_per_million"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::cached_pricing"]
+go = "internal/loop.cachedPricing"
+
+["agent.py::base_model"]
+go = "internal/loop.BaseModel"
+
+["agent.py::tool_specs"]
+go = "internal/loop.ToolSpecs"
+
+["agent.py::_tool_specs"]
+go = "internal/loop.ToolSpecs"
+
+["agent.py::now"]
+go = "internal/loop.now"
+
+["agent.py::sha"]
+go = "internal/loop.sha"
+
+["agent.py::read_json"]
+go = "internal/loop.readJSON"
+
+["agent.py::write_json"]
+go = "internal/loop.writeJSON"
+
+["agent.py::src_hash"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::image_part"]
+go = "internal/loop.ImagePart"
+
+["agent.py::invalid_arguments"]
+go = "internal/loop.InvalidArguments"
+
+["agent.py::text_size"]
+go = "internal/loop.TextSize"
+
+["agent.py::estimate_tokens"]
+go = "internal/loop.EstimateTokens"
+
+["agent.py::image_payload"]
+go = "internal/loop.ImagePayload"
+
+["agent.py::image_size"]
+go = "internal/loop.ImageSize"
+
+["agent.py::_edit_tokens"]
+go = "internal/loop.editTokens"
+
+["agent.py::viewed_images"]
+go = "internal/loop.ViewedImages"
+
+["agent.py::strip_image_parts"]
+go = "internal/loop.StripImageParts"
+
+["agent.py::strip_reasoning_items"]
+go = "internal/loop.StripReasoningItems"
+
+["agent.py::dev_message"]
+go = "internal/loop.devMessage"
+
+["agent.py::user_message"]
+go = "internal/loop.userMessage"
+
+["agent.py::truncate_middle"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::ModelError"]
+go = "internal/loop.ModelError"
+
+["agent.py::ModelError.__init__"]
+go = "internal/loop.NewModelError"
+
+["agent.py::ModelError.rejects_transcript_edit"]
+go = "internal/loop.ModelError.RejectsTranscriptEdit"
+
+["agent.py::image_input_error"]
+go = "internal/loop.ImageInputError"
+
+["agent.py::_connection_problem"]
+go = "internal/loop.connectionProblem"
+
+["agent.py::refused_here"]
+go = "internal/loop.refusedHere"
+
+["agent.py::error_detail"]
+go = "internal/loop.ErrorDetail"
+
+["agent.py::_innermost"]
+go = "internal/loop.innermost"
+
+["agent.py::retry_delay"]
+go = "internal/loop.RetryDelay"
+
+["agent.py::connection_failure"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::network_error"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Cancelled"]
+go = "internal/loop.Cancelled"
+
+["agent.py::SessionBusy"]
+go = "internal/loop.SessionBusy"
+
+["agent.py::plan_signs"]
+go = "internal/loop.planSigns"
+
+["agent.py::Agent"]
+go = "internal/loop.Agent"
+
+["agent.py::Agent.__init__"]
+go = "internal/loop.NewAgent"
+
+["agent.py::Agent.tools"]
+go = "internal/loop.Agent.tools"
+
+["agent.py::Agent.log"]
+go = "internal/loop.Agent.log"
+
+["agent.py::Agent.observe"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.reset_cancel"]
+go = "internal/loop.Agent.resetCancel"
+
+["agent.py::Agent._set_abort"]
+go = "internal/loop.Agent.setAbort"
+
+["agent.py::Agent.cancel"]
+go = "internal/loop.Agent.Cancel"
+
+["agent.py::Agent._check_cancel"]
+go = "internal/loop.Agent.checkCancel"
+
+["agent.py::Agent._sleep"]
+go = "internal/loop.Agent.sleep"
+
+["agent.py::Agent.queue_message"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.steered"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.unqueue"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.take_pending"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.take_inbox"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent._on_stream"]
+go = "internal/loop.Agent.onStream"
+
+["agent.py::Agent.journal"]
+go = "internal/loop.Agent.journal"
+
+["agent.py::Agent.load_config"]
+go = "internal/loop.Agent.loadConfig"
+
+["agent.py::Agent.load_prompt"]
+go = "internal/loop.Agent.loadPrompt"
+
+["agent.py::Agent.switch_api"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.append_note"]
+go = "internal/loop.Agent.appendNote"
+
+["agent.py::Agent.flush_notes"]
+go = "internal/loop.Agent.flushNotes"
+
+["agent.py::Agent.repair_tool_pairs"]
+go = "internal/loop.Agent.repairToolPairs"
+
+["agent.py::Agent.handle_refusal"]
+go = "internal/loop.Agent.handleRefusal"
+
+["agent.py::Agent.save_transcript"]
+go = "internal/loop.Agent.saveTranscript"
+
+["agent.py::Agent.load_transcript_if_edited"]
+go = "internal/loop.Agent.loadTranscriptIfEdited"
+
+["agent.py::Agent.sync"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.save_meta"]
+go = "internal/loop.Agent.saveMeta"
+
+["agent.py::Agent.load_state"]
+go = "internal/loop.Agent.loadState"
+
+["agent.py::Agent.credentials"]
+go = "internal/loop.Agent.credentials"
+
+["agent.py::Agent._retry_limit"]
+go = "internal/loop.Agent.retryLimit"
+
+["agent.py::Agent._backoff"]
+go = "internal/loop.Agent.backoff"
+
+["agent.py::Agent.fallback_http"]
+go = "internal/loop.Agent.fallbackHTTP"
+
+["agent.py::Agent._send_once"]
+go = "internal/loop.Agent.sendOnce"
+
+["agent.py::Agent._send_request"]
+go = "internal/loop.Agent.sendRequest"
+
+["agent.py::Agent._gave_up"]
+go = "internal/loop.Agent.gaveUp"
+
+["agent.py::Agent.failure_text"]
+go = "internal/loop.Agent.FailureText"
+
+["agent.py::Agent.call_model"]
+go = "internal/loop.Agent.callModel"
+
+["agent.py::Agent.sending"]
+go = "internal/loop.Agent.sending"
+
+["agent.py::Agent._outcome"]
+go = "internal/loop.Agent.outcome"
+
+["agent.py::Agent.account"]
+go = "internal/loop.Agent.account"
+
+["agent.py::Agent.compaction_event"]
+go = "internal/loop.Agent.compactionEvent"
+
+["agent.py::Agent.compact_context"]
+go = "internal/loop.Agent.compactContext"
+
+["agent.py::Agent.out_path"]
+go = "internal/loop.Agent.outPath"
+
+["agent.py::Agent.tool_bash"]
+go = "internal/loop.Agent.toolBash"
+
+["agent.py::Agent._session_lock"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.status_line"]
+go = "internal/loop.Agent.StatusLine"
+
+["agent.py::Agent.finish"]
+go = "internal/loop.Agent.finish"
+
+["agent.py::Agent.start"]
+go = "internal/loop.Agent.start"
+
+["agent.py::Agent.run"]
+go = "internal/loop.Agent.Run"
+
+["agent.py::Agent.add_user_context"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.submit"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.interrupted"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["agent.py::Agent.run_turn"]
+go = "internal/loop.Agent.runTurn"
+
+["agent.py::main"]
+go = "internal/loop.Main"
+
+["auth.py::AuthError"]
+go = "internal/auth.AuthError"
+
+["auth.py::NeedLogin"]
+go = "internal/auth.NeedLogin"
+
+["auth.py::home"]
+go = "internal/auth.Home"
+
+["auth.py::auth_base"]
+go = "internal/auth.AuthBase"
+
+["auth.py::b64url"]
+go = "internal/auth.B64URL"
+
+["auth.py::jwt_claims"]
+go = "internal/auth.JWTClaims"
+
+["auth.py::error_code"]
+go = "internal/auth.ErrorCode"
+
+["auth.py::post_form"]
+go = "internal/auth.PostForm"
+
+["auth.py::get_json"]
+go = "internal/auth.GetJSON"
+
+["auth.py::Store"]
+go = "internal/auth.Store"
+
+["auth.py::Store.__init__"]
+go = "internal/auth.NewStore"
+
+["auth.py::Store.load"]
+go = "internal/auth.Store.Load"
+
+["auth.py::Store._write_private"]
+go = "internal/auth.Store.writePrivate"
+
+["auth.py::Store.save"]
+go = "internal/auth.Store.Save"
+
+["auth.py::Store.host_id"]
+go = "internal/auth.Store.HostID"
+
+["auth.py::Store.active"]
+go = "internal/auth.Store.Active"
+
+["auth.py::Store.has_login"]
+go = "internal/auth.Store.HasLogin"
+
+["auth.py::Store.api_keys"]
+go = "internal/auth.Store.APIKeys"
+
+["auth.py::Store.set_api_key"]
+go = "internal/auth.Store.SetAPIKey"
+
+["auth.py::Store._locked"]
+go = "internal/auth.Store.locked"
+
+["auth.py::Store.access_token"]
+go = "internal/auth.Store.AccessToken"
+
+["auth.py::_clear_tokens"]
+go = "internal/auth.clearTokens"
+
+["auth.py::_apply_token_response"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["auth.py::_Callback"]
+go = "internal/auth.callback"
+
+["auth.py::_Callback.__init__"]
+go = "internal/auth.newCallback"
+
+["auth.py::_Callback.redirect_uri"]
+go = "internal/auth.callback.redirectURI"
+
+["auth.py::_Callback.close"]
+go = "internal/auth.callback.close"
+
+["auth.py::check_id_token"]
+go = "internal/auth.CheckIDToken"
+
+["auth.py::login"]
+go = "internal/auth.Login"
+
+["auth.py::logout"]
+go = "internal/auth.Logout"
+
+["auth.py::list_models"]
+go = "internal/auth.ListModels"
+
+["auth.py::google_credentials_file"]
+go = "internal/auth.GoogleCredentialsFile"
+
+["auth.py::google_installed"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["auth.py::google_problem"]
+go = "internal/auth.GoogleProblem"
+
+["auth.py::google_token"]
+go = "internal/auth.GoogleToken"
+
+["calltrace.py::trace_dir"]
+go = "internal/calltrace.TraceDir"
+
+["calltrace.py::_json"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["calltrace.py::_sha"]
+go = "internal/calltrace.sha"
+
+["calltrace.py::mark_cache_points"]
+go = "internal/calltrace.MarkCachePoints"
+
+["calltrace.py::Trace"]
+go = "internal/calltrace.Trace"
+
+["calltrace.py::Trace.__init__"]
+go = "internal/calltrace.Trace"
+
+["calltrace.py::Trace.put"]
+go = "internal/calltrace.Trace.Put"
+
+["calltrace.py::Trace.request"]
+go = "internal/calltrace.Trace.Request"
+
+["calltrace.py::Trace.response"]
+go = "internal/calltrace.Trace.Response"
+
+["calltrace.py::Trace.note"]
+go = "internal/calltrace.Trace.Note"
+
+["calltrace.py::Trace.edit"]
+go = "internal/calltrace.Trace.Edit"
+
+["calltrace.py::Trace._write"]
+go = "internal/calltrace.Trace.write"
+
+["calltrace.py::_lines"]
+go = "internal/calltrace.lines"
+
+["calltrace.py::Reader"]
+go = "internal/calltrace.Reader"
+
+["calltrace.py::Reader.__init__"]
+go = "internal/calltrace.NewReader"
+
+["calltrace.py::Reader.body"]
+go = "internal/calltrace.Reader.Body"
+
+["calltrace.py::Reader.check"]
+go = "internal/calltrace.Reader.Check"
+
+["calltrace.py::Reader.output"]
+go = "internal/calltrace.Reader.Output"
+
+["compaction.py::SummaryRequest"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["compaction.py::SummaryRequest.__init__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["compaction.py::SummaryRequest.__getattr__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["compaction.py::SummaryRequest.__setattr__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["compaction.py::validate"]
+go = "internal/compaction.Validate"
+
+["compaction.py::settings"]
+go = "internal/compaction.Settings"
+
+["compaction.py::threshold"]
+go = "internal/compaction.Threshold"
+
+["compaction.py::text"]
+go = "internal/compaction.Text"
+
+["compaction.py::estimate"]
+go = "internal/compaction.Estimate"
+
+["compaction.py::fingerprint"]
+go = "internal/compaction.Fingerprint"
+
+["compaction.py::usage_checkpoint"]
+go = "internal/compaction.UsageCheckpoint"
+
+["compaction.py::context_tokens"]
+go = "internal/compaction.ContextTokens"
+
+["compaction.py::calls_and_results"]
+go = "internal/compaction.CallsAndResults"
+
+["compaction.py::user_start"]
+go = "internal/compaction.UserStart"
+
+["compaction.py::prepare"]
+go = "internal/compaction.Prepare"
+
+["compaction.py::serialize"]
+go = "internal/compaction.Serialize"
+
+["compaction.py::prompt"]
+go = "internal/compaction.Prompt"
+
+["compaction.py::overflow"]
+go = "internal/compaction.Overflow"
+
+["copilot.py::CopilotError"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::CopilotError.__init__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::available"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::cached_status"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::remember"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::storage"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::storage_notice"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::ready"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge.__init__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge.start"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge.request"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge._idle_close"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::Bridge.close"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["copilot.py::invoke"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["progress.py::Reminder"]
+go = "internal/progress.Reminder"
+
+["progress.py::Reminder.__init__"]
+go = "internal/progress.NewReminder"
+
+["progress.py::Reminder.observe"]
+go = "internal/progress.Reminder.Observe"
+
+["progress.py::Reminder.note"]
+go = "internal/progress.Reminder.Note"
+
+["providers.py::StreamFailure"]
+go = "internal/providers/chat.StreamFailure"
+
+["providers.py::StreamFailure.__init__"]
+go = "internal/providers/chat.NewStreamFailure"
+
+["providers.py::StreamInterrupted"]
+go = "internal/providers/chat.StreamInterrupted"
+
+["providers.py::StreamStalled"]
+go = "internal/providers/chat.StreamStalled"
+
+["providers.py::iter_sse"]
+go = "internal/providers/chat.IterSSE"
+
+["providers.py::read_stream"]
+go = "internal/providers/common.ReadStream"
+
+["providers.py::check_json_reply"]
+go = "internal/providers/chat.CheckJSONReply"
+
+["providers.py::HTTPStatusError"]
+go = "internal/providers/chat.HTTPStatusError"
+
+["providers.py::HTTPStatusError.__init__"]
+go = "internal/providers/chat.HTTPStatusError"
+
+["providers.py::_retry_after"]
+go = "internal/providers/chat.RetryAfter"
+
+["providers.py::response_timeout"]
+go = "internal/providers/chat.ResponseTimeout"
+
+["providers.py::stall_timeout"]
+go = "internal/providers/chat.StallTimeout"
+
+["providers.py::image_mime"]
+go = "internal/providers/anthropic.ImageMime"
+
+["providers.py::_data_url"]
+go = "internal/providers/anthropic.dataURL"
+
+["providers.py::_text"]
+go = "internal/providers/chat.Text"
+
+["providers.py::Responses"]
+go = "internal/providers/responses.Responses"
+
+["providers.py::Responses.user"]
+go = "internal/providers/responses.Responses.User"
+
+["providers.py::Responses.note"]
+go = "internal/providers/responses.Responses.Note"
+
+["providers.py::Responses.add_note"]
+go = "internal/providers/responses.Responses.AddNote"
+
+["providers.py::Responses.pair_calls"]
+go = "internal/providers/responses.Responses.PairCalls"
+
+["providers.py::Responses.tool_result"]
+go = "internal/providers/responses.Responses.ToolResult"
+
+["providers.py::Responses.digest"]
+go = "internal/providers/responses.Responses.Digest"
+
+["providers.py::Responses.open_calls"]
+go = "internal/providers/responses.Responses.OpenCalls"
+
+["providers.py::Responses.strip_images"]
+go = "internal/providers/responses.Responses.StripImages"
+
+["providers.py::Responses.strip_reasoning"]
+go = "internal/providers/responses.Responses.StripReasoning"
+
+["providers.py::Responses.sendable"]
+go = "internal/providers/responses.Responses.Sendable"
+
+["providers.py::Responses.body"]
+go = "internal/providers/responses.Responses.Body"
+
+["providers.py::Responses.send"]
+go = "internal/providers/responses.Responses.Send"
+
+["providers.py::Responses.steerable"]
+go = "internal/providers/responses.Responses.Steerable"
+wire = "loop"
+
+["providers.py::Responses.send_ws"]
+go = "internal/providers/responses.Responses.sendWS"
+
+["providers.py::_wsclient"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_abort_socket"]
+go = "internal/providers/responses.abortSocket"
+
+["providers.py::_SocketTracker"]
+go = "internal/providers/responses.SocketTracker"
+
+["providers.py::_SocketTracker.__init__"]
+go = "internal/providers/responses.SocketTracker"
+
+["providers.py::_SocketTracker.track"]
+go = "internal/providers/responses.SocketTracker.Track"
+
+["providers.py::_SocketTracker.abort"]
+go = "internal/providers/responses.SocketTracker.Abort"
+
+["providers.py::_SocketTracker.__enter__"]
+go = "internal/providers/responses.SocketTracker"
+
+["providers.py::_SocketTracker.__exit__"]
+go = "internal/providers/responses.SocketTracker"
+
+["providers.py::_StallWatch"]
+go = "internal/providers/responses.StallWatch"
+
+["providers.py::_StallWatch.__init__"]
+go = "internal/providers/responses.newStallWatch"
+
+["providers.py::_StallWatch.data"]
+go = "internal/providers/responses.StallWatch.Data"
+
+["providers.py::_StallWatch.lines"]
+go = "internal/providers/responses.StallWatch.Lines"
+
+["providers.py::_StallWatch.ended"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_StallWatch.error"]
+go = "internal/providers/responses.StallWatch.Error"
+
+["providers.py::_StallWatch._run"]
+go = "internal/providers/responses.StallWatch.run"
+
+["providers.py::_StallWatch.start"]
+go = "internal/providers/responses.StallWatch.Start"
+
+["providers.py::_StallWatch.stop"]
+go = "internal/providers/responses.StallWatch.Stop"
+
+["providers.py::_StallWatch.__enter__"]
+go = "internal/providers/responses.StallWatch"
+
+["providers.py::_StallWatch.__exit__"]
+go = "internal/providers/responses.StallWatch"
+
+["providers.py::_abortable_opener"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_TrackedNetStream"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_TrackedNetStream.__init__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_TrackedNetStream.start_tls"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_TrackedNetStream.__getattr__"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_hook_httpx_sockets"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_post"]
+go = "internal/providers/responses.post"
+
+["providers.py::_chat_target"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_chat_sends_reasoning"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_chat_effort"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_mistral_id"]
+go = "internal/providers/chat.MistralID"
+
+["providers.py::_merge_stream_list"]
+go = "internal/providers/chat.MergeStreamList"
+
+["providers.py::_chat_mark_anthropic_cache"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Chat"]
+go = "internal/providers/chat.Chat"
+
+["providers.py::Chat.user"]
+go = "internal/providers/chat.Chat.User"
+
+["providers.py::Chat.note"]
+go = "internal/providers/chat.Chat.Note"
+
+["providers.py::Chat.add_note"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Chat.tool_result"]
+go = "internal/providers/chat.Chat.ToolResult"
+
+["providers.py::Chat.pair_calls"]
+go = "internal/providers/chat.Chat.PairCalls"
+
+["providers.py::Chat.digest"]
+go = "internal/providers/chat.Chat.Digest"
+
+["providers.py::Chat.open_calls"]
+go = "internal/providers/chat.Chat.OpenCalls"
+
+["providers.py::Chat.strip_images"]
+go = "internal/providers/chat.Chat.StripImages"
+
+["providers.py::Chat.strip_reasoning"]
+go = "internal/providers/chat.Chat.StripReasoning"
+
+["providers.py::Chat.tools"]
+go = "internal/providers/chat.Chat.Tools"
+
+["providers.py::Chat.normalize_parts"]
+go = "internal/providers/chat.Chat.NormalizeParts"
+
+["providers.py::Chat.body"]
+go = "internal/providers/chat.Chat.Body"
+
+["providers.py::Chat.send"]
+go = "internal/providers/chat.Chat.Send"
+
+["providers.py::Chat.from_json"]
+go = "internal/providers/chat.Chat.FromJSON"
+
+["providers.py::Chat.usage"]
+go = "internal/providers/chat.Chat.Usage"
+
+["providers.py::Chat.read_stream"]
+go = "internal/providers/common.ReadStream"
+
+["providers.py::claude_name"]
+go = "internal/providers/anthropic.ClaudeName"
+
+["providers.py::deployment"]
+go = "internal/providers/chat.Deployment"
+
+["providers.py::takes_system"]
+go = "internal/providers/anthropic.TakesSystem"
+
+["providers.py::anthropic_client"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic"]
+go = "internal/providers/common.ANTHROPIC"
+
+["providers.py::Anthropic.user"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.note"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.add_note"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.pair_calls"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.cache_points"]
+go = "internal/providers/anthropic.CachePoints"
+
+["providers.py::Anthropic.tool_result"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.clean_block"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.digest"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.open_calls"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.strip_images"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.strip_reasoning"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.sendable"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.joined_results"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.tools"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.valid_image_source"]
+go = "internal/providers/chat.validImageSource"
+
+["providers.py::Anthropic.materialize_images"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.params"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.send"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Anthropic.relay"]
+go = "internal/providers/anthropic.relay"
+
+["providers.py::Copilot"]
+go = "internal/providers/common.COPILOT"
+wire = "loop"
+
+["providers.py::Copilot.__init__"]
+go = "internal/providers/common.COPILOT"
+wire = "loop"
+
+["providers.py::Copilot.close"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::Copilot.send"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_anthropic_id"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_plain"]
+go = "internal/providers/chat.Plain"
+
+["providers.py::_anthropic_parts"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::to_anthropic"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::_responses_parts"]
+go = "internal/providers/chat.ResponsesParts"
+
+["providers.py::to_responses"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::responses_to_chat"]
+go = "internal/providers/chat.ResponsesToChat"
+
+["providers.py::chat_to_responses"]
+go = "internal/providers/chat.ChatToResponses"
+
+["providers.py::convert"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["providers.py::get"]
+go = "internal/providers/anthropic.get"
+
+["providers.py::key_env"]
+go = "internal/providers/anthropic.KeyEnv"
+
+["providers.py::api_key"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+
+["shellenv.py::filter_env"]
+go = "internal/shellenv.FilterEnv"
+
+["wsclient.py::HandshakeError"]
+go = "internal/wsclient.HandshakeError"
+wire = "loop"
+
+["wsclient.py::HandshakeError.__init__"]
+go = "internal/wsclient.HandshakeError"
+wire = "loop"
+
+["wsclient.py::Closed"]
+go = "internal/wsclient.Closed"
+wire = "loop"
+
+["wsclient.py::_proxy_for"]
+go = "internal/wsclient.proxyFor"
+wire = "loop"
+
+["wsclient.py::_connect"]
+go = "internal/wsclient.connect"
+wire = "loop"
+
+["wsclient.py::WebSocket"]
+go = "internal/wsclient.WebSocket"
+wire = "loop"
+
+["wsclient.py::WebSocket.__init__"]
+go = "internal/wsclient.WebSocket"
+wire = "loop"
+
+["wsclient.py::WebSocket.send_json"]
+go = "internal/wsclient.WebSocket.SendJSON"
+wire = "loop"
+
+["wsclient.py::WebSocket._send"]
+go = "internal/wsclient.WebSocket.send"
+wire = "loop"
+
+["wsclient.py::WebSocket._read"]
+go = "internal/wsclient.WebSocket.read"
+wire = "loop"
+
+["wsclient.py::WebSocket.recv_json"]
+go = "internal/wsclient.WebSocket.RecvJSON"
+wire = "loop"
+
+["wsclient.py::WebSocket.close"]
+go = "internal/wsclient.WebSocket.Close"
+wire = "loop"
+
+["wsclient.py::_mask"]
+pending = "no Go symbol found by name: map it to the Go counterpart or port it"

@@ -1,0 +1,3 @@
+# Terminal-Bench 2.0 dataset tasks that do not fit this Mac's Docker (12 CPUs / ~11.9 GB RAM): one "task: reason" per line.
+# bench/report.py copies these into docs/results/results.json; scripts/verify_goal.py (B1) requires every dataset task to be
+# either run on both harnesses or listed here.

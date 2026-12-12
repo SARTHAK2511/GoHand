@@ -14,7 +14,7 @@ help: ## list targets
 parity: venv ## run the full offline verifier
 	@mkdir -p $(LOGS) bin
 	@rm -f $(LOGS)/go_test.json $(LOGS)/runtime_tests.xml $(LOGS)/diff/results.json
-	@go build -o $(BIN) ./cmd/gohand > $(LOGS)/build.log 2>&1 || echo "go build failed: see $(LOGS)/build.log"
+	@go build -o $(BIN) ./cmd/gohand > $(LOGS)/build.log 2>&1 && go build -o $(dir $(BIN))gohand-drive ./cmd/gohand-drive >> $(LOGS)/build.log 2>&1 || echo "go build failed: see $(LOGS)/build.log"
 	@go test -json ./... > $(LOGS)/go_test.json 2> $(LOGS)/go_test.err || true
 	@$(PY) parity/diff/run_diff.py --go-bin $(abspath $(BIN)) > $(LOGS)/diff.log 2>&1 || true
 	@GOHAND_BIN=$(abspath $(BIN)) parity/runtime_tests/run.sh go || true
@@ -33,6 +33,7 @@ test: venv ## go vet, go test and parity tooling tests
 build: ## build bin/gohand and the static linux/amd64 binary
 	@mkdir -p bin
 	go build -o $(BIN) ./cmd/gohand
+	go build -o bin/gohand-drive ./cmd/gohand-drive
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o bin/gohand-linux-amd64 ./cmd/gohand
 
 # parity/.venv: Python 3.12 + pytest + the pinned runtime's third-party deps (the runtime itself is imported from ../freehand/src).

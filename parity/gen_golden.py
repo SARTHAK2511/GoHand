@@ -177,6 +177,7 @@ GENERATORS = {
     "providers_anthropic": lambda: __import__("gen_providers_anthropic").gen(),
     "auth": lambda: __import__("gen_auth").gen(),
     "loop": lambda: __import__("gen_loop").gen(),
+    "wsclient": lambda: __import__("gen_wsclient").gen(),
     # Later phases add: "bashtool", "shellenv", "compaction", "progress", "calltrace", "providers_responses",
     # "providers_chat", "providers_anthropic", "auth", "loop" (truncate_middle, estimate/context_tokens/fingerprint,
     # pricing/base_model/cost, retry_delay, error classification, ...). One function per package.

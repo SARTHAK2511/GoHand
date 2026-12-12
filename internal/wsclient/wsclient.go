@@ -96,7 +96,7 @@ func proxyFor(scheme, host string) *url.URL {
 func dial(host string, port int, timeout time.Duration, onSocket func(net.Conn) error) (net.Conn, error) {
 	c, err := net.DialTimeout("tcp", net.JoinHostPort(host, strconv.Itoa(port)), timeout)
 	if err != nil {
-		return nil, err
+		return nil, osError(err)
 	}
 	dc := &deadlineConn{Conn: c, timeout: timeout}
 	if onSocket != nil {
@@ -351,7 +351,7 @@ func (w *WebSocket) fill() error {
 	if err.Error() == "EOF" {
 		return errEOF
 	}
-	return err
+	return osError(err)
 }
 
 func (w *WebSocket) read(n int) ([]byte, error) {
@@ -403,9 +403,11 @@ func (w *WebSocket) send(opcode byte, data []byte) error {
 		return &Closed{"the connection is closed"}
 	}
 	_, err := w.conn.Write(frame)
-	return err
+	return osError(err)
 }
 
+// maskBytes is _mask: XOR with the 4-byte mask. Python switches between a generator (short payloads) and one big
+// integer XOR (4096+ bytes) for speed; both give this result, which is all Go needs one loop for.
 func maskBytes(data, mask []byte) []byte {
 	out := make([]byte, len(data))
 	for i, b := range data {

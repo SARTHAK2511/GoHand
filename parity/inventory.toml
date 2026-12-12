@@ -343,8 +343,9 @@ go = "internal/auth.Store.AccessToken"
 ["auth.py::_clear_tokens"]
 go = "internal/auth.clearTokens"
 
+# same checks, error texts and field set; golden vectors apply_token_response
 ["auth.py::_apply_token_response"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/auth.applyTokenResponse"
 
 ["auth.py::_Callback"]
 go = "internal/auth.callback"
@@ -373,8 +374,9 @@ go = "internal/auth.ListModels"
 ["auth.py::google_credentials_file"]
 go = "internal/auth.GoogleCredentialsFile"
 
+# Python asks importlib for the optional google.auth library; the Go port carries the whole sign-in, so it is always there
 ["auth.py::google_installed"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/auth.googleInstalled"
 
 ["auth.py::google_problem"]
 go = "internal/auth.GoogleProblem"
@@ -385,8 +387,9 @@ go = "internal/auth.GoogleToken"
 ["calltrace.py::trace_dir"]
 go = "internal/calltrace.TraceDir"
 
+# json.dumps(v, ensure_ascii=False, separators=(',', ':')): jsonx Compact marshal, key order kept
 ["calltrace.py::_json"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/calltrace.compact"
 
 ["calltrace.py::_sha"]
 go = "internal/calltrace.sha"
@@ -436,17 +439,21 @@ go = "internal/calltrace.Reader.Check"
 ["calltrace.py::Reader.output"]
 go = "internal/calltrace.Reader.Output"
 
+# the agent view with its own request input (viewOverride) that shares cancel, transports and accounting with the agent
 ["compaction.py::SummaryRequest"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.view"
 
+# cfg copy, no items/tools/request ends, compaction.System prompt
 ["compaction.py::SummaryRequest.__init__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.newSummaryRequest"
 
+# a view without an override reads through to the agent
 ["compaction.py::SummaryRequest.__getattr__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.view"
 
+# an attribute the request owns is set on the request, any other (the active stream) on the agent
 ["compaction.py::SummaryRequest.__setattr__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.view.setRequestEnds"
 
 ["compaction.py::validate"]
 go = "internal/compaction.Validate"
@@ -638,8 +645,9 @@ wire = "loop"
 ["providers.py::Responses.send_ws"]
 go = "internal/providers/responses.Responses.sendWS"
 
+# Python imports the wsclient module lazily; Go links it, openWS is the WebSocket construction it serves (timeout, tracker.track as on_socket)
 ["providers.py::_wsclient"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.openWS"
 
 ["providers.py::_abort_socket"]
 go = "internal/providers/responses.abortSocket"
@@ -674,8 +682,9 @@ go = "internal/providers/responses.StallWatch.Data"
 ["providers.py::_StallWatch.lines"]
 go = "internal/providers/responses.StallWatch.Lines"
 
+# a fired watch turns a clean end of the body into the stall error
 ["providers.py::_StallWatch.ended"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.StallWatch.ended"
 
 ["providers.py::_StallWatch.error"]
 go = "internal/providers/responses.StallWatch.Error"
@@ -695,23 +704,29 @@ go = "internal/providers/responses.StallWatch"
 ["providers.py::_StallWatch.__exit__"]
 go = "internal/providers/responses.StallWatch"
 
+# an HTTP client whose every connection is registered with the tracker (dialer instead of create_connection wrapping), so cancel/stall cuts reach a call before headers
 ["providers.py::_abortable_opener"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.newClient"
 
+# a connection registered with the call's tracker; embedded net.Conn is the __getattr__ forwarding
 ["providers.py::_TrackedNetStream"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.trackedConn"
 
+# track(sock) at construction; a cancelled/aborted call cuts the socket and errors
 ["providers.py::_TrackedNetStream.__init__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.newTrackedConn"
 
+# net/http runs TLS over the tracked connection itself, so the upgraded stream needs no second wrapper: cutting the raw socket cuts it
 ["providers.py::_TrackedNetStream.start_tls"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.trackedConn"
 
+# embedded net.Conn forwards every other method
 ["providers.py::_TrackedNetStream.__getattr__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/responses.trackedConn"
 
+# the Anthropic SDK's httpx sockets are made cancel-able in Python; the Go request runs under a context that Agent.SetAbort cancels, which closes every connection of the call, one still being dialled included
 ["providers.py::_hook_httpx_sockets"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Send"
 
 ["providers.py::_post"]
 go = "internal/providers/responses.post"
@@ -958,5 +973,6 @@ wire = "loop"
 go = "internal/wsclient.WebSocket.Close"
 wire = "loop"
 
+# XOR with the 4-byte mask; Python's two code paths (generator, big-int) give this one result; golden vectors wsclient mask
 ["wsclient.py::_mask"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/wsclient.maskBytes"

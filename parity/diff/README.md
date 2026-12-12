@@ -22,3 +22,10 @@ tests/test_runtime.py, test_compaction.py, test_providers.py (config keys go in 
 factory runs once per side so scripts must be stateless closures. If a new volatile field appears in a diff,
 extend `normalise()` AND add an ALLOWLIST row; otherwise fix the Go port.
 Existing: `hello` (bash call then finish).
+
+## Driven sessions (an interface that types)
+`Session.drive` (e.g. `{"steerable": True, "messages": [{"text": "...", "delay": 0.4}]}`) runs both sides under a
+driver instead of the plain binaries: `drivers/py_drive.py` (the Python runtime with `steerable` set and messages sent
+through `Agent.queue_message`) against `bin/gohand-drive` (`cmd/gohand-drive`, built next to `bin/gohand` by `make
+parity`/`make build`; override with `GOHAND_DRIVE_BIN`). Used by `ws_steer_*` (sessions/ws_steer.py, with the
+WebSocket fake in sessions/ws_fake.py), because the headless runtime never sets `steerable`.

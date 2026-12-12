@@ -35,6 +35,9 @@ class Session:
     setup: Callable[[Path, Path], None] | None = None
     expect_rc: int | None = None
     doc: str = ""
+    # An "interface" that types into the agent (see drivers/py_drive.py, cmd/gohand-drive): $FH_DRIVE JSON, e.g.
+    # {"steerable": true, "messages": [{"text": "...", "delay": 0.3}]}. None: the plain headless binaries.
+    drive: dict | None = None
 
 
 # ---- running one side ------------------------------------------------------------------------------------------ #
@@ -63,7 +66,16 @@ def run_side(s: Session, root: Path, impl: str, go_bin: str | None, timeout: int
             s.setup(h, work)
         home = root / "freehand-home"
         env = _env(h, home, s.env)
-        if impl == "python":
+        if s.drive is not None:
+            env["FH_DRIVE"] = json.dumps(s.drive)
+            if impl == "python":
+                driver = str(Path(__file__).resolve().parent / "drivers" / "py_drive.py")
+                cmd = ["bash", "-c", 'cd "$FREEHAND_SESSION" || exit 2; mkdir -p log .state; exec python3 "$FH_DRIVER" 2>> log/stderr.log']
+                env["FH_DRIVER"] = driver
+            else:
+                cmd = ["bash", "-c", 'cd "$FREEHAND_SESSION" || exit 2; mkdir -p log .state; exec "$GOHAND_BIN" 2>> log/stderr.log']
+                env["GOHAND_BIN"] = os.environ.get("GOHAND_DRIVE_BIN") or str(Path(str(go_bin)).with_name("gohand-drive"))
+        elif impl == "python":
             cmd = ["bash", str(h / "src" / "run.sh")]
         else:
             # run.sh, minus python: cd to the session, make log/.state, send stderr to log/stderr.log.

@@ -165,7 +165,7 @@ func (a respAgent) SetAbort(f func())                 { a.v.a.setAbort(f) }
 func (a respAgent) SetLastTransport(s string)         { a.v.a.lastTransport = s }
 func (a respAgent) SetResponseStarted(b bool)         { a.v.a.responseStarted = b }
 func (a respAgent) SetResp(c io.Closer)               { a.v.a.setResp(c) }
-func (a respAgent) SetSteer(f func(text string) bool) { a.v.a.steer = f }
+func (a respAgent) SetSteer(f func(text string) bool) { a.v.a.setSteer(f) }
 func (a respAgent) OnStream(kind string, d *jsonx.Object) {
 	_ = a.v.a.onStream(kind, d)
 }

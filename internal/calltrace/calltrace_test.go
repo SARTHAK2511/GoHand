@@ -158,3 +158,13 @@ func TestGolden(t *testing.T) {
 	}
 	t.Logf("checked %v", counts)
 }
+
+// calltrace._json: json.dumps(v, ensure_ascii=False, separators=(",", ":")), key order kept (compared with the
+// string Python produces for the same value).
+func TestCompactIsPythonJSON(t *testing.T) {
+	v := jsonx.Obj("b", int64(1), "a", []any{"é😀", jsonx.Obj("z", nil, "y", 1.5)}, "u", " \"\\\n")
+	want := "{\"b\":1,\"a\":[\"é😀\",{\"z\":null,\"y\":1.5}],\"u\":\" \\\"\\\\\\n\"}"
+	if got := compact(v); got != want {
+		t.Fatalf("got %s want %s", got, want)
+	}
+}

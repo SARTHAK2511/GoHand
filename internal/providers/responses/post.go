@@ -19,21 +19,9 @@ import (
 
 func fmtG(f float64) string { return strconv.FormatFloat(f, 'g', -1, 64) }
 
-// timeoutConn applies the socket timeout to every operation (Python's per-call settimeout).
-type timeoutConn struct {
-	net.Conn
-	d time.Duration
-}
-
-func (c *timeoutConn) Read(b []byte) (int, error) {
-	c.Conn.SetReadDeadline(time.Now().Add(c.d))
-	return c.Conn.Read(b)
-}
-func (c *timeoutConn) Write(b []byte) (int, error) {
-	c.Conn.SetWriteDeadline(time.Now().Add(c.d))
-	return c.Conn.Write(b)
-}
-
+// newClient is _abortable_opener: an HTTP client whose every connection is registered with the tracker (Python wraps
+// create_connection of http.client; here the dialer does it), so a cancel or a stall cut reaches a call that has not
+// had response headers yet. Keep-alive is off and redirects follow urllib's rules.
 func newClient(tr *SocketTracker, timeout time.Duration) *http.Client {
 	d := &net.Dialer{Timeout: timeout}
 	t := &http.Transport{
@@ -44,11 +32,7 @@ func newClient(tr *SocketTracker, timeout time.Duration) *http.Client {
 			if err != nil {
 				return nil, err
 			}
-			tc := &timeoutConn{Conn: c, d: timeout}
-			if err := tr.Track(tc); err != nil {
-				return nil, err
-			}
-			return tc, nil
+			return newTrackedConn(c, timeout, tr.Track)
 		},
 		TLSHandshakeTimeout: timeout,
 	}

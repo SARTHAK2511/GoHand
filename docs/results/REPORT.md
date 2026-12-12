@@ -1,6 +1,6 @@
 # gohand vs Freehand on Terminal-Bench 4 and custom sanity tasks
 
-Generated 2026-12-12 16:58 by `bench/report.py` from `jobs` job dirs.
+Generated 2026-12-12 18:54 by `bench/report.py` from `jobs` job dirs at commit `7b44706e902c74db1afa880c6d8974b2ce757533`.
 
 ## Configuration
 
@@ -175,3 +175,10 @@ Each trial is classified as OK (reward 1), model-failure (reward 0 from a clean 
 - One trial per task: model sampling variance means the two harnesses can differ in pass/fail even if behaviourally identical; the equivalence evidence is `make parity`, not these outcomes.
 - Agent timeout is 0.125x the task timeout (1 h cap) and verifier timeout is 3x; both identical for the two harnesses.
 - Cost uses a Bedrock list price taken from third-party trackers, while the model was actually served through an OpenAI-compatible endpoint; the dollar figures are a standardised estimate, not an invoice.
+
+## Full Terminal-Bench 2.0 coverage
+
+Machine-readable: `docs/results/results.json`. 89 dataset tasks: 5 run on both harnesses, 0 skipped with a recorded reason (`bench/tb2_skipped.txt`).
+
+- Real GLM-5 spend (full TB 2.0, $1.00 / $3.20 per 1M tokens, cached billed as input): **$2.21** of budget **$100.00**. The flat status-line meter ($22.56) is shown for reference only and is not used for the budget.
+- GoHand harness-caused failures: **0**. Freehand harness-caused failures: **0**.

@@ -1,0 +1,599 @@
+{
+ "budget_usd": 100.0,
+ "dataset": "terminal-bench-2",
+ "generated": "2026-12-12T18:54:51.383120+05:30",
+ "generated_epoch": 1797081891.38312,
+ "git_sha": "7b44706e902c74db1afa880c6d8974b2ce757533",
+ "harness_caused": {
+  "freehand": 0,
+  "gohand": 0
+ },
+ "metered_cost_usd_total": 22.56042,
+ "price_usd_per_1m": {
+  "input": 1.0,
+  "output": 3.2
+ },
+ "real_cost_usd_total": 2.2100898000000004,
+ "tasks": [
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "adaptive-rejection-sampler"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "bn-fit-modify"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "break-filter-js-from-html"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "build-cython-ext"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "build-pmars"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "build-pov-ray"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "caffe-cifar-10"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "cancel-async-tasks"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "chess-best-move"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "circuit-fibsqrt"
+  },
+  {
+   "harnesses": {
+    "freehand": {
+     "class": "OK",
+     "metered_cost_usd": 2.32468,
+     "real_cost_usd": 0.22406920000000002,
+     "reward": 1.0,
+     "tokens": {
+      "cached": 0,
+      "input": 209138,
+      "output": 4666
+     },
+     "trial": "cobol-modernization__XC7rabQ",
+     "wall_seconds": 88.09083
+    },
+    "gohand": {
+     "class": "OK",
+     "metered_cost_usd": 1.2828,
+     "real_cost_usd": 0.1196454,
+     "reward": 1.0,
+     "tokens": {
+      "cached": 0,
+      "input": 104295,
+      "output": 4797
+     },
+     "trial": "cobol-modernization__WR9UAu6",
+     "wall_seconds": 77.896599
+    }
+   },
+   "skipped": null,
+   "task": "cobol-modernization"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "code-from-image"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "compile-compcert"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "configure-git-webserver"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "constraints-scheduling"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "count-dataset-tokens"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "crack-7z-hash"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "custom-memory-heap-crash"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "db-wal-recovery"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "distribution-search"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "dna-assembly"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "dna-insert"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "extract-elf"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "extract-moves-from-video"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "feal-differential-cryptanalysis"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "feal-linear-cryptanalysis"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "filter-js-from-html"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "financial-document-processor"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "fix-code-vulnerability"
+  },
+  {
+   "harnesses": {
+    "freehand": {
+     "class": "OK",
+     "metered_cost_usd": 0.39356,
+     "real_cost_usd": 0.0373256,
+     "reward": 1.0,
+     "tokens": {
+      "cached": 0,
+      "input": 33716,
+      "output": 1128
+     },
+     "trial": "fix-git__RhioHZW",
+     "wall_seconds": 46.264356
+    },
+    "gohand": {
+     "class": "OK",
+     "metered_cost_usd": 0.36376,
+     "real_cost_usd": 0.034788400000000004,
+     "reward": 1.0,
+     "tokens": {
+      "cached": 0,
+      "input": 31966,
+      "output": 882
+     },
+     "trial": "fix-git__wWqaNyf",
+     "wall_seconds": 42.128004
+    }
+   },
+   "skipped": null,
+   "task": "fix-git"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "fix-ocaml-gc"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "gcode-to-text"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "git-leak-recovery"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "git-multibranch"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "gpt2-codegolf"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "headless-terminal"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "hf-model-inference"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "install-windows-3-11"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "kv-store-grpc"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "large-scale-text-editing"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "largest-eigenval"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "llm-inference-batching-scheduler"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "log-summary-date-ranges"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "mailman"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "make-doom-for-mips"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "make-mips-interpreter"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "mcmc-sampling-stan"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "merge-diff-arc-agi-task"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "model-extraction-relu-logits"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "modernize-scientific-stack"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "mteb-leaderboard"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "mteb-retrieve"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "multi-source-data-merger"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "nginx-request-logging"
+  },
+  {
+   "harnesses": {
+    "freehand": {
+     "class": "model-failure",
+     "metered_cost_usd": 0.29633,
+     "real_cost_usd": 0.0270806,
+     "reward": 0.0,
+     "tokens": {
+      "cached": 0,
+      "input": 22543,
+      "output": 1418
+     },
+     "trial": "openssl-selfsigned-cert__4b85y7w",
+     "wall_seconds": 54.126078
+    },
+    "gohand": {
+     "class": "OK",
+     "metered_cost_usd": 0.24498,
+     "real_cost_usd": 0.0220788,
+     "reward": 1.0,
+     "tokens": {
+      "cached": 0,
+      "input": 17778,
+      "output": 1344
+     },
+     "trial": "openssl-selfsigned-cert__J7qNbNH",
+     "wall_seconds": 58.36628
+    }
+   },
+   "skipped": null,
+   "task": "openssl-selfsigned-cert"
+  },
+  {
+   "harnesses": {
+    "freehand": {
+     "class": "model-failure",
+     "metered_cost_usd": 2.15234,
+     "real_cost_usd": 0.2120804,
+     "reward": 0.0,
+     "tokens": {
+      "cached": 0,
+      "input": 206474,
+      "output": 1752
+     },
+     "trial": "overfull-hbox__mkEy7dx",
+     "wall_seconds": 155.195516
+    },
+    "gohand": {
+     "class": "model-failure",
+     "metered_cost_usd": 15.10171,
+     "real_cost_usd": 1.4966206000000002,
+     "reward": 0.0,
+     "tokens": {
+      "cached": 0,
+      "input": 1472531,
+      "output": 7528
+     },
+     "trial": "overfull-hbox__ckxQVJV",
+     "wall_seconds": 226.896637
+    }
+   },
+   "skipped": null,
+   "task": "overfull-hbox"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "password-recovery"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "path-tracing"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "path-tracing-reverse"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "polyglot-c-py"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "polyglot-rust-c"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "portfolio-optimization"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "protein-assembly"
+  },
+  {
+   "harnesses": {
+    "freehand": {
+     "class": "model-failure",
+     "metered_cost_usd": 0.1353,
+     "real_cost_usd": 0.012154799999999999,
+     "reward": 0.0,
+     "tokens": {
+      "cached": 0,
+      "input": 9710,
+      "output": 764
+     },
+     "trial": "prove-plus-comm__S8GBkDe",
+     "wall_seconds": 59.991459
+    },
+    "gohand": {
+     "class": "model-failure",
+     "metered_cost_usd": 0.26496,
+     "real_cost_usd": 0.024246,
+     "reward": 0.0,
+     "tokens": {
+      "cached": 0,
+      "input": 20246,
+      "output": 1250
+     },
+     "trial": "prove-plus-comm__ReRpA7X",
+     "wall_seconds": 245.214774
+    }
+   },
+   "skipped": null,
+   "task": "prove-plus-comm"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "pypi-server"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "pytorch-model-cli"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "pytorch-model-recovery"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "qemu-alpine-ssh"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "qemu-startup"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "query-optimize"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "raman-fitting"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "regex-chess"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "regex-log"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "reshard-c4-data"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "rstan-to-pystan"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "sam-cell-seg"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "sanitize-git-repo"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "schemelike-metacircular-eval"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "sparql-university"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "sqlite-db-truncate"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "sqlite-with-gcov"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "torch-pipeline-parallelism"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "torch-tensor-parallelism"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "train-fasttext"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "tune-mjcf"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "video-processing"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "vulnerable-secret"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "winning-avg-corewars"
+  },
+  {
+   "harnesses": {},
+   "skipped": null,
+   "task": "write-compressor"
+  }
+ ]
+}

@@ -35,4 +35,9 @@ The oracle's headless `run()` never calls the interactive half of `Agent` (obser
 `lock_conflict`, `other_process`/`edit_transcript` (items), `post_turn`, `finish`, `sleep`, `state` (cfg_keys).
 User hooks and a two-API fake server are in `sessions/_interactive.py`. Files: observer_cases, hooks_cases, inbox_cases,
 switch_api_cases, tools_gate_cases, interactive_cases.
+A plan that is one `main` op, `{"op": "main", "steerable": true, "messages": [{"text": "...", "delay": 0.4}]}`, runs the
+whole headless runtime (`agent.main()` / `loop.MainWith`) as an interface that types into it: `steerable` is set and each
+message is sent through `queue_message` once a steerable call is running, `delay` seconds later (`drive.py:run_main`,
+`runMain` in drive.go). No `log/drive.json`; the exit code is the runtime's. Used by `ws_steer_*` (sessions/ws_steer.py,
+with the WebSocket fake in sessions/ws_fake.py), because the headless runtime never sets `steerable`.
 

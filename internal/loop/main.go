@@ -22,12 +22,19 @@ func SessionDir() string {
 }
 
 // Main is agent.main(): the process exit code.
-func Main() int {
+func Main() int { return MainWith(nil) }
+
+// MainWith is Main for a caller that is an interface of the agent (`gohand drive`, the parity driver): setup gets
+// the agent before it runs, to set Steerable and to start whatever types into it.
+func MainWith(setup func(*Agent)) int {
 	defer copilot.CloseAll() // the bridge's atexit hook
 	agent, err := NewAgent(SessionDir())
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "Traceback (most recent call last):\n"+err.Error())
 		return 1
+	}
+	if setup != nil {
+		setup(agent)
 	}
 	// KeyboardInterrupt: the command's own session never sees Ctrl-C, so kill it, then take the crash path.
 	sig := make(chan os.Signal, 1)

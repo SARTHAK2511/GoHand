@@ -86,8 +86,16 @@ func GoogleCredentialsFile() string {
 	return ""
 }
 
+// googleInstalled is google_installed(): whether Google's sign-in library is there to use. Python asks importlib
+// whether `google.auth` (an optional extra, freehand-ai[vertex]) can be imported; the Go port carries the whole
+// sign-in (authorized-user refresh, service-account JWT, metadata server), so it is always there.
+func googleInstalled() bool { return true }
+
 // GoogleProblem is why there is no Google sign-in to use, in words for the person; "" when there seems to be one.
 func GoogleProblem() string {
+	if !googleInstalled() {
+		return GoogleInstall
+	}
 	if os.Getenv("GOOGLE_APPLICATION_CREDENTIALS") != "" {
 		f := GoogleCredentialsFile()
 		if st, err := os.Stat(f); err != nil || !st.Mode().IsRegular() {
@@ -246,6 +254,9 @@ func serviceAccountJWT(info Obj, aud string) (string, error) {
 // GoogleToken is an access token from the Google sign-in, refreshed when it is about to expire or when forced (the
 // service refused the last one). NeedLogin when there is none to use; AuthError when Google could not be reached.
 func GoogleToken(forceRefresh bool) (string, error) {
+	if !googleInstalled() {
+		return "", &NeedLogin{GoogleInstall}
+	}
 	googleMu.Lock()
 	defer googleMu.Unlock()
 	creds := googleCache

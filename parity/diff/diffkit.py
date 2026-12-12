@@ -37,6 +37,7 @@ class Session:
     doc: str = ""
     # Interactive session: a plan of Agent entry-point calls (observer, hooks, inbox, switch_api, ...) run by
     # drive.py (Python) and `gohand drive` (Go) instead of the headless run; see README.md. Writes log/drive.json.
+    # A plan that is one {"op": "main", ...} op runs the whole headless runtime under an "interface" instead.
     drive: list | None = None
 
 

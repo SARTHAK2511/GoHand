@@ -179,6 +179,7 @@ GENERATORS = {
     "loop": lambda: __import__("gen_loop").gen(),
     "copilot": lambda: __import__("gen_copilot").gen(),
     "interactive": lambda: __import__("gen_interactive").gen(),
+    "wsclient": lambda: __import__("gen_wsclient").gen(),
     # Later phases add: "bashtool", "shellenv", "compaction", "progress", "calltrace", "providers_responses",
     # "providers_chat", "providers_anthropic", "auth", "loop" (truncate_middle, estimate/context_tokens/fingerprint,
     # pricing/base_model/cost, retry_delay, error classification, ...). One function per package.

@@ -31,6 +31,11 @@ func Drive(planPath string) int {
 	po, _ := plan.(*jsonx.Object)
 	ops, _ := get(po, "ops").([]any)
 	root := SessionDir()
+	if len(ops) > 0 {
+		if first, _ := ops[0].(*jsonx.Object); first != nil && str(get(first, "op")) == "main" {
+			return runMain(first)
+		}
+	}
 	a, err := NewAgent(root)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -50,6 +55,29 @@ func Drive(planPath string) int {
 		return 1
 	}
 	return 0
+}
+
+// runMain is the plan's `main` op: the headless runtime with an interface that types into it (see run_main in
+// parity/diff/drive.py): Steerable is set and each of `messages` ({text, delay}) is sent in order once a steerable
+// call is running, `delay` seconds later.
+func runMain(op *jsonx.Object) int {
+	msgs, _ := get(op, "messages").([]any)
+	return MainWith(func(a *Agent) {
+		a.Steerable = truthy(get(op, "steerable"))
+		go func() {
+			for _, m := range msgs {
+				mo, _ := m.(*jsonx.Object)
+				for !a.SteerReady() {
+					time.Sleep(2 * time.Millisecond)
+				}
+				if d := get(mo, "delay"); d != nil {
+					f, _ := pyx.Float(d)
+					time.Sleep(time.Duration(f * float64(time.Second)))
+				}
+				a.QueueMessage(str(get(mo, "text")), nil)
+			}
+		}()
+	})
 }
 
 type driver struct {
@@ -161,9 +189,9 @@ func (d *driver) run(op *jsonx.Object) (res *jsonx.Object) {
 		a.SetToolsGate(nil)
 	case "steer":
 		if v := get(op, "on"); v == nil || truthy(v) {
-			a.steer = func(text string) bool { d.steerCalls = append(d.steerCalls, text); return true }
+			a.setSteer(func(text string) bool { d.steerCalls = append(d.steerCalls, text); return true })
 		} else {
-			a.steer = nil
+			a.setSteer(nil)
 		}
 	case "queue":
 		a.QueueMessage(str(get(op, "text")), listOf(get(op, "images")))

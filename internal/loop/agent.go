@@ -1548,7 +1548,7 @@ func (a *Agent) summarize(prepared *compaction.Prepared, originalCfg *jsonx.Obje
 		}
 	}
 	a.compacting = true
-	req := &view{a: a, ov: &viewOverride{cfg: copyObj(a.cfg), prompt: compaction.System, tools: []any{}}}
+	req := newSummaryRequest(a)
 	a.summaryReq = req
 	type task struct {
 		messages []any

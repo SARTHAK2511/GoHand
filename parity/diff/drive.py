@@ -29,9 +29,34 @@ def err(exc: BaseException) -> dict:
     return {"error": type(exc).__name__, "message": str(exc)}
 
 
+def run_main(op: dict) -> int:
+    """The headless runtime (`python3 src/agent.py`) with an interface that types into it: `steerable` is set (the
+    headless run never sets it, the terminal and web interfaces do) and `messages` ([{"text", "delay"}]) are sent in
+    order from a thread: wait until a steerable call is running (`agent._steer`), sleep `delay` seconds, then
+    agent.queue_message(text). Twin: loop.MainWith in `gohand drive`."""
+    init = A.Agent.__init__
+
+    def typing(ag) -> None:
+        for m in op.get("messages", []):
+            while ag._steer is None:
+                time.sleep(0.002)
+            time.sleep(float(m.get("delay", 0)))
+            ag.queue_message(m["text"])
+
+    def patched(self, *args, **kwargs):
+        init(self, *args, **kwargs)
+        self.steerable = bool(op.get("steerable"))
+        threading.Thread(target=typing, args=(self,), daemon=True).start()
+
+    A.Agent.__init__ = patched
+    return A.main()
+
+
 def main() -> int:
     plan = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     root = Path(os.environ["FREEHAND_SESSION"])
+    if plan["ops"] and plan["ops"][0]["op"] == "main":
+        return run_main(plan["ops"][0])
     agent = A.Agent(root)
     events: list[dict] = []
     steer_calls: list[str] = []

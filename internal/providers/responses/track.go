@@ -55,6 +55,36 @@ func (t *SocketTracker) Abort() {
 	}
 }
 
+// trackedConn is _TrackedNetStream: a connection registered with the call's tracker when it is made. Python needs a
+// wrapper class for each layer httpcore stacks on the socket (the raw stream, then start_tls's upgraded one, with
+// __getattr__ forwarding everything else); in Go the embedded net.Conn forwards the rest, and the TLS session
+// net/http starts runs over this very connection, so cutting it cuts the TLS stream too: start_tls needs no
+// counterpart. It also applies the socket timeout to every read and write (Python's per-call settimeout).
+type trackedConn struct {
+	net.Conn
+	d time.Duration
+}
+
+// newTrackedConn is _TrackedNetStream.__init__: track(sock). A call already aborted or cancelled gets its socket
+// cut and the "cancelled" error, as SocketTracker.track raises OSError("cancelled").
+func newTrackedConn(inner net.Conn, d time.Duration, track func(net.Conn) error) (net.Conn, error) {
+	c := &trackedConn{Conn: inner, d: d}
+	if err := track(c); err != nil {
+		return nil, err
+	}
+	return c, nil
+}
+
+func (c *trackedConn) Read(b []byte) (int, error) {
+	c.Conn.SetReadDeadline(time.Now().Add(c.d))
+	return c.Conn.Read(b)
+}
+
+func (c *trackedConn) Write(b []byte) (int, error) {
+	c.Conn.SetWriteDeadline(time.Now().Add(c.d))
+	return c.Conn.Write(b)
+}
+
 func newTracker(a Agent) *SocketTracker {
 	t := &SocketTracker{agent: a}
 	a.SetAbort(t.Abort)
@@ -66,6 +96,7 @@ func (t *SocketTracker) release() { t.agent.SetAbort(nil) }
 var keepaliveData = regexp.MustCompile(`^data:[ \t\n\r\f\v]*\{[ \t\n\r\f\v]*"type"[ \t\n\r\f\v]*:[ \t\n\r\f\v]*"(?:ping|keepalive)"`)
 
 // StallWatch is the idle limit of a stream, counted in reply data rather than in bytes.
+// (_StallWatch.__enter__/__exit__ are Start and Finish; the Python context manager has no other Go form.)
 type StallWatch struct {
 	tracker *SocketTracker
 	limit   float64
@@ -92,8 +123,10 @@ func (w *StallWatch) Lines(next common.LineIter) common.LineIter {
 	return func() ([]byte, error) {
 		raw, err := next()
 		if err != nil {
-			if err.Error() == "EOF" && w.Fired() {
-				return nil, w.Error()
+			if err.Error() == "EOF" {
+				if serr := w.ended(); serr != nil {
+					return nil, serr
+				}
 			}
 			return nil, err
 		}
@@ -102,6 +135,15 @@ func (w *StallWatch) Lines(next common.LineIter) common.LineIter {
 		}
 		return raw, nil
 	}
+}
+
+// ended is _StallWatch.ended: the stream ended without an error, but a socket cut by the watch can read as a clean
+// end of the body, so a fired watch turns it into the stall.
+func (w *StallWatch) ended() error {
+	if w.Fired() {
+		return w.Error()
+	}
+	return nil
 }
 
 func (w *StallWatch) run() {

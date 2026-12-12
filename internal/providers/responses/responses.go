@@ -466,6 +466,13 @@ func (Responses) Steerable(a Agent) bool {
 	return host == "api.openai.com" && gptRe.MatchString(slug)
 }
 
+// openWS is _wsclient() plus the WebSocket constructor call: Python imports the wsclient module lazily (its own
+// directory holds the siblings when the runtime runs as a script); Go links the package, so what is left is the
+// connect, with the socket timeout and every socket of the connection registered with the call's tracker.
+func openWS(wsURL string, headers [][2]string, timeout float64, tracker *SocketTracker) (*wsclient.WebSocket, error) {
+	return wsclient.Dial(wsURL, headers, timeout, 15.0, tracker.Track)
+}
+
 func (r Responses) sendWS(a Agent, url string, headers [][2]string, body *jsonx.Object) (*jsonx.Object, error) {
 	timeout, err := common.ResponseTimeout(a.Cfg())
 	if err != nil {
@@ -482,7 +489,7 @@ func (r Responses) sendWS(a Agent, url string, headers [][2]string, body *jsonx.
 	if strings.HasPrefix(url, "http") {
 		wsURL = "ws" + url[len("http"):]
 	}
-	ws, err := wsclient.Dial(wsURL, headers, timeout, 15.0, tracker.Track)
+	ws, err := openWS(wsURL, headers, timeout, tracker)
 	if err != nil {
 		return nil, err
 	}

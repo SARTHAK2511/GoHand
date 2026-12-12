@@ -76,11 +76,10 @@ func (a *Agent) observe(kind string, kv ...any) {
 }
 
 // QueueMessage is queue_message(): keep a whole message for the next call. Only text-only messages use the live
-// steering transport (a.steer, set by the Responses provider while a steerable call runs).
+// steering transport (SteerLive, the sender the Responses provider installs while a steerable call runs).
 func (a *Agent) QueueMessage(text string, images []any) {
 	a.inboxMu.Lock()
 	a.inbox = append(a.inbox, queued{text, append([]any(nil), images...)})
-	var steer func(string) bool
 	// Do not let a later text steer overtake an image waiting for the next call.
 	hasImages := false
 	for _, q := range a.inbox {
@@ -88,12 +87,9 @@ func (a *Agent) QueueMessage(text string, images []any) {
 			hasImages = true
 		}
 	}
-	if !hasImages {
-		steer = a.steer
-	}
 	a.inboxMu.Unlock()
-	if steer != nil {
-		steer(text)
+	if !hasImages {
+		a.SteerLive(text)
 	}
 }
 
@@ -124,7 +120,7 @@ func (a *Agent) Unqueue(text string) bool {
 	for i := len(a.inbox) - 1; i >= 0; i-- {
 		q := a.inbox[i]
 		if q.text == text {
-			if a.steer != nil && len(q.images) == 0 {
+			if a.SteerReady() && len(q.images) == 0 {
 				return false
 			}
 			a.inbox = append(a.inbox[:i:i], a.inbox[i+1:]...)

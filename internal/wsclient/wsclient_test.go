@@ -11,7 +11,9 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
+	"syscall"
 	"testing"
 	"time"
 
@@ -137,5 +139,23 @@ func TestReadTimeoutAndOnSocketAbort(t *testing.T) {
 	_, err = Dial(url, nil, 1, 1, func(net.Conn) error { return errors.New("cancelled") })
 	if err == nil || err.Error() != "cancelled" {
 		t.Fatalf("onSocket abort: %v", err)
+	}
+}
+
+// A refused connection reads like Python's OSError, which the agent logs; the cause stays reachable.
+func TestDialErrorText(t *testing.T) {
+	ln, _ := net.Listen("tcp", "127.0.0.1:0")
+	addr := ln.Addr().String()
+	ln.Close()
+	_, err := Dial("ws://"+addr+"/x", nil, 1, 1, nil)
+	if err == nil || !strings.HasSuffix(err.Error(), "] Connection refused") || !strings.HasPrefix(err.Error(), "[Errno ") {
+		t.Fatalf("%v", err)
+	}
+	var en syscall.Errno
+	if !errors.As(err, &en) || en != syscall.ECONNREFUSED {
+		t.Fatalf("cause lost: %v", err)
+	}
+	if e := osError(os.ErrDeadlineExceeded); e.Error() != "timed out" || !errors.Is(e, os.ErrDeadlineExceeded) {
+		t.Fatalf("%v", e)
 	}
 }

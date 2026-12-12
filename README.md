@@ -120,8 +120,7 @@ I ported Freehand's runtime: the agent loop with its interactive entry points (o
 tools gate), the openai-chat, Responses (HTTP and WebSocket steering), Anthropic and Copilot providers, auth, the bash
 tool, compaction and call tracing, pinned at upstream `67a9683`. I checked it against the Python original with golden vectors and 375 scripted differential sessions (macOS and Linux).
 
-Freehand's TUI, web, desktop, ACP and MCP interfaces sit on top of that runtime and I have not ported them; I use them
-from Freehand itself. `gohand` has `login`, `logout`, `status`, `models`, `trace`, `copilot` and `drive` subcommands for
+Next: the TUI, web, desktop, ACP and MCP interfaces. I will keep updating this as they land. `gohand` has `login`, `logout`, `status`, `models`, `trace`, `copilot` and `drive` subcommands for
 the parts of Freehand's command line that serve the runtime.
 
 - [x] Agent loop, state files, `run.sh` contract
@@ -155,7 +154,7 @@ that gives a model one `bash` tool and control of its own context.
 and not endorsed by Microsoft.
 
 **Is GoHand a complete port of Freehand?** It ports the runtime (`freehand/runtime/`), including the Copilot provider,
-the interactive loop pieces and WebSocket steering. The TUI, web, desktop, ACP and MCP interfaces are not ported
+the interactive loop pieces and WebSocket steering. The TUI, web, desktop, ACP and MCP interfaces are next
 ([Status](#status)).
 
 **How do you know a Go port behaves like the Python original?** Golden vectors, 375 differential sessions and

@@ -7,7 +7,7 @@ auth, the bash tool, compaction and call tracing. It is checked against the Pyth
 scripted differential sessions (macOS and Linux). The interactive entry points are driven by `gohand drive <plan.json>`
 in the parity harness; the headless binary never calls them, as in Python.
 
-Freehand's TUI, web, desktop, ACP and MCP interfaces are not ported. `gohand` carries `login`, `logout`, `status`,
+Next: the TUI, web, desktop, ACP and MCP interfaces. I will keep updating this as they land. `gohand` carries `login`, `logout`, `status`,
 `models`, `trace` and `copilot` subcommands for the parts of Freehand's command line that serve the runtime.
 
 ## Behavioural notes

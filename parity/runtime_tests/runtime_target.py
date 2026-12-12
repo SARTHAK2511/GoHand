@@ -17,9 +17,11 @@ parity/logs/runtime_tests.xml and summarised by parity/status.py.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -57,8 +59,26 @@ def _not_scoped(what: str):
 
 
 class _Agent:
+    """`run()` launches the binary. `start()`, `items`, `meta`, `save_transcript()` and `save_meta()` are the black-box
+    way to seed a session (transcript.json + .state/meta.json) before `run()`; Python's `Agent.start()` creates the
+    same two files, so the run resumes the seeded session."""
+
     def __init__(self, h=None):
         object.__setattr__(self, "_h", h)
+        object.__setattr__(self, "items", [])
+        object.__setattr__(self, "meta", {"t0": time.time()})
+
+    def start(self):
+        Path(self._h).mkdir(parents=True, exist_ok=True)
+        return False
+
+    def save_transcript(self, good=True):
+        (Path(self._h) / "transcript.json").write_text(json.dumps({"items": self.items}, indent=1))
+
+    def save_meta(self):
+        d = Path(self._h) / ".state"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "meta.json").write_text(json.dumps(self.meta, indent=1))
 
     def run(self):
         os.environ["FREEHAND_SESSION"] = str(self._h)
@@ -68,6 +88,8 @@ class _Agent:
         _not_scoped(f"Agent.{name}")
 
     def __setattr__(self, name, value):
+        if name in ("items", "meta"):
+            return object.__setattr__(self, name, value)
         _not_scoped(f"Agent.{name} = ...")
 
 

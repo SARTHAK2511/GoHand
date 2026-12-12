@@ -60,3 +60,15 @@ SESSIONS.append(Session(
     name="interactive_submit_error", make_server=lambda: resp_server([("status", 400, {"error": {"message": "bad request", "code": "invalid_request_error"}})]),
     url_suffix="/v1", drive=START + [{"op": "submit", "text": "fails"}, {"op": "state"}],
     doc="a turn that ends in error: status/summary returned, turn_end journalled, meta status error"))
+
+add("interactive_max_turns_reset", [[call("bash", k, command="true")] for k in range(1, 5)] + [[say("done")]],
+    START + [{"op": "submit", "text": "keep going"}, {"op": "state"}, {"op": "submit", "text": "keep going"}, {"op": "state"},
+             {"op": "submit", "text": "finish"}, {"op": "state"}],
+    "max_turns counts per submission: two stops at max_turns=2 without a restart, then a reply (Freehand test_runtime "
+    "test_max_turns_resets_for_each_submission_without_restarting)", config={"max_turns": 2})
+
+add("interactive_refusal", [[{"type": "message", "id": "m", "role": "assistant", "status": "completed",
+                              "content": [{"type": "refusal", "refusal": "no"}]}]],
+    START + [{"op": "submit", "text": "hello"}, {"op": "state"}],
+    "a refusal ends the interactive turn with a status and an explanation (Freehand test_providers "
+    "test_a_refusal_ends_the_interactive_turn_with_an_explanation, Responses API shape)")

@@ -16,16 +16,16 @@ import (
 
 // fakeAgent implements Agent for tests.
 type fakeAgent struct {
-	cfg    Obj
-	items  []any
-	prompt string
-	tools  []any
-	ends   []int
-	events []any
-	sent   any
-	points []int
-	key    string
-	cancel error
+	cfg     Obj
+	items   []any
+	prompt  string
+	tools   []any
+	ends    []int
+	events  []any
+	sent    any
+	points  []int
+	key     string
+	cancel  error
 	abortMu sync.Mutex
 	abort   func()
 }
@@ -55,7 +55,7 @@ func (f *fakeAgent) aborter() func() {
 	defer f.abortMu.Unlock()
 	return f.abort
 }
-func (f *fakeAgent) ResponseStarted()   {}
+func (f *fakeAgent) ResponseStarted() {}
 
 var toolSpec = jsonx.MustUnmarshal(`{"name": "bash", "description": "Run a command", "parameters": {
     "type": "object", "properties": {"command": {"type": "string"}}, "required": ["command"]}}`)

@@ -49,6 +49,11 @@ def test_wiring():
     assert vg.check_wiring(inv, {"internal/x.F", "internal/x.G"}, {"internal/x.G"})[0]
 
 
+def test_wiring_dead_in_oracle():
+    inv = {"a.py::f": {"go": "internal/x.F", "dead_in_oracle": "no caller"}}
+    assert vg.check_wiring(inv, set(), set())[0]
+
+
 def test_sessions():
     names = [f"{p}{i}" for p in vg.REQUIRED_SESSION_PREFIXES for i in range(3)]
     st = {"diff": (len(names), 0, 0)}

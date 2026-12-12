@@ -57,15 +57,19 @@ go = "internal/loop.ViewedImages"
 
 ["agent.py::strip_image_parts"]
 go = "internal/loop.StripImageParts"
+dead_in_oracle = "no caller in the pinned runtime; only the provider methods that do the same job are called"
 
 ["agent.py::strip_reasoning_items"]
 go = "internal/loop.StripReasoningItems"
+dead_in_oracle = "no caller in the pinned runtime; only the provider methods that do the same job are called"
 
 ["agent.py::dev_message"]
 go = "internal/loop.devMessage"
+dead_in_oracle = "no caller in the pinned runtime; unused helper"
 
 ["agent.py::user_message"]
 go = "internal/loop.userMessage"
+dead_in_oracle = "no caller in the pinned runtime; unused helper"
 
 ["agent.py::truncate_middle"]
 go = "internal/bashtool.TruncateMiddle"
@@ -450,6 +454,7 @@ go = "internal/calltrace.Reader.Check"
 
 ["calltrace.py::Reader.output"]
 go = "internal/calltrace.Reader.Output"
+dead_in_oracle = "no caller in the pinned runtime; only Freehand's own test calls it"
 
 # the agent view with its own request input (viewOverride) that shares cancel, transports and accounting with the agent
 ["compaction.py::SummaryRequest"]
@@ -579,7 +584,7 @@ go = "internal/providers/chat.StreamInterrupted"
 go = "internal/providers/chat.StreamStalled"
 
 ["providers.py::iter_sse"]
-go = "internal/providers/chat.IterSSE"
+go = "internal/providers/common.IterSSE"
 
 ["providers.py::read_stream"]
 go = "internal/providers/common.ReadStream"
@@ -941,51 +946,39 @@ go = "internal/shellenv.FilterEnv"
 
 ["wsclient.py::HandshakeError"]
 go = "internal/wsclient.HandshakeError"
-wire = "loop"
 
 ["wsclient.py::HandshakeError.__init__"]
 go = "internal/wsclient.HandshakeError"
-wire = "loop"
 
 ["wsclient.py::Closed"]
 go = "internal/wsclient.Closed"
-wire = "loop"
 
 ["wsclient.py::_proxy_for"]
 go = "internal/wsclient.proxyFor"
-wire = "loop"
 
 ["wsclient.py::_connect"]
 go = "internal/wsclient.connect"
-wire = "loop"
 
 ["wsclient.py::WebSocket"]
 go = "internal/wsclient.WebSocket"
-wire = "loop"
 
 ["wsclient.py::WebSocket.__init__"]
 go = "internal/wsclient.WebSocket"
-wire = "loop"
 
 ["wsclient.py::WebSocket.send_json"]
 go = "internal/wsclient.WebSocket.SendJSON"
-wire = "loop"
 
 ["wsclient.py::WebSocket._send"]
 go = "internal/wsclient.WebSocket.send"
-wire = "loop"
 
 ["wsclient.py::WebSocket._read"]
 go = "internal/wsclient.WebSocket.read"
-wire = "loop"
 
 ["wsclient.py::WebSocket.recv_json"]
 go = "internal/wsclient.WebSocket.RecvJSON"
-wire = "loop"
 
 ["wsclient.py::WebSocket.close"]
 go = "internal/wsclient.WebSocket.Close"
-wire = "loop"
 
 # XOR with the 4-byte mask; Python's two code paths (generator, big-int) give this one result; golden vectors wsclient mask
 ["wsclient.py::_mask"]

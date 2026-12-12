@@ -134,11 +134,14 @@ def check_wiring(inv: dict, reach: set[str], loop_refs: set[str]):
             continue
         n += 1
         mode = v.get("wire", "main")
+        if v.get("dead_in_oracle"):
+            continue  # nothing in the pinned runtime calls it (only tests or nobody), so no path reaches it
         if g not in reach:
             bad.append(f"{k}->{g} (not reachable from cmd/gohand)")
         elif mode == "loop" and g not in loop_refs:
             bad.append(f"{k}->{g} (not referenced from internal/loop)")
-    ev = [f"{n} mapped symbols checked ({sum(v.get('wire') == 'loop' for v in inv.values())} must also be referenced from internal/loop)"]
+    ev = [f"{n} mapped symbols checked ({sum(v.get('wire') == 'loop' for v in inv.values())} must also be referenced from internal/loop; "
+          f"{sum('dead_in_oracle' in v for v in inv.values())} have no caller in the oracle)"]
     if bad:
         ev.append(f"{len(bad)} not wired: " + "; ".join(bad[:6]) + (" ..." if len(bad) > 6 else ""))
     return not bad, ev
@@ -627,7 +630,7 @@ def main(argv=None) -> int:
         inv = load_inventory(INVENTORY)
         add = gen_inventory(py_symbols(ORACLE_DIR), inv, go)
         head = "# Oracle runtime symbol -> Go symbol. See docs/goal.md. Keys are `file.py::Class.method`.\n" \
-               "# Each entry: go = \"internal/pkg.Type.Method\" [wire = \"loop\"], or pending/unported = \"reason\" (both fail P1).\n\n"
+               "# Each entry: go = \"internal/pkg.Type.Method\" [wire = \"loop\" | dead_in_oracle = \"reason\"], or pending/unported = \"reason\" (both fail P1).\n\n"
         text = read(INVENTORY) if INVENTORY.exists() else head
         INVENTORY.write_text(text + ("\n" if text and not text.endswith("\n\n") else "") + add)
         print(f"added {add.count('[\"')} entries to {INVENTORY.relative_to(ROOT)}")

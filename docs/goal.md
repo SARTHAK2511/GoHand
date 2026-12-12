@@ -16,7 +16,7 @@ Checks are independent; each has a stable ID. The script is `scripts/verify_goal
 | ID | What it requires |
 |---|---|
 | P1 | `parity/inventory.toml` maps every function, class and method (public and private) in the oracle's `runtime/*.py` to an existing Go symbol (checked with `go/parser` by `scripts/gosyms`). Any unmapped, `pending` or `unported` entry fails. |
-| P2 | Each mapped Go symbol is reachable from `cmd/gohand` (static call-graph approximation); entries marked `wire = "loop"` (interactive features) must also be referenced directly from `internal/loop`. |
+| P2 | Each mapped Go symbol is reachable from `cmd/gohand` (static call-graph approximation); entries marked `wire = "loop"` (interactive features) must also be referenced directly from `internal/loop`. An entry with `dead_in_oracle = "reason"` is exempt: nothing in the pinned runtime calls that function (only a test or no one), so no path reaches it. |
 | P3 | Each of `observer_ hooks_ inbox_ switch_api_ tools_gate_ ws_steer_ copilot_` has at least 3 differential sessions, and `parity/STATUS.md` shows all sessions passing. |
 | P4 | Skipped Freehand runtime tests: 0, or each listed with a justification in `parity/runtime_tests/skips.toml` and within the configured max. |
 | P5 | `make parity` RESULT is PASS (not with FAST=1), and the latest GitHub `Parity` and `CI` runs on HEAD succeeded on ubuntu. A run on an older commit counts if HEAD differs only in docs. |

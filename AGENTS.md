@@ -11,4 +11,4 @@ GoHand: unofficial Go port of Microsoft Freehand's headless runtime, pinned at u
 - A tolerated difference needs a row in `parity/ALLOWLIST.md` in the same change.
 - Standard library only; no new dependencies.
 - Never write API keys, `.env` contents or absolute home paths into files, logs or commits. Keys come from env vars.
-- Scope and known differences: `docs/scope.md`. Design: `docs/design.md`.
+- Status and behavioural notes: `docs/status.md`. Design: `docs/design.md`.

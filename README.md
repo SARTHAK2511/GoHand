@@ -15,7 +15,7 @@ headless runtime (`src/freehand/runtime/`: the loop, providers, compaction, the 
 Terminal-Bench tasks with Harbor and for agent evals and environments, without a Python runtime in the container.
 Pinned to upstream commit `67a9683`.
 
-[Quick start](#quick-start) · [Scope](docs/scope.md) · [Parity](docs/parity.md) · [Benchmarks](docs/benchmarks.md) ·
+[Quick start](#quick-start) · [Status](docs/status.md) · [Parity](docs/parity.md) · [Benchmarks](docs/benchmarks.md) ·
 [Results](docs/results/REPORT.md) · [Design](docs/design.md) · [Changelog](CHANGELOG.md)
 
 > [!NOTE]
@@ -23,9 +23,8 @@ Pinned to upstream commit `67a9683`.
 > "Freehand" and "Microsoft" belong to their owners. This is an independent derived work under the MIT license; see
 > [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 >
-> **It is a parity-verified port of the headless runtime path, not a complete 1:1 port of Freehand.** The TUI, web UI,
-> desktop app, ACP, MCP and the Copilot provider are out of scope ([docs/scope.md](docs/scope.md)). The differential
-> parity run passes on both macOS and Linux (283/283 sessions on each; the one Linux-specific normalisation is
+> **The port is in progress.** The headless runtime path is done and parity-tested; the rest is still being ported
+> ([Status](#status)). The differential parity run passes on both macOS and Linux (283/283 sessions on each; the one Linux-specific normalisation is
 > `x-stainless-runtime-version`, [A-012](parity/ALLOWLIST.md)).
 
 > Alpha. **GoHand has no sandbox**, like Freehand: the model's commands run with your permissions and nothing asks
@@ -37,7 +36,7 @@ Pinned to upstream commit `67a9683`.
 - [Why Go](#why-go)
 - [How parity is verified](#how-parity-is-verified)
 - [Results](#results)
-- [Scope](#scope)
+- [Status](#status)
 - [Comparison with Python Freehand](#comparison-with-python-freehand)
 - [FAQ](#faq)
 - [Repository layout](#repository-layout)
@@ -114,22 +113,32 @@ score; the evidence that GoHand matches Freehand is `make parity`.
 To reproduce: `make bench-oracle`, `make bench-smoke`, `make bench`, `make report`. See
 [docs/benchmarks.md](docs/benchmarks.md).
 
-## Scope
+## Status
 
-GoHand covers the headless runtime path. Out of scope: the Copilot provider (returns an error), TUI, web UI, desktop
-app, ACP and MCP. Interactive loop pieces (observer, hooks, inbox, `switch_api`, `tools_gate`, WebSocket steering for
-Responses) are ported at package level but are not reachable from the headless entry point.
+This is what I have done so far, and it is all still in progress: the headless runtime path of Freehand is ported — the
+agent loop, the openai-chat, Responses and Anthropic providers, auth, the bash tool, compaction, call tracing — and
+checked against the Python original with golden vectors and 283 scripted differential sessions (macOS and Linux).
 
-Known differences: Python raises on ints over 4300 digits and on lone surrogates; TLS error text; proxy and localhost
-exemption details; approximated invalid-JSON error text for Anthropic partial tool JSON. The limits of the
-verification are that it used offline fakes and only `openai-chat` ran against a real endpoint. All of it is in [docs/scope.md](docs/scope.md) and [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
+Still in progress: the Copilot provider; the interactive loop pieces (observer, hooks, inbox, `switch_api`, tools gate)
+and WebSocket steering for the Responses provider, whose package code exists but is not wired into the loop yet; and
+the TUI, web, desktop, ACP and MCP parts. I will keep updating this as they land.
+
+- [x] Agent loop, state files, `run.sh` contract
+- [x] openai-chat, Responses and Anthropic providers (Vertex, Bedrock, Foundry presets)
+- [x] Auth (ChatGPT OAuth, Google ADC), bash tool, compaction, call tracing
+- [ ] Copilot provider
+- [ ] Observer, hooks, inbox, `switch_api`, tools gate, Responses WebSocket steering (package code exists, not wired in)
+- [ ] TUI, web, desktop, ACP, MCP
+
+Behavioural notes and what has been run live are in [docs/status.md](docs/status.md) and
+[parity/ALLOWLIST.md](parity/ALLOWLIST.md).
 
 ## Comparison with Python Freehand
 
 | | Python Freehand | GoHand |
 |---|---|---|
 | Runtime | Python 3.10+ and dependencies | one static Go binary, standard library only |
-| Surface | CLI, TUI, web, desktop, ACP, MCP | headless runtime path only |
+| Surface | CLI, TUI, web, desktop, ACP, MCP | headless runtime path so far; the rest in progress |
 | Idle memory / startup (host macOS) | 37.1 MiB / 322 ms | 8.0 MiB / 91 ms |
 | Behaviour | the oracle | verified against it ([parity](#how-parity-is-verified)) |
 
@@ -141,11 +150,11 @@ example inside evaluation containers.
 **What is GoHand?** An unofficial Go port of the headless runtime of Microsoft Freehand, an LLM coding agent harness
 that gives a model one `bash` tool and control of its own context.
 
-**Is there a Go version of Microsoft Freehand?** This one, for the headless runtime path only. It is community-made
+**Is there a Go version of Microsoft Freehand?** This one, with the headless runtime path done so far and the rest in progress. It is community-made
 and not endorsed by Microsoft.
 
-**Is GoHand a complete port of Freehand?** No. The TUI, web, desktop, ACP, MCP and the Copilot provider are out of
-scope ([scope](docs/scope.md)).
+**Is GoHand a complete port of Freehand?** Not yet. The headless runtime path is done; the Copilot provider, the
+interactive loop pieces and the TUI, web, desktop, ACP and MCP parts are still in progress ([Status](#status)).
 
 **How do you know a Go port behaves like the Python original?** Golden vectors, 283 differential sessions and
 Freehand's own runtime tests, with every tolerated difference listed in [parity/ALLOWLIST.md](parity/ALLOWLIST.md).
@@ -168,13 +177,13 @@ internal/       loop, providers/{responses,chat,anthropic,common}, bashtool, she
                 calltrace, auth, wsclient, jsonx (ordered JSON, Python-compatible encoders), pyx, textutil
 parity/         verifier: golden vectors, differential runner, runtime tests, ALLOWLIST.md
 bench/          Harbor adapter, run scripts, sanity tasks, report generator, memory measurement
-docs/           index.md; design, scope, parity, benchmarks, results
+docs/           index.md; design, status, parity, benchmarks, results
 ```
 
 ## Documentation
 
 - [docs/index.md](docs/index.md) - Documentation index
-- [docs/scope.md](docs/scope.md) - What is and is not ported, known differences
+- [docs/status.md](docs/status.md) - What is done, what is in progress, behavioural notes
 - [docs/parity.md](docs/parity.md) - How the verifier works
 - [docs/design.md](docs/design.md) - Design decisions
 - [docs/benchmarks.md](docs/benchmarks.md) - Running the benchmarks with Harbor

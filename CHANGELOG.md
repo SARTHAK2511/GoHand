@@ -6,6 +6,9 @@ All notable changes to GoHand are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Docs: replaced the scope page with `docs/status.md` and a Status section in the README: what is done so far and what is still in progress.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

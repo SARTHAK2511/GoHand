@@ -68,12 +68,12 @@ def runtime_layer():
             failing.append(name)
         elif (sk := tc.find("skipped")) is not None:
             skip += 1
-            if "in-process" not in (sk.get("message") or "") and "out of scope" not in (sk.get("message") or ""):
+            if "in-process" not in (sk.get("message") or "") and "not applicable to the binary" not in (sk.get("message") or ""):
                 scoped_skips += 1
         else:
             pas += 1
     return {"pass": pas, "fail": fail, "skip": skip, "failing": failing,
-            "note": f"{skip} skipped (in-process / out-of-scope tests, see parity/runtime_tests/runtime_target.py)"}
+            "note": f"{skip} skipped (in-process tests, see parity/runtime_tests/runtime_target.py)"}
 
 
 def main() -> int:

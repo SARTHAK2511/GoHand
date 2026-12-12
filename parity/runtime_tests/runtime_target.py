@@ -102,7 +102,7 @@ def pytest_collection_modifyitems(items):
     for item in items:
         why = NOT_RUNTIME.get(getattr(item, "originalname", None) or item.name)
         if why:
-            item.add_marker(pytest.mark.skip(reason=f"out of scope: {why}"))
+            item.add_marker(pytest.mark.skip(reason=f"not applicable to the binary: {why}"))
 
 
 def pytest_report_header(config):

@@ -7,6 +7,6 @@ failure or missing layer. It needs the pinned upstream at `../freehand` (commit 
 Layers: (1) golden vectors from the Python runtime reproduced by Go tests; (2) 283 differential sessions through both
 implementations with a normalised diff; (3) Freehand's own runtime tests against the Go binary.
 Tolerated differences live only in [parity/ALLOWLIST.md](../parity/ALLOWLIST.md). The original design and rules are in
-[design.md](design.md); scope limits in [scope.md](scope.md).
+[design.md](design.md); status in [status.md](status.md).
 
 Python Freehand is the oracle: match it exactly, including quirks; do not "improve" behaviour.

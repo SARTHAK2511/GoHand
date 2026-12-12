@@ -10,7 +10,7 @@ Written by `make parity` (parity/status.py). Do not edit.
 
 ## Freehand runtime tests on Go
 
-47 skipped (in-process / out-of-scope tests, see parity/runtime_tests/runtime_target.py)
+47 skipped (in-process tests, see parity/runtime_tests/runtime_target.py)
 
 
 **RESULT: PASS**

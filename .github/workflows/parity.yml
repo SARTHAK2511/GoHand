@@ -18,7 +18,7 @@ jobs:
         run: |
           git clone https://github.com/microsoft/FreeHand.git freehand
           git -C freehand checkout 67a9683
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: GoHand/go.mod
       - uses: astral-sh/setup-uv@v5

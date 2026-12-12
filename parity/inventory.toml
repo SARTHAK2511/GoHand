@@ -717,13 +717,13 @@ pending = "no Go symbol found by name: map it to the Go counterpart or port it"
 go = "internal/providers/responses.post"
 
 ["providers.py::_chat_target"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/chat.Target"
 
 ["providers.py::_chat_sends_reasoning"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/chat.SendsReasoning"
 
 ["providers.py::_chat_effort"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/chat.Effort"
 
 ["providers.py::_mistral_id"]
 go = "internal/providers/chat.MistralID"
@@ -732,7 +732,7 @@ go = "internal/providers/chat.MistralID"
 go = "internal/providers/chat.MergeStreamList"
 
 ["providers.py::_chat_mark_anthropic_cache"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/chat.MarkAnthropicCache"
 
 ["providers.py::Chat"]
 go = "internal/providers/chat.Chat"
@@ -744,7 +744,7 @@ go = "internal/providers/chat.Chat.User"
 go = "internal/providers/chat.Chat.Note"
 
 ["providers.py::Chat.add_note"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.chatProvider.AddNote"
 
 ["providers.py::Chat.tool_result"]
 go = "internal/providers/chat.Chat.ToolResult"
@@ -795,64 +795,64 @@ go = "internal/providers/chat.Deployment"
 go = "internal/providers/anthropic.TakesSystem"
 
 ["providers.py::anthropic_client"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.buildRequest"
 
 ["providers.py::Anthropic"]
 go = "internal/providers/common.ANTHROPIC"
 
 ["providers.py::Anthropic.user"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.User"
 
 ["providers.py::Anthropic.note"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Note"
 
 ["providers.py::Anthropic.add_note"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.AddNote"
 
 ["providers.py::Anthropic.pair_calls"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.PairCalls"
 
 ["providers.py::Anthropic.cache_points"]
 go = "internal/providers/anthropic.CachePoints"
 
 ["providers.py::Anthropic.tool_result"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.ToolResult"
 
 ["providers.py::Anthropic.clean_block"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.CleanBlock"
 
 ["providers.py::Anthropic.digest"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Digest"
 
 ["providers.py::Anthropic.open_calls"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.OpenCalls"
 
 ["providers.py::Anthropic.strip_images"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.StripImages"
 
 ["providers.py::Anthropic.strip_reasoning"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.StripReasoning"
 
 ["providers.py::Anthropic.sendable"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Sendable"
 
 ["providers.py::Anthropic.joined_results"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.JoinedResults"
 
 ["providers.py::Anthropic.tools"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Tools"
 
 ["providers.py::Anthropic.valid_image_source"]
 go = "internal/providers/chat.validImageSource"
 
 ["providers.py::Anthropic.materialize_images"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.MaterializeImages"
 
 ["providers.py::Anthropic.params"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Params"
 
 ["providers.py::Anthropic.send"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/anthropic.Provider.Send"
 
 ["providers.py::Anthropic.relay"]
 go = "internal/providers/anthropic.relay"
@@ -872,22 +872,22 @@ pending = "no Go symbol found by name: map it to the Go counterpart or port it"
 pending = "no Go symbol found by name: map it to the Go counterpart or port it"
 
 ["providers.py::_anthropic_id"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.anthropicID"
 
 ["providers.py::_plain"]
 go = "internal/providers/chat.Plain"
 
 ["providers.py::_anthropic_parts"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.anthropicParts"
 
 ["providers.py::to_anthropic"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.ToAnthropic"
 
 ["providers.py::_responses_parts"]
 go = "internal/providers/chat.ResponsesParts"
 
 ["providers.py::to_responses"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.AnthropicToResponses"
 
 ["providers.py::responses_to_chat"]
 go = "internal/providers/chat.ResponsesToChat"
@@ -896,7 +896,7 @@ go = "internal/providers/chat.ResponsesToChat"
 go = "internal/providers/chat.ChatToResponses"
 
 ["providers.py::convert"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.Convert"
 
 ["providers.py::get"]
 go = "internal/providers/anthropic.get"
@@ -905,7 +905,7 @@ go = "internal/providers/anthropic.get"
 go = "internal/providers/anthropic.KeyEnv"
 
 ["providers.py::api_key"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/loop.APIKey"
 
 ["shellenv.py::filter_env"]
 go = "internal/shellenv.FilterEnv"

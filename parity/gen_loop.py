@@ -27,6 +27,9 @@ Case format (see gen_golden.py): {"fn", "name", "args", "want"}. Functions:
   plan_signs [cfg]                  -> bool
   key_env [cfg, provider]           -> str | null
   to_responses [items]              -> providers.to_responses(items)
+  to_anthropic [items]              -> providers.to_anthropic(items)
+  anthropic_id [raws]               -> [providers._anthropic_id(raw, shared mapping) ...] + the mapping
+  convert [items, src, dst]         -> providers.convert(items, src, dst)
 """
 from __future__ import annotations
 
@@ -419,4 +422,57 @@ def gen():
     for i in range(60):
         pick = [copy.deepcopy(r.choice(msgs)) for _ in range(r.randint(0, 6))]
         add("to_responses", f"rand{i}", [pick], P.to_responses(pick))
+
+    # ---- to_anthropic / _anthropic_id / convert --------------------------------------------------------------------- #
+    img = "data:image/png;base64,QUJD"
+    ritems = [
+        {"type": "message", "role": "developer", "content": [{"type": "input_text", "text": "dev"}]},
+        {"type": "message", "role": "system", "content": "sys"},
+        {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "hi"},
+                                                         {"type": "input_image", "image_url": img},
+                                                         {"type": "input_image", "image_url": "http://x/y.png"},
+                                                         {"type": "image_url", "image_url": {"url": img}},
+                                                         {"type": "image_url", "image_url": {"url": "https://x"}},
+                                                         {"type": "input_text", "text": ""}, "junk"]},
+        {"type": "message", "role": "user", "content": "plain user"},
+        {"type": "reasoning", "id": "rs", "encrypted_content": "zzz"},
+        {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": "a1"},
+                                                              {"type": "refusal", "refusal": "no"}]},
+        {"type": "function_call", "call_id": "call|1", "name": "bash", "arguments": '{"command": "ls"}'},
+        {"type": "function_call", "call_id": "call_2", "name": "bash", "arguments": "{bad"},
+        {"type": "function_call", "call_id": "x" * 80, "name": "bash", "arguments": "[1]"},
+        {"type": "function_call", "call_id": "", "name": "bash", "arguments": ""},
+        {"type": "function_call", "call_id": None, "name": "bash"},
+        {"type": "function_call", "call_id": "call_2", "name": "bash", "arguments": '{"a": "é"}'},
+        {"type": "function_call", "call_id": "ok\n", "name": "n", "arguments": "{}"},
+        {"type": "function_call", "call_id": "ok", "name": "n", "arguments": "{}"},
+        {"type": "function_call", "call_id": "___", "name": "n", "arguments": "{}"},
+        {"type": "function_call", "call_id": "é|é", "name": "n", "arguments": "{}"},
+        {"type": "function_call_output", "call_id": "call|1", "output": "out"},
+        {"type": "function_call_output", "call_id": "call_2", "output": None},
+        {"type": "function_call_output", "call_id": "z", "output": [{"type": "output_text", "text": "t"},
+                                                                    {"type": "input_image", "image_url": img}]},
+        {"type": "function_call_output", "call_id": "w", "output": ""},
+        {"type": "message", "role": "assistant", "content": ""},
+        {"type": "message", "role": "assistant", "content": None},
+        {"type": "message", "role": "other", "content": "x"},
+        {"type": "message", "role": "user", "content": []},
+    ]
+    add("to_anthropic", "all", [ritems], P.to_anthropic(copy.deepcopy(ritems)))
+    for i, m in enumerate(ritems):
+        add("to_anthropic", f"one{i}", [[m]], P.to_anthropic(copy.deepcopy([m])))
+    for i in range(80):
+        pick = [copy.deepcopy(r.choice(ritems)) for _ in range(r.randint(0, 8))]
+        add("to_anthropic", f"rand{i}", [pick], P.to_anthropic(copy.deepcopy(pick)))
+    raws = ["a", "a", "call|1", "call|1", "x" * 80, "x" * 70, "", None, 0, 7, "é", "a\n", "a", "___", "a b", "a_" + "b" * 100]
+    mp: dict = {}
+    got = [P._anthropic_id(x, mp) for x in raws]
+    add("anthropic_id", "shared", [raws], {"ids": got, "map": dict(sorted(mp.items()))})
+    blobs = {"openai-responses": ritems, "anthropic": msgs,
+             "openai-chat": P.responses_to_chat(copy.deepcopy(ritems)), "copilot": P.responses_to_chat(copy.deepcopy(ritems))}
+    for src, its in blobs.items():
+        for dst in ("openai-responses", "anthropic", "openai-chat", "copilot", "bogus"):
+            add("convert", f"{src}->{dst}", [its, src, dst], P.convert(copy.deepcopy(its), src, dst))
+            add("convert", f"{src}->{dst}/empty", [[], src, dst], P.convert([], src, dst))
+    add("convert", "bogus->anthropic", [[], "bogus", "anthropic"], P.convert([], "bogus", "anthropic"))
     return cases

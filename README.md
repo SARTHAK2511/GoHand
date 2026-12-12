@@ -58,7 +58,7 @@ with `config.json`, `prompt.md` and `task.md`), `FREEHAND_HOME`, and the provide
 `api_key_env` names. Run it the way Freehand's `run.sh` does:
 
 ```bash
-export PORTKEY_API_KEY=...              # whatever api_key_env names in config.json
+export MY_API_KEY=...                   # whatever api_key_env names in config.json
 export FREEHAND_SESSION=/path/to/session
 cd "$FREEHAND_SESSION" && mkdir -p log .state && exec /path/to/bin/gohand 2>> log/stderr.log
 ```
@@ -90,7 +90,7 @@ fails. The verifier needs the pinned upstream checkout next to this repo (`../fr
 
 ## Results
 
-Harbor 0.22.0, one trial per task, model GLM-5 (`zai.glm-5`) via Portkey on the `openai-chat` provider, identical
+Harbor 0.22.0, one trial per task, model GLM-5 (`zai.glm-5`) through a simple OpenAI-compatible chat connection (Freehand's `openai-chat` provider), identical
 settings for both harnesses. Per-task tables, costs and caveats are in [docs/results/REPORT.md](docs/results/REPORT.md).
 
 | Section | Python Freehand | GoHand |
@@ -154,7 +154,7 @@ Linux differential parity is still being verified.
 ([Results](#results)).
 
 **Which models and providers work?** Responses, Chat Completions, Anthropic (with Vertex, Bedrock and Foundry
-presets), ChatGPT OAuth and Google ADC are ported. Only Chat Completions (GLM-5 via Portkey) ran live.
+presets), ChatGPT OAuth and Google ADC are ported. Only Chat Completions (GLM-5 over an OpenAI-compatible endpoint) ran live.
 
 ## Repository layout
 

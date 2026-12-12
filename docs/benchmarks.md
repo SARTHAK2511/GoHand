@@ -13,7 +13,7 @@ python bench/memory/measure.py   # RSS/startup, see docs/results/MEMORY.md
 ```
 
 Needs Docker, Harbor in `bench/.venv`, Terminal-Bench datasets in `bench/datasets/` and the pinned upstream at
-`../freehand`. The key comes from an env file outside the repo (`GOHAND_ENV_FILE`, exporting `PORTKEY_API_KEY`); it is
+`../freehand`. The key comes from an env file outside the repo (`GOHAND_ENV_FILE`, exporting the key env var that `bench/run_tasks.sh` reads); it is
 passed to the container with `--ae` and never logged. `GOHAND_DOCKER_CONFIG` can point at a credential-free Docker
 config if the Docker Desktop credential helper hangs. Results and caveats: [results/REPORT.md](results/REPORT.md),
 [results/MEMORY.md](results/MEMORY.md). `bench/archive/` keeps small evidence from runs that are not counted.

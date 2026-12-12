@@ -21,7 +21,7 @@ ported at package level and covered by golden/unit tests, but nothing in the hea
   see [parity/ALLOWLIST.md](../parity/ALLOWLIST.md).
 
 ## Verification limits
-- Parity is checked offline against fake servers. Only `openai-chat` (GLM-5 via Portkey) has run against a real
+- Parity is checked offline against fake servers. Only `openai-chat` (GLM-5 through an OpenAI-compatible endpoint) has run against a real
   endpoint; Responses, Anthropic, ChatGPT OAuth and Google ADC have not been tried live.
 - Golden vectors were recorded on macOS. The static linux/amd64 binary ran the benchmark tasks in containers but was
   not run through the differential suite in a container; `E2BIG` handling on Linux is untested.

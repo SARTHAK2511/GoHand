@@ -2,7 +2,7 @@
 # 2 CPUs / 4 GB for both agent and verifier containers, single container (no compose), no GPU,
 # then shortest expert_time_estimate with small images. Biased toward shorter tasks on purpose;
 # this is a harness-equivalence check, not a leaderboard number.
-# bun-sourcemap-leak's image has no usable CA bundle, so it initially failed for both harnesses (TLS to api.portkey.ai).
+# bun-sourcemap-leak's image has no usable CA bundle, so it initially failed for both harnesses (TLS to the model endpoint).
 # Fix: bench/cabundle.py uploads certifi's cacert.pem into the container and run_tasks.sh passes SSL_CERT_FILE etc., identically
 # for both harnesses. freecad-platform-drawing was tried as an interim swap (jobs in bench/extra_jobs/, not reported); swap reverted.
 photonic-waveguide-routing

@@ -23,9 +23,9 @@ workspace/
 | Name | gohand |
 | Scope | Everything in `freehand/src/freehand/runtime/` 1:1: agent.py, providers.py (Responses incl. SSE + WebSocket steering, Chat Completions incl. vendor quirk tables, Anthropic incl. Vertex/Bedrock/Foundry presets), compaction.py, progress.py, calltrace.py, shellenv.py, auth.py (ChatGPT OAuth PKCE + refresh + Google ADC), wsclient.py, run.sh. Out of scope: copilot.py/copilot_bridge (needs native runtime; not runtime-path), TUI, web, desktop, ACP, MCP. |
 | Benchmark | Terminal-Bench 4 (`terminal-bench/terminal-bench@4.0.0`), via Harbor pinned to **0.22.0** (paper's version). |
-| Model (revised 2026-12-12) | **GLM-5 on AWS Bedrock via Portkey** (the only LLM available to the author; the Portkey key's default config forces `zai.glm-5`). Freehand provider `openai-chat`, `api_base=https://api.portkey.ai/v1`, `api_key_env=PORTKEY_API_KEY`, `model=zai.glm-5`. Portkey accepts the key as `Authorization: Bearer` (verified), so no custom headers are needed. The paper has **no GLM-5 number**, so accuracy is compared Python-Freehand vs gohand only. |
+| Model (revised 2026-12-12) | **GLM-5 over an OpenAI-compatible chat endpoint** (the only LLM available to the author). Freehand provider `openai-chat`, `model=zai.glm-5`, base URL and key env var set per run (see `bench/run_tasks.sh`); the key goes as `Authorization: Bearer`, so no custom headers are needed. The paper has **no GLM-5 number**, so accuracy is compared Python-Freehand vs gohand only. |
 | Subset (revised) | **5 tasks** in `bench/tasks.txt` (2 CPU / 4 GB / single container / short). Same 5 for both harnesses → 10 trials total. |
-| Subset swap (REVERTED 2026-12-12) | `bun-sourcemap-leak` was briefly swapped for `freecad-platform-drawing` because its image lacks a CA bundle (TLS to api.portkey.ai failed for both harnesses, 0 model calls). The swap lacked user approval and is reverted: the original 5 tasks are restored and a CA bundle (certifi cacert.pem, uploaded by `bench/cabundle.py`, `SSL_CERT_FILE` via `--ae`) is injected identically for both harnesses. Failure evidence in `bench/excluded_jobs/`; freecad interim jobs in `bench/extra_jobs/`. |
+| Subset swap (REVERTED 2026-12-12) | `bun-sourcemap-leak` was briefly swapped for `freecad-platform-drawing` because its image lacks a CA bundle (TLS to the model endpoint failed for both harnesses, 0 model calls). The swap lacked user approval and is reverted: the original 5 tasks are restored and a CA bundle (certifi cacert.pem, uploaded by `bench/cabundle.py`, `SSL_CERT_FILE` via `--ae`) is injected identically for both harnesses. Failure evidence in `bench/excluded_jobs/`; freecad interim jobs in `bench/extra_jobs/`. |
 | Load | `--n-concurrent 1` (one trial at a time), `--agent-timeout-multiplier 0.125` (8 h → 1 h cap per task, identical for both harnesses), `--delete` to remove images/volumes after each trial. |
 | Budget | GLM-5 on Bedrock is cheap; cap each task with `--ak max_cost_usd=15` (flat-meter units, ~$1.50 real per task; revised after capped runs at 3 and 1.2 stopped agents too early; budget judged on real GLM-5 spend) and abort if the whole run passes $20 (by Freehand's own meter). |
 
@@ -74,7 +74,7 @@ workspace/
 
 - Docker Desktop running (daemon was off on 2026-12-12; Intel x86_64 Mac → linux/amd64 images native).
 - `brew install go` (latest stable was go1.27.5).
-- Credentials: Portkey key in an env file outside the repo. Go and Docker installed.
+- Credentials: API key in an env file outside the repo. Go and Docker installed.
 - Python 3.12 for Harbor comes from `uv` (already installed).
 
 ## LLM credentials
@@ -84,11 +84,11 @@ Export `PORTKEY_API_KEY` from an env file kept outside the repo (mode 0600; `ben
 Harbor command shape (both harnesses identical except `-a`):
 ```
 .venv/bin/harbor run -p datasets/terminal-bench/<task> -a <agent import path> -m zai.glm-5 \
-  --ak provider=openai-chat --ak api_base=https://api.portkey.ai/v1 --ak api_key_env=PORTKEY_API_KEY \
+  --ak provider=openai-chat --ak api_base=$API_BASE --ak api_key_env=PORTKEY_API_KEY \
   --ak max_cost_usd=15 --ae PORTKEY_API_KEY=$PORTKEY_API_KEY \
   -n 1 --agent-timeout-multiplier 0.125 --delete -o jobs/<harness>
 ```
-Smoke-test early: Freehand's `_chat_effort` table may send GLM `thinking` fields that Bedrock-through-Portkey rejects; if so, fix via `--ak request_extra=…` / `reasoning_effort` identically for both harnesses and record it in REPORT.md.
+Smoke-test early: Freehand's `_chat_effort` table may send GLM `thinking` fields that the endpoint rejects; if so, fix via `--ak request_extra=…` / `reasoning_effort` identically for both harnesses and record it in REPORT.md.
 
 ## Goal condition (for `/goal`)
 

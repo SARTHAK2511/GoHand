@@ -1,6 +1,6 @@
 """CA-bundle injection shared by both harnesses (identical for Python Freehand and gohand).
 
-Some task images (bun-sourcemap-leak) ship no usable CA bundle, so HTTPS to api.portkey.ai fails inside the
+Some task images (bun-sourcemap-leak) ship no usable CA bundle, so HTTPS to the model endpoint fails inside the
 container. Both agent classes upload certifi's public cacert.pem (no secrets) to CA_PATH in setup() and the
 run script passes SSL_CERT_FILE/REQUESTS_CA_BUNDLE/CURL_CA_BUNDLE=CA_PATH via --ae. Python's ssl and Go's
 crypto/x509 both honour SSL_CERT_FILE. Applied to every task, same for both harnesses.

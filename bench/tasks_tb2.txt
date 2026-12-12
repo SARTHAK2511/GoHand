@@ -4,8 +4,8 @@
 # Selection: TB2.0 has only 4 tasks rated "easy" (cobol-modernization, fix-git, overfull-hbox, prove-plus-comm); all 4 are used,
 # plus 1 "medium" task (openssl-selfsigned-cert) for category spread. All: single container, <=2 CPU / <=4 GB, no GPU, no compose,
 # images 42-468 MB (docker_image from Docker Hub), no external services. Categories: software-engineering x3, debugging, security.
-# TLS to api.portkey.ai verified in every image BEFORE running, with the injected CA bundle (static Go probe where the image has
-# no curl/python: Portkey answered 401/403 = TLS ok).
+# TLS to the model endpoint verified in every image BEFORE running, with the injected CA bundle (static Go probe where the image has
+# no curl/python: the endpoint answered 401/403 = TLS ok).
 cobol-modernization
 fix-git
 overfull-hbox

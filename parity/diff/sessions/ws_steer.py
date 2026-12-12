@@ -72,4 +72,4 @@ def _dead():
 
 
 SESSIONS.append(Session(name="ws_steer_connect_refused", make_server=_dead, config={**CFG, "request_max_retries": 0},
-                        url_suffix="/v1", drive={"steerable": True, "messages": []}, expect_rc=1))
+                        url_suffix="/v1", drive=[{"op": "main", "steerable": True}], expect_rc=1))

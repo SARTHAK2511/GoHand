@@ -1,8 +1,0 @@
-22:29:44 start: model=zai.glm-5 effort=high api=https://api.portkey.ai/v1
-22:29:44 model call failed (could not reach the service: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority); retrying in 0.189083s (stream retry 1)
-22:29:44 model call failed (could not reach the service: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority); retrying in 0.366399s (stream retry 2)
-22:29:44 model call failed (could not reach the service: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority); retrying in 0.787931s (stream retry 3)
-22:29:45 model call failed (could not reach the service: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority); retrying in 1.51387s (stream retry 4)
-22:29:47 model call failed (could not reach the service: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority); retrying in 3.00956s (stream retry 5)
-22:29:50 model call failed after retrying for 6s: could not reach the service: Post "https://api.portkey.ai/v1/chat/completions": tls: failed to verify certificate: x509: certificate signed by unknown authority
-22:29:50 finished: error after 1 turns, $0.00

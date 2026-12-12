@@ -1,13 +1,13 @@
 # gohand vs Freehand on Terminal-Bench 4 and custom sanity tasks
 
-Generated 2026-12-12 15:16 by `bench/report.py` from `jobs` job dirs.
+Generated 2026-12-12 16:58 by `bench/report.py` from `jobs` job dirs.
 
 ## Configuration
 
 - Harbor 0.22.0; Terminal-Bench 4 dataset 4.0.0; one trial per task, `-n 1` (one trial at a time)
 - Model: GLM-5 (`zai.glm-5`) through an OpenAI-compatible chat endpoint (Freehand's `openai-chat` provider)
 - Agent timeout multiplier 0.125 (1 h cap); verifier timeout multiplier 3 (added after the oracle verifier hit its 300 s cap under CPU contention; identical for both harnesses)
-- `max_cost_usd=15` per trial on the flat status-line meter (about $1.50 of real GLM-5 spend; raised after a run capped at 1.2 stopped agents too early to be informative; the earlier capped run is kept as `bench/archive/REPORT_capped_run.md`) (the agent stops itself when its own metered cost reaches it)
+- `max_cost_usd=15` per trial on the flat status-line meter (about $1.50 of real GLM-5 spend; raised after a run capped at 1.2 stopped agents too early to be informative) (the agent stops itself when its own metered cost reaches it)
 - Docker credential-helper workaround: `DOCKER_CONFIG` pointing at a credential-free config dir (Docker Desktop's helper hangs on this Mac; public pulls need no creds)
 - Original 5 TB4 tasks: `photonic-waveguide-routing`, `music-harmony`, `foodstuff-beta-activity`, `bun-sourcemap-leak`, `cargo-flight-dispatch` (Terminal-Bench 4 (hard tasks picked for low local load))
 - Sanity tasks (custom, NOT Terminal-Bench): `config-report`, `csv-top3`, `fix-inventory`, `shell-spec` (4 small custom Harbor tasks in `bench/sanity_tasks/` (pytest verifiers, reference solutions validated with Harbor's oracle agent); written to show the agent works end to end on tasks the model can solve)
@@ -163,9 +163,9 @@ Each trial is classified as OK (reward 1), model-failure (reward 0 from a clean 
 
 ## Deviations and caveats
 
-- CA bundle injection: `bun-sourcemap-leak`'s task image has no usable CA bundle, so HTTPS to the model endpoint first failed with a certificate verification error (python: `CERTIFICATE_VERIFY_FAILED`; Go: `x509: certificate signed by unknown authority`) before any model call, for both harnesses (meta.status=error, model_calls=0). That evidence is kept in `bench/archive/bun_tls_failure/`. To restore the original task list, both harnesses now upload certifi's public cacert.pem into the container (`bench/cabundle.py`, shared mixin) and receive `SSL_CERT_FILE`/`REQUESTS_CA_BUNDLE`/`CURL_CA_BUNDLE` via `--ae`; the Python side runs as `adapter:FreehandCAAgent` (upstream FreehandAgent plus the mixin, otherwise unchanged). All 10 trials counted above (5 tasks x 2 harnesses) were run in one uniform pass with this injection; an earlier pass without it (4 of 5 tasks, same outcomes class: all model failures) was superseded and removed (recoverable from git history) and is not counted.
+- CA bundle injection: `bun-sourcemap-leak`'s task image has no usable CA bundle, so HTTPS to the model endpoint first failed with a certificate verification error (python: `CERTIFICATE_VERIFY_FAILED`; Go: `x509: certificate signed by unknown authority`) before any model call, for both harnesses (meta.status=error, model_calls=0). To restore the original task list, both harnesses now upload certifi's public cacert.pem into the container (`bench/cabundle.py`, shared mixin) and receive `SSL_CERT_FILE`/`REQUESTS_CA_BUNDLE`/`CURL_CA_BUNDLE` via `--ae`; the Python side runs as `adapter:FreehandCAAgent` (upstream FreehandAgent plus the mixin, otherwise unchanged). All 10 trials counted above (5 tasks x 2 harnesses) were run in one uniform pass with this injection; an earlier pass without it (4 of 5 tasks, same outcomes class: all model failures) was superseded and removed (recoverable from git history) and is not counted.
 - Interim swap: `freecad-platform-drawing` was briefly run in place of `bun-sourcemap-leak` without user approval; the swap was reverted and those jobs are not counted.
-- Smoke-test trials (`bench/archive/smoke/`) and the oracle check (`bench/jobs/oracle`) are separate runs and are not included in any number above.
+- Smoke-test trials and the oracle check are separate runs and are not included in any number above.
 - The 5-task subset was chosen for low local load (2 CPUs / 4 GB, single container, small images) and shortest expert time estimates, so it is biased toward short tasks. This is a harness-equivalence check, not a leaderboard number; accuracy on 5 tasks has very wide error bars.
 - Sanity tasks are custom (not Terminal-Bench): `bench/sanity_tasks/{csv-top3,fix-inventory,shell-spec,config-report}`, single-container Harbor tasks (python:3.12-slim + ca-certificates + pytest, verifier = pytest, no LLM judge). Each reference solution passes the verifier under Harbor's oracle agent (reward 1.0 x4) and the verifier gives 0 on the untouched environment. Run with `bench/run_sanity.sh`, identical agent config to the TB4 runs.
 - Terminal-Bench 2.0 section (`bench/tasks_tb2.txt`, `bench/run_tb2.sh`): task images checked for size (42-468 MB) and for TLS to the model endpoint with the injected CA bundle (a 401/403 reply = TLS ok) before running. An earlier plan to run a second TB4 batch (freecad-*, roy-polymorph-cn, vllm-deepseek-streaming) was stopped partway and replaced by this section; those trials (`bench/jobs_tb4b/`, git-ignored) are excluded from every number here.

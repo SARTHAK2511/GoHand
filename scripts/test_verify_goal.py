@@ -83,6 +83,9 @@ def test_readme():
     assert not vg.check_readme("## Status\n- [ ] a\n", "done")[0]
     assert not vg.check_readme(good + "still in progress", "done")[0]
     assert not vg.check_readme(good, "pending items")[0]
+    bench = good.replace("## Next", "- [ ] Full Terminal-Bench 2.0 results (next)\n## Next")
+    assert vg.check_readme(bench, "done")[0]  # the benchmark bullet may stay open
+    assert not vg.check_readme(good.replace("## Next", "- [ ] TUI\n## Next"), "done")[0]  # port items must be ticked
 
 
 def man(**kw):
@@ -148,3 +151,14 @@ def test_wording():
     for bad in ("This is out of scope", "Not a complete port", "to be honest", "via Portkey"):
         assert not vg.check_wording({"README.md": bad})[0]
     assert vg.check_wording({"docs/goal.md": "honest"})[0]  # the checker's own docs are skipped
+
+
+def test_scope_selection():
+    assert vg.in_scope("P1", "port") and vg.in_scope("R2", "port") and not vg.in_scope("B1", "port")
+    assert vg.in_scope("B4", "bench") and vg.in_scope("R1", "bench") and not vg.in_scope("P3", "bench")
+    assert all(vg.in_scope(c, "all") for c in ("P1", "B1", "R3"))
+
+
+def test_skip_labels():
+    assert vg.SKIP_LABEL["B"] == "SKIPPED (benchmark goal)" and vg.SKIP_LABEL["P"] == "SKIPPED (port goal)"
+    assert not any(vg.in_scope(f"B{i}", "port") for i in range(1, 5))

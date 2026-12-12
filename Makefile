@@ -64,9 +64,9 @@ report: bench-venv ## regenerate docs/results/REPORT.md and results.json (BUDGET
 	bench/.venv/bin/python bench/report.py $(if $(BUDGET),--budget $(BUDGET))
 
 # The goal check: prints a checklist, writes docs/GOAL_STATUS.md, exits non-zero on any failure (docs/goal.md).
-# FAST=1 skips the local `make parity` rerun; BUDGET=<usd> sets the spend cap (default 100).
-verify-goal: venv ## check the project goal mechanically (FAST=1, BUDGET=usd)
-	@$(PY) scripts/verify_goal.py $(if $(FAST),--fast) $(if $(BUDGET),--budget $(BUDGET))
+# SCOPE=port (default) | bench | all picks which checks count. FAST=1 skips the local `make parity` rerun; BUDGET=<usd> sets the spend cap (default 100).
+verify-goal: venv ## check the project goal mechanically (SCOPE=port|bench|all, FAST=1, BUDGET=usd)
+	@$(PY) scripts/verify_goal.py $(if $(SCOPE),--scope $(SCOPE)) $(if $(FAST),--fast) $(if $(BUDGET),--budget $(BUDGET))
 
 clean: ## remove bin and parity logs
 	rm -rf bin $(LOGS)

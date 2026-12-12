@@ -129,6 +129,7 @@ the TUI, web, desktop, ACP and MCP parts. I will keep updating this as they land
 - [ ] Copilot provider
 - [ ] Observer, hooks, inbox, `switch_api`, tools gate, Responses WebSocket steering (package code exists, not wired in)
 - [ ] TUI, web, desktop, ACP, MCP
+- [ ] Full Terminal-Bench 2.0 results (next)
 
 Behavioural notes and what has been run live are in [docs/status.md](docs/status.md) and
 [parity/ALLOWLIST.md](parity/ALLOWLIST.md).

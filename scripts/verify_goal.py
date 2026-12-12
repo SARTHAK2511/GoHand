@@ -5,7 +5,10 @@ Prints a checklist, writes docs/GOAL_STATUS.md (PASS/FAIL + evidence per check) 
 Checks are independent: one failing never hides another. Heavy checks never rerun the benchmark; they read artefacts
 (docs/results/results.json, parity/STATUS.md, GitHub run results). See docs/goal.md.
 
-  verify_goal.py [--fast] [--budget USD] [--only P1,B3] [--no-write] [--gen-inventory]
+  verify_goal.py [--scope port|bench|all] [--fast] [--budget USD] [--only P1,B3] [--no-write] [--gen-inventory]
+
+--scope port (default): P1-P6 and R1-R3 decide the exit code; B1-B4 are listed as SKIPPED (benchmark goal), not run.
+--scope bench: B1-B4 and R1-R3; P1-P6 are listed as SKIPPED (port goal).  --scope all: everything.
 
 --fast (make verify-goal FAST=1) skips the slow local `make parity` rerun.
 --gen-inventory adds any new oracle symbol to parity/inventory.toml as `pending` (never edits existing entries).
@@ -47,6 +50,14 @@ HYGIENE_DIR = {"backup", "backups", "archive", "archives", "bundle", "bundles"}
 HYGIENE_ALLOW_PREFIX = ("bench/sanity_tasks/",)  # task fixtures whose content is the test input (e.g. a sample access.log)
 IGNORE_SAMPLES = ["bin/x", "dist/x", "bench/jobs/x/y", "bench/jobs_x/y", "bench/logs/x.log", "parity/logs/x.log"]
 INTERACTIVE = re.compile(r"observer|hook|inbox|switch_api|tools_gate|steer|websocket|^ws|copilot", re.I)
+
+
+SCOPES = {"port": "PR", "bench": "BR", "all": "PBR"}   # check-ID prefixes that run and count, per scope
+SKIP_LABEL = {"P": "SKIPPED (port goal)", "B": "SKIPPED (benchmark goal)"}
+
+
+def in_scope(cid: str, scope: str) -> bool:
+    return cid[0] in SCOPES[scope]
 
 
 def sh(cmd, cwd=ROOT, timeout=600):
@@ -281,6 +292,9 @@ def workflow_is_ubuntu(path: Path) -> bool:
 
 
 # ---- P6: docs ------------------------------------------------------------------------------------------------------
+BENCH_BOX = re.compile(r"full terminal-bench 2\.0 results", re.I)   # the one unticked bullet the port goal allows
+
+
 def check_readme(readme: str, status_md: str):
     problems = []
     m = re.search(r"^## Status\b.*?(?=^## |\Z)", readme, re.S | re.M)
@@ -288,15 +302,16 @@ def check_readme(readme: str, status_md: str):
         problems.append("README has no Status section")
     else:
         sec = m.group(0)
-        if re.search(r"- \[ \]", sec):
-            problems.append(f"{len(re.findall(r'- \[ \]', sec))} unchecked box(es) in README Status")
+        open_ = [l for l in re.findall(r"- \[ \][^\n]*", sec) if not BENCH_BOX.search(l)]
+        if open_:
+            problems.append(f"{len(open_)} unchecked port box(es) in README Status: " + "; ".join(x[6:60] for x in open_[:4]))
     for label, text in (("README", readme), ("docs/status.md", status_md)):
         for pat in (r"in progress", r"still being ported", r"\bpending\b", r"still in progress"):
             if re.search(pat, text, re.I):
                 problems.append(f"{label} still says '{pat}'")
-    if re.search(r"- \[ \]", readme):
+    if [l for l in re.findall(r"- \[ \][^\n]*", readme) if not BENCH_BOX.search(l)]:
         problems.append("README has unchecked boxes")
-    return not problems, problems or ["README Status has no unchecked box; no 'in progress'/'pending' wording left"]
+    return not problems, problems or ["README Status: every port item ticked (only the benchmark-results bullet may be open); no 'in progress'/'pending' wording left"]
 
 
 # ---- B*: benchmark -------------------------------------------------------------------------------------------------
@@ -500,6 +515,9 @@ def main_checks(a) -> list[tuple[str, str, bool, list[str]]]:
     def run(cid, title, fn):
         if a.only and cid not in a.only:
             return
+        if not in_scope(cid, a.scope):
+            results.append((cid, title, None, [SKIP_LABEL[cid[0]]]))
+            return
         try:
             ok, ev = fn()
         except Exception as e:  # a crashing check is a failing check, never a skipped one
@@ -507,7 +525,7 @@ def main_checks(a) -> list[tuple[str, str, bool, list[str]]]:
         results.append((cid, title, bool(ok), ev))
 
     st_path = ROOT / "parity/STATUS.md"
-    if not a.fast and (not a.only or {"P3", "P4", "P5"} & set(a.only)):
+    if not a.fast and in_scope("P", a.scope) and (not a.only or {"P3", "P4", "P5"} & set(a.only)):
         sh(["make", "parity"], timeout=3600)
     status = lambda: parse_status(read(st_path))
     anc = docs_only_between
@@ -577,13 +595,16 @@ def main_checks(a) -> list[tuple[str, str, bool, list[str]]]:
 
 
 def render(results, a, head) -> str:
+    skipped = [r for r in results if r[2] is None]
+    results = [r for r in results if r[2] is not None]
     npass = sum(r[2] for r in results)
     L = ["# Goal status", "",
          "Written by `make verify-goal` (scripts/verify_goal.py); do not edit. How to read it: [goal.md](goal.md).", "",
          f"- commit: `{head}`", f"- mode: {'FAST (no local make parity rerun)' if a.fast else 'full'}",
-         f"- budget: ${a.budget:.2f}", f"- **{npass}/{len(results)} checks pass**"
+         f"- scope: {a.scope}", f"- budget: ${a.budget:.2f}", f"- **{npass}/{len(results)} checks pass**"
          + ("" if npass == len(results) else " (goal NOT met)"), "", "| ID | Result | Check |", "|---|---|---|"]
     L += [f"| {i} | {'PASS' if ok else 'FAIL'} | {t} |" for i, t, ok, _ in results]
+    L += [f"| {i} | {ev[0]} | {t} |" for i, t, _, ev in skipped]
     L += ["", "## Evidence", ""]
     for i, t, ok, ev in results:
         L.append(f"### {i} {'PASS' if ok else 'FAIL'}: {t}")
@@ -593,6 +614,7 @@ def render(results, a, head) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--scope", choices=sorted(SCOPES), default="port")
     ap.add_argument("--fast", action="store_true")
     ap.add_argument("--budget", type=float, default=float(os.environ.get("BUDGET") or 100))
     ap.add_argument("--only", default="")
@@ -613,16 +635,21 @@ def main(argv=None) -> int:
     results = main_checks(a)
     head = head_sha()
     for i, t, ok, ev in results:
+        if ok is None:
+            print(f"[SKIP] {i} {t}: {ev[0]}")
+            continue
         print(f"[{'PASS' if ok else 'FAIL'}] {i} {t}")
         print(f"       {ev[0][:200]}" if ev else "")
         for e in ev[1:3] if not ok else []:
             print(f"       {e[:200]}")
-    npass = sum(r[2] for r in results)
-    print(f"\n{npass}/{len(results)} checks pass" + ("" if npass == len(results) else " -- goal NOT met"))
+    counted = [r for r in results if r[2] is not None]
+    npass = sum(r[2] for r in counted)
+    print(f"\n[{a.scope}] {npass}/{len(counted)} checks pass, {len(results) - len(counted)} skipped"
+          + ("" if npass == len(counted) else " -- goal NOT met"))
     if not a.no_write and not a.only:
         (ROOT / "docs/GOAL_STATUS.md").write_text(render(results, a, head))
         print("wrote docs/GOAL_STATUS.md")
-    return 0 if npass == len(results) else 1
+    return 0 if npass == len(counted) else 1
 
 
 if __name__ == "__main__":

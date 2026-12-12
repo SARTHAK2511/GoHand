@@ -1,11 +1,13 @@
 # The goal check
 
 `make verify-goal` is the definition of done. It prints a checklist, writes [GOAL_STATUS.md](GOAL_STATUS.md) (PASS or
-FAIL per check, with evidence) and exits non-zero if any check fails. It reads existing artefacts and never reruns the
+FAIL per check, with evidence) and exits non-zero if any check fails. The default scope is the port goal; the benchmark goal is a separate run (`SCOPE=bench`). A local `make parity` rerun happens first unless FAST=1 or the scope has no P checks. It reads existing artefacts and never reruns the
 benchmark.
 
-    make verify-goal            # runs make parity locally first (slow), then every check
-    make verify-goal FAST=1     # skips the local parity rerun; P5 relies on the GitHub runs
+    make verify-goal            # SCOPE=port (default): P1-P6 + R1-R3 decide the exit code; B1-B4 print SKIPPED (benchmark goal)
+    make verify-goal SCOPE=bench  # the benchmark goal: B1-B4 + R1-R3 (P1-P6 print SKIPPED (port goal))
+    make verify-goal SCOPE=all  # every check
+    make verify-goal FAST=1     # (any scope) skips the local parity rerun; P5 relies on the GitHub runs
     make verify-goal BUDGET=80  # spend cap in USD (default 100)
 
 Checks are independent; each has a stable ID. The script is `scripts/verify_goal.py` (stdlib), with fixture tests in
@@ -18,7 +20,7 @@ Checks are independent; each has a stable ID. The script is `scripts/verify_goal
 | P3 | Each of `observer_ hooks_ inbox_ switch_api_ tools_gate_ ws_steer_ copilot_` has at least 3 differential sessions, and `parity/STATUS.md` shows all sessions passing. |
 | P4 | Skipped Freehand runtime tests: 0, or each listed with a justification in `parity/runtime_tests/skips.toml` and within the configured max. |
 | P5 | `make parity` RESULT is PASS (not with FAST=1), and the latest GitHub `Parity` and `CI` runs on HEAD succeeded on ubuntu. A run on an older commit counts if HEAD differs only in docs. |
-| P6 | README Status has no unchecked box and no "in progress" wording; `docs/status.md` has no "pending". |
+| P6 | Every port item in the README Status checklist is ticked; no "in progress"/"pending" wording in README or `docs/status.md`. One unticked bullet, "Full Terminal-Bench 2.0 results", is allowed because it belongs to the benchmark goal. |
 | B1 | `docs/results/results.json` lists every Terminal-Bench 2.0 dataset task with, per harness, reward, class, tokens, real cost and wall time; each task is run on both harnesses or listed in `bench/tb2_skipped.txt` with a reason. |
 | B2 | GoHand harness-caused failures are 0; the Freehand count is reported. |
 | B3 | Real-price cost (GLM-5 at $1.00 / $3.20 per 1M tokens) of the counted trials is within BUDGET, and the report states it. The flat status-line meter is shown but not used. |

@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/SARTHAK2511/GoHand/internal/golden"
@@ -25,6 +26,8 @@ type fakeAgent struct {
 	points []int
 	key    string
 	cancel error
+	abortMu sync.Mutex
+	abort   func()
 }
 
 func (f *fakeAgent) Cfg() Obj           { return f.cfg }
@@ -42,7 +45,16 @@ func (f *fakeAgent) OnStream(kind string, data Obj) {
 	f.events = append(f.events, []any{kind, data})
 }
 func (f *fakeAgent) CheckCancel() error { return f.cancel }
-func (f *fakeAgent) SetAbort(func())    {}
+func (f *fakeAgent) SetAbort(fn func()) {
+	f.abortMu.Lock()
+	f.abort = fn
+	f.abortMu.Unlock()
+}
+func (f *fakeAgent) aborter() func() {
+	f.abortMu.Lock()
+	defer f.abortMu.Unlock()
+	return f.abort
+}
 func (f *fakeAgent) ResponseStarted()   {}
 
 var toolSpec = jsonx.MustUnmarshal(`{"name": "bash", "description": "Run a command", "parameters": {

@@ -13,9 +13,13 @@ CHAT = {"provider": "openai-chat"}
 KEYS = ["model", "provider", "reasoning_effort", "api_key_env"]
 
 
-def add(name, resp, chat, drive, doc, config=None, **kw):
-    SESSIONS.append(Session(name=name, make_server=lambda: dual_server(resp, chat), url_suffix="/v1", config=config or {},
-                            drive=drive, doc=doc, **kw))
+def add(name, resp, chat, drive, doc, config=None, anth=(), **kw):
+    SESSIONS.append(Session(name=name, make_server=lambda: dual_server(resp, chat, anth), url_suffix="/v1",
+                            config=config or {}, drive=drive, doc=doc, **kw))
+
+
+ANTH = {"op": "switch_api", "model": "claude-opus-5-5", "provider": "anthropic", "settings": {"api_key_env": "FH_ANTHROPIC_KEY"}}
+AENV = {"FH_ANTHROPIC_KEY": "sk-ant-test"}
 
 
 add("switch_api_resp_to_chat", [[call("bash", 1, command="echo hi > hi.txt")], [say("first done")]], ["chat reply"],
@@ -61,3 +65,29 @@ add("switch_api_back_and_forth", [[say("r1")], [say("r2")]], ["c1"],
              {"op": "submit", "text": "two"}, {"op": "switch_api", "model": "fake", "provider": "openai-responses"},
              {"op": "submit", "text": "three"}, {"op": "state", "cfg_keys": KEYS}],
     "Responses to Chat and back: two switches, two notes, each next call in the right API")
+
+add("switch_api_resp_to_anthropic", [[call("bash", 1, command="echo hi > hi.txt")], [say("first done")]], [],
+    START + [{"op": "submit", "text": "write hi"}, ANTH, {"op": "state", "cfg_keys": KEYS},
+             {"op": "submit", "text": "and now?"}, {"op": "state", "cfg_keys": KEYS}],
+    "Responses to Anthropic after a tool call: tool_use/tool_result blocks with valid ids, note queued, next call is a Messages request",
+    anth=["anthropic reply"], env=AENV)
+
+add("switch_api_chat_to_anthropic", [], ["chat answer"],
+    START + [{"op": "submit", "text": "hello"}, ANTH, {"op": "state", "cfg_keys": KEYS}, {"op": "submit", "text": "again"}],
+    "Chat to Anthropic: the chat history is converted through the Responses items to Messages blocks",
+    config=CHAT, anth=["anthropic reply"], env=AENV)
+
+add("switch_api_anthropic_to_resp", [[say("back on responses")]], [],
+    START + [ANTH, {"op": "submit", "text": "first"},
+             {"op": "switch_api", "model": "fake", "provider": "openai-responses", "settings": {"api_key_env": None}},
+             {"op": "state", "cfg_keys": KEYS}, {"op": "submit", "text": "second"}],
+    "Anthropic to Responses: a tool_use/tool_result history from the Messages API comes back as function calls",
+    anth=[("bash", "echo hi > hi.txt"), "anthropic done"], env=AENV)
+
+add("switch_api_anthropic_to_chat_images", [[say("r")]], ["chat after"],
+    START + [{"op": "submit", "text": "look", "images": [{"type": "input_image", "image_url": "data:image/png;base64,AAAA"}]},
+             ANTH, {"op": "submit", "text": "what did you see"},
+             {"op": "switch_api", "model": "fake-chat", "provider": "openai-chat", "settings": {"api_key_env": None}},
+             {"op": "submit", "text": "and in chat"}, {"op": "state", "cfg_keys": KEYS}],
+    "an inline image goes Responses to Anthropic (image block) to Chat (image_url) across two switches",
+    anth=["I saw it"], env=AENV)

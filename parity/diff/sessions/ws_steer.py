@@ -37,6 +37,9 @@ add("ws_steer_failed", [{"output": [say("Done anyway.")], "hold": True, "reply":
 # the steered continuation calls a tool: the chain's output includes the steered message, then the next call is WS too
 add("ws_steer_tool_after", [{"output": [say("Working.")], "hold": True, "continue": [BASH]}, {"output": [say("All done.")]}],
     [("also check hi.txt", 0.4)])
+# typed while a tool runs: no call is streaming, so the message waits in the inbox and goes out with the next request
+add("ws_steer_at_tool_call", [{"output": [call("bash", 1, command="sleep 1; echo slept")]}, {"output": [say("Saw it.")]}],
+    [("while the tool runs", 0.4)])
 # a plain steerable call without any message: WS, tool call, a second WS connection
 add("ws_steer_plain", [{"output": [BASH]}, {"output": [say("Fine.")]}])
 # the upgrade is refused (404): over HTTP for the rest of the session

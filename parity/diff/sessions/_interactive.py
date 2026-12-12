@@ -40,12 +40,33 @@ def user_hooks(hooks_cfg, scripts=None, raw_config=None):
     return setup
 
 
-def dual_server(resp_script, chat_script=()):
-    """One fake service for the Responses API (<base>/responses) and Chat Completions (<base>/chat/completions).
-    Responses entries: a list of output items; chat entries: a string (the reply)."""
-    counts = {"resp": 0, "chat": 0}
+def dual_server(resp_script, chat_script=(), anth_script=()):
+    """One fake service for the Responses API (<base>/responses), Chat Completions (<base>/chat/completions) and the
+    Anthropic Messages API (<base>/messages). Responses entries: a list of output items; chat entries: a string (the
+    reply); Messages entries: a string (the reply) or a tool command (("bash", "echo hi"))."""
+    from sessions.anth_edge import end, sse, start, text_block, tool_block
+    counts = {"resp": 0, "chat": 0, "anth": 0}
 
     def respond(handler, k, body):
+        if "/messages" in handler.path:
+            i = counts["anth"]
+            counts["anth"] += 1
+            r = anth_script[i] if i < len(anth_script) else "script exhausted"
+            if isinstance(r, tuple):
+                blocks = tool_block(0, json.dumps({"command": r[1]}), tid=f"toolu_{i}")
+                stop = "tool_use"
+            else:
+                blocks, stop = text_block(0, r), "end_turn"
+            data = sse([start(), *blocks, *end(stop)])
+            handler.protocol_version = "HTTP/1.1"
+            handler.send_response(200)
+            handler.send_header("Content-Type", "text/event-stream")
+            handler.send_header("Content-Length", str(len(data)))
+            handler.end_headers()
+            handler.wfile.write(data)
+            handler.wfile.flush()
+            handler.close_connection = True
+            return
         if handler.path.endswith("/chat/completions"):
             i = counts["chat"]
             counts["chat"] += 1

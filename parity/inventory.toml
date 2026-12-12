@@ -736,7 +736,7 @@ go = "internal/providers/responses.trackedConn"
 ["providers.py::_TrackedNetStream.__getattr__"]
 go = "internal/providers/responses.trackedConn"
 
-# the Anthropic SDK's httpx sockets are made cancel-able in Python; the Go request runs under a context that Agent.SetAbort cancels, which closes every connection of the call, one still being dialled included
+# the Anthropic SDK's httpx sockets are made cancel-able in Python; the Go request has no socket hook to port: it runs under a context that Agent.SetAbort cancels, which closes every connection of the call, one still being dialled included (TestAbortCutsCallWaitingForHeaders)
 ["providers.py::_hook_httpx_sockets"]
 go = "internal/providers/anthropic.Provider.Send"
 

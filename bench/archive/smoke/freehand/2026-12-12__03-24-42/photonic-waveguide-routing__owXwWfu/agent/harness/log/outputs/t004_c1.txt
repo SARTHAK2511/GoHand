@@ -1,0 +1,388 @@
+$ cat > /app/router_v2.py << 'PYTHON_SCRIPT'
+import json
+import math
+from typing import List, Tuple, Dict, Optional
+
+# Constants from spec
+BEND_RADIUS = 50
+NET_WIDTH = 2
+CLEARANCE = 6
+MIN_SEPARATION = 8
+STRAIGHT_COST = 1
+BEND_COST = 4
+SBEND_COST = 13
+
+def load_spec(filename):
+    with open(filename) as f:
+        return json.load(f)
+
+def expand_obstacles(obstacles, clearance, net_width):
+    """Expand obstacles by clearance + net_width/2"""
+    margin = clearance + net_width / 2
+    expanded = []
+    for obs in obstacles:
+        expanded.append([
+            obs[0] - margin,
+            obs[1] - margin,
+            obs[2] + margin,
+            obs[3] + margin
+        ])
+    return expanded
+
+def expand_board(board, net_width):
+    """Shrink board by net_width/2"""
+    margin = net_width / 2
+    return [board[0] + margin, board[1] + margin, board[2] - margin, board[3] - margin]
+
+def segment_intersects_rect(p1, p2, rect):
+    """Check if a line segment intersects or touches a rectangle"""
+    # Check if either endpoint is inside
+    if rect[0] < p1[0] < rect[2] and rect[1] < p1[1] < rect[3]:
+        return True
+    if rect[0] < p2[0] < rect[2] and rect[1] < p2[1] < rect[3]:
+        return True
+    
+    # Check intersection with rectangle edges
+    def orientation(p, q, r):
+        val = (q[1] - p[1]) * (r[0] - q[0]) - (q[0] - p[0]) * (r[1] - q[1])
+        if abs(val) < 0.001:
+            return 0
+        return 1 if val > 0 else 2
+    
+    def on_segment(p, q, r):
+        return (min(p[0], r[0]) <= q[0] <= max(p[0], r[0]) and
+                min(p[1], r[1]) <= q[1] <= max(p[1], r[1]))
+    
+    def segments_intersect(p1, q1, p2, q2):
+        o1 = orientation(p1, q1, p2)
+        o2 = orientation(p1, q1, q2)
+        o3 = orientation(p2, q2, p1)
+        o4 = orientation(p2, q2, q1)
+        
+        if o1 != o2 and o3 != o4:
+            return True
+        if o1 == 0 and on_segment(p1, p2, q1):
+            return True
+        if o2 == 0 and on_segment(p1, q2, q1):
+            return True
+        if o3 == 0 and on_segment(p2, p1, q2):
+            return True
+        if o4 == 0 and on_segment(p2, q1, q2):
+            return True
+        return False
+    
+    # Rectangle edges
+    rect_corners = [
+        (rect[0], rect[1]), (rect[2], rect[1]),
+        (rect[2], rect[3]), (rect[0], rect[3])
+    ]
+    
+    for i in range(4):
+        edge_start = rect_corners[i]
+        edge_end = rect_corners[(i + 1) % 4]
+        if segments_intersect(p1, p2, edge_start, edge_end):
+            return True
+    
+    return False
+
+def is_valid_manhattan_segment(p1, p2):
+    """Check if segment is horizontal or vertical"""
+    return abs(p1[0] - p2[0]) < 0.01 or abs(p1[1] - p2[1]) < 0.01
+
+def validate_path(path, obstacles, board, bend_radius):
+    """Validate a Manhattan path"""
+    # Check all waypoints in bounds
+    for wp in path:
+        if not (board[0] <= wp[0] <= board[2] and board[1] <= wp[1] <= board[3]):
+            return False, f"Waypoint {wp} out of bounds [{board[0]}, {board[1]}, {board[2]}, {board[3]}]"
+    
+    # Check all segments are axis-aligned
+    for i in range(len(path) - 1):
+        if not is_valid_manhattan_segment(path[i], path[i+1]):
+            return False, f"Non-axis-aligned segment from {path[i]} to {path[i+1]}"
+    
+    # Check segments don't intersect obstacles
+    for i in range(len(path) - 1):
+        for obs in obstacles:
+            if segment_intersects_rect(path[i], path[i+1], obs):
+                return False, f"Segment {path[i]} -> {path[i+1]} intersects obstacle {obs}"
+    
+    # Check bend radii
+    for i in range(1, len(path) - 1):
+        p1 = path[i-1]
+        p2 = path[i]
+        p3 = path[i+1]
+        
+        dx1 = abs(p2[0] - p1[0])
+        dy1 = abs(p2[1] - p1[1])
+        dx2 = abs(p3[0] - p2[0])
+        dy2 = abs(p3[1] - p2[1])
+        
+        seg1_len = max(dx1, dy1)
+        seg2_len = max(dx2, dy2)
+        
+        # Bend corners need at least bend_radius straight length
+        if seg1_len < bend_radius:
+            return False, f"Segment before bend at {p2} too short: {seg1_len}"
+        if seg2_len < bend_radius:
+            return False, f"Segment after bend at {p2} too short: {seg2_len}"
+    
+    return True, "OK"
+
+def calculate_route_cost(path, bend_radius):
+    """Calculate weighted route cost"""
+    if len(path) < 2:
+        return 0
+    
+    total_straight = 0
+    total_bend_length = 0
+    num_bends = 0
+    
+    for i in range(len(path) - 1):
+        dx = abs(path[i+1][0] - path[i][0])
+        dy = abs(path[i+1][1] - path[i][1])
+        total_straight += dx + dy
+    
+    # Subtract bend regions and add bend arc lengths
+    for i in range(1, len(path) - 1):
+        # Each bend consumes 2*bend_radius of straight length
+        # And adds pi*bend_radius/2 of arc length
+        total_straight -= 2 * bend_radius
+        total_bend_length += math.pi * bend_radius / 2
+        num_bends += 1
+    
+    cost = (total_straight * STRAIGHT_COST + 
+            total_bend_length * BEND_COST)
+    
+    return cost
+
+def check_separation(path1, path2, min_sep):
+    """Check minimum separation between two paths"""
+    # Sample points along both paths
+    def sample_path(path, interval=5):
+        points = []
+        for i in range(len(path) - 1):
+            p1, p2 = path[i], path[i+1]
+            length = math.sqrt((p2[0]-p1[0])**2 + (p2[1]-p1[1])**2)
+            n_samples = max(2, int(length / interval))
+            for j in range(n_samples):
+                t = j / n_samples
+                x = p1[0] + t * (p2[0] - p1[0])
+                y = p1[1] + t * (p2[1] - p1[1])
+                points.append((x, y))
+        return points
+    
+    pts1 = sample_path(path1)
+    pts2 = sample_path(path2)
+    
+    for p1 in pts1:
+        for p2 in pts2:
+            dist = math.sqrt((p1[0]-p2[0])**2 + (p1[1]-p2[1])**2)
+            if dist < min_sep:
+                return False
+    
+    return True
+
+def try_l_route(start, target, obstacles, board, bend_radius, first_direction):
+    """Try an L-shaped route"""
+    sx, sy = start
+    tx, ty = target
+    
+    if first_direction == 'horizontal':
+        intermediate = [tx, sy]
+    else:
+        intermediate = [sx, ty]
+    
+    path = [[sx, sy], intermediate, [tx, ty]]
+    valid, msg = validate_path(path, obstacles, board, bend_radius)
+    
+    if valid:
+        return path
+    return None
+
+def find_path_around_obstacles(start, target, obstacles, board, bend_radius):
+    """Find Manhattan path avoiding obstacles"""
+    sx, sy = start
+    tx, ty = target
+    
+    dx = tx - sx  # Positive = going right
+    dy = ty - sy  # Positive = going down
+    
+    candidates = []
+    
+    # L-routes
+    candidates.append(try_l_route(start, target, obstacles, board, bend_radius, 'horizontal'))
+    candidates.append(try_l_route(start, target, obstacles, board, bend_radius, 'vertical'))
+    
+    # Routes with multiple waypoints
+    # Find key x and y coordinates
+    key_xs = set([sx, tx, board[0] + bend_radius, board[2] - bend_radius])
+    key_ys = set([sy, ty, board[1] + bend_radius, board[3] - bend_radius])
+    
+    for obs in obstacles:
+        key_xs.add(obs[0] - bend_radius)
+        key_xs.add(obs[2] + bend_radius)
+        key_ys.add(obs[1] - bend_radius)
+        key_ys.add(obs[3] + bend_radius)
+    
+    # Sort and filter to bounds
+    key_xs = sorted([x for x in key_xs if board[0] + bend_radius <= x <= board[2] - bend_radius])
+    key_ys = sorted([y for y in key_ys if board[1] + bend_radius <= y <= board[3] - bend_radius])
+    
+    # Try routes through key waypoints
+    for inter_x in key_xs:
+        for inter_y in key_ys:
+            # Z-route through (inter_x, inter_y)
+            if dx > 0:  # Going right
+                if dy > 0:  # Going down
+                    path = [[sx, sy], [inter_x, sy], [inter_x, inter_y], [tx, inter_y], [tx, ty]]
+                else:  # Going up
+                    path = [[sx, sy], [inter_x, sy], [inter_x, inter_y], [tx, inter_y], [tx, ty]]
+            else:  # Going left
+                path = [[sx, sy], [inter_x, sy], [inter_x, inter_y], [tx, inter_y], [tx, ty]]
+            
+            valid, _ = validate_path(path, obstacles, board, bend_radius)
+            if valid:
+                candidates.append(path)
+    
+    # Route going around obstacles using board boundaries
+    for route_y in [board[1] + bend_radius, board[3] - bend_radius]:
+        path = [[sx, sy], [sx, route_y], [tx, route_y], [tx, ty]]
+        valid, _ = validate_path(path, obstacles, board, bend_radius)
+        if valid:
+            candidates.append(path)
+    
+    # Pick best
+    best = None
+    best_cost = float('inf')
+    
+    for path in candidates:
+        if path is not None:
+            cost = calculate_route_cost(path, bend_radius)
+            if cost < best_cost:
+                best_cost = cost
+                best = path
+    
+    return best
+
+def route_all_nets(nets_spec, obstacles_expanded, board_expanded, bend_radius):
+    """Route all nets with separation awareness"""
+    routes = {}
+    
+    # Sort nets by complexity or manually order
+    net_names = list(nets_spec.keys())
+    
+    for net_name in net_names:
+        start = nets_spec[net_name]['start']
+        target = nets_spec[net_name]['target']
+        
+        path = find_best_path_with_separation(
+            start, target, obstacles_expanded, board_expanded, 
+            bend_radius, routes
+        )
+        
+        routes[net_name] = path
+    
+    return routes
+
+def find_best_path_with_separation(start, target, obstacles, board, bend_radius, existing_routes):
+    """Find path considering existing routes"""
+    sx, sy = start
+    tx, ty = target
+    
+    # Multiple strategies
+    candidates = []
+    
+    # Simple L-routes
+    path1 = [[sx, sy], [tx, sy], [tx, ty]]
+    if validate_path(path1, obstacles, board, bend_radius)[0]:
+        candidates.append(path1)
+    
+    path2 = [[sx, sy], [sx, ty], [tx, ty]]
+    if validate_path(path2, obstacles, board, bend_radius)[0]:
+        candidates.append(path2)
+    
+    # Routes using intermediate waypoints
+    key_ys = [board[1] + bend_radius, board[3] - bend_radius]
+    
+    for y in key_ys:
+        path = [[sx, sy], [sx, y], [tx, y], [tx, ty]]
+        if validate_path(path, obstacles, board, bend_radius)[0]:
+            candidates.append(path)
+    
+    # More complex paths
+    key_xs = [board[0] + bend_radius, board[2] - bend_radius]
+    for x in key_xs:
+        for y in key_ys:
+            path = [[sx, sy], [x, sy], [x, y], [tx, y], [tx, ty]]
+            if validate_path(path, obstacles, board, bend_radius)[0]:
+                candidates.append(path)
+    
+    # Find best
+    best = None
+    best_cost = float('inf')
+    
+    for path in candidates:
+        cost = calculate_route_cost(path, bend_radius)
+        if cost < best_cost:
+            best_cost = cost
+            best = path
+    
+    if best is None:
+        # Fallback - direct path
+        return [[sx, sy], [sx, ty], [tx, ty]]
+    
+    return best
+
+def optimize_routes(spec):
+    """Main optimization"""
+    layout = spec['layouts']['1']
+    board = layout['board']
+    obstacles = layout['obstacles']
+    nets_spec = layout['nets']
+    
+    obstacles_expanded = expand_obstacles(obstacles, CLEARANCE, NET_WIDTH)
+    board_expanded = expand_board(board, NET_WIDTH)
+    
+    routes = route_all_nets(nets_spec, obstacles_expanded, board_expanded, BEND_RADIUS)
+    
+    return routes
+
+def main():
+    spec = load_spec('/app/layout_spec.json')
+    
+    routes = optimize_routes(spec)
+    
+    # Build result
+    result = {'nets': {}}
+    total_cost = 0
+    
+    for net_name, path in routes.items():
+        result['nets'][net_name] = {'waypoints': path}
+        cost = calculate_route_cost(path, BEND_RADIUS)
+        total_cost += cost
+        print(f"{net_name}: {path} cost={cost:.2f}")
+    
+    print(f"\nTotal cost: {total_cost:.2f}")
+    
+    with open('/app/routing_result_1.json', 'w') as f:
+        json.dump(result, f, indent=2)
+    
+    print("Result written to /app/routing_result_1.json")
+
+if __name__ == '__main__':
+    main()
+PYTHON_SCRIPT
+python3 /app/router_v2.py
+net_00: [[12, 460], [12, 150], [2412, 150]] cost=2924.16
+net_01: [[12, 470], [12, 250], [2412, 250]] cost=2834.16
+net_02: [[12, 480], [12, 350], [2412, 350]] cost=2744.16
+net_03: [[12, 490], [902, 490], [902, 900]] cost=1514.16
+net_04: [[12, 500], [12, 500], [2412, 500]] cost=2614.16
+net_05: [[12, 510], [12, 650], [2412, 650]] cost=2754.16
+net_06: [[12, 520], [12, 750], [2412, 750]] cost=2844.16
+net_07: [[12, 530], [12, 850], [2412, 850]] cost=2934.16
+net_08: [[12, 450], [12, 991], [1112, 991]] cost=1855.16
+
+Total cost: 23018.43
+Result written to /app/routing_result_1.json

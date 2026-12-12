@@ -1,0 +1,8452 @@
+{
+ "package": "providers_anthropic",
+ "upstream": "67a968330f376e5b3791e2778caf27cd908c5781",
+ "cases": [
+  {
+   "fn": "claude_name",
+   "name": "claude-opus-5-5",
+   "args": [
+    "claude-opus-5-5"
+   ],
+   "want": "claude-opus-5-5"
+  },
+  {
+   "fn": "claude_name",
+   "name": "my-gateway-claude-opus-5-5",
+   "args": [
+    "my-gateway-claude-opus-5-5"
+   ],
+   "want": "claude-opus-5-5"
+  },
+  {
+   "fn": "claude_name",
+   "name": "gpt-6",
+   "args": [
+    "gpt-6"
+   ],
+   "want": "gpt-6"
+  },
+  {
+   "fn": "claude_name",
+   "name": "",
+   "args": [
+    ""
+   ],
+   "want": ""
+  },
+  {
+   "fn": "claude_name",
+   "name": "None",
+   "args": [
+    null
+   ],
+   "want": ""
+  },
+  {
+   "fn": "claude_name",
+   "name": "x-claude-",
+   "args": [
+    "x-claude-"
+   ],
+   "want": "claude-"
+  },
+  {
+   "fn": "claude_name",
+   "name": "claude-claude-a",
+   "args": [
+    "claude-claude-a"
+   ],
+   "want": "claude-claude-a"
+  },
+  {
+   "fn": "claude_name",
+   "name": "CLAUDE-OPUS-5-5",
+   "args": [
+    "CLAUDE-OPUS-5-5"
+   ],
+   "want": "CLAUDE-OPUS-5-5"
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-5-5",
+   "args": [
+    "claude-opus-5-5"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-5",
+   "args": [
+    "claude-opus-5"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-4-8",
+   "args": [
+    "claude-opus-4-8"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-sonnet-5-5",
+   "args": [
+    "claude-sonnet-5-5"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-haiku-4-5",
+   "args": [
+    "claude-haiku-4-5"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-sonnet-4-5",
+   "args": [
+    "claude-sonnet-4-5"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-6",
+   "args": [
+    "claude-opus-6"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-fable-12",
+   "args": [
+    "claude-fable-12"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-4-9",
+   "args": [
+    "claude-opus-4-9"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-mythos-1",
+   "args": [
+    "claude-mythos-1"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "gw-claude-opus-5-5",
+   "args": [
+    "gw-claude-opus-5-5"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "deepseek-v4-pro",
+   "args": [
+    "deepseek-v4-pro"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "Claude-Opus-5-5",
+   "args": [
+    "Claude-Opus-5-5"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-opus-10-1",
+   "args": [
+    "claude-opus-10-1"
+   ],
+   "want": true
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-sonnet-5-1",
+   "args": [
+    "claude-sonnet-5-1"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "claude-3-7-sonnet",
+   "args": [
+    "claude-3-7-sonnet"
+   ],
+   "want": false
+  },
+  {
+   "fn": "takes_system",
+   "name": "",
+   "args": [
+    ""
+   ],
+   "want": false
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-gpt-6-astra/{'gw-': 'team-a'}",
+   "args": [
+    "gw-gpt-6-astra",
+    {
+     "gw-": "team-a"
+    }
+   ],
+   "want": "gw/gpt-6-astra@team-a"
+  },
+  {
+   "fn": "deployment",
+   "name": "other/{'gw-': 'a'}",
+   "args": [
+    "other",
+    {
+     "gw-": "a"
+    }
+   ],
+   "want": "other"
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-/{'gw-': 'a'}",
+   "args": [
+    "gw-",
+    {
+     "gw-": "a"
+    }
+   ],
+   "want": "gw-"
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-x/{'gw-': ''}",
+   "args": [
+    "gw-x",
+    {
+     "gw-": ""
+    }
+   ],
+   "want": "gw-x"
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-x/{'': 'a'}",
+   "args": [
+    "gw-x",
+    {
+     "": "a"
+    }
+   ],
+   "want": "gw-x"
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-x/None",
+   "args": [
+    "gw-x",
+    null
+   ],
+   "want": "gw-x"
+  },
+  {
+   "fn": "deployment",
+   "name": "gw-x/['gw-']",
+   "args": [
+    "gw-x",
+    [
+     "gw-"
+    ]
+   ],
+   "want": "gw-x"
+  },
+  {
+   "fn": "deployment",
+   "name": "a-b-c/{'a-': 'k', 'a-b-': 'z'}",
+   "args": [
+    "a-b-c",
+    {
+     "a-": "k",
+     "a-b-": "z"
+    }
+   ],
+   "want": "a/b-c@k"
+  },
+  {
+   "fn": "deployment",
+   "name": "None/{'a': 'b'}",
+   "args": [
+    null,
+    {
+     "a": "b"
+    }
+   ],
+   "want": ""
+  },
+  {
+   "fn": "key_env",
+   "name": "{}",
+   "args": [
+    {}
+   ],
+   "want": "ANTHROPIC_API_KEY"
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_key_env\": \"X\"}",
+   "args": [
+    {
+     "api_key_env": "X"
+    }
+   ],
+   "want": "X"
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_base\": \"https://api.anthropic.com/\"}",
+   "args": [
+    {
+     "api_base": "https://api.anthropic.com/"
+    }
+   ],
+   "want": "ANTHROPIC_API_KEY"
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_base\": \"https://gw.example\"}",
+   "args": [
+    {
+     "api_base": "https://gw.example"
+    }
+   ],
+   "want": null
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_base\": \"\"}",
+   "args": [
+    {
+     "api_base": ""
+    }
+   ],
+   "want": "ANTHROPIC_API_KEY"
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_base\": null}",
+   "args": [
+    {
+     "api_base": null
+    }
+   ],
+   "want": "ANTHROPIC_API_KEY"
+  },
+  {
+   "fn": "key_env",
+   "name": "{\"api_key_env\": \"\"}",
+   "args": [
+    {
+     "api_key_env": ""
+    }
+   ],
+   "want": "ANTHROPIC_API_KEY"
+  },
+  {
+   "fn": "image_mime",
+   "name": "89504e470d0a1a0a00",
+   "args": [
+    "89504e470d0a1a0a00"
+   ],
+   "want": "image/png"
+  },
+  {
+   "fn": "image_mime",
+   "name": "ffd8ff00",
+   "args": [
+    "ffd8ff00"
+   ],
+   "want": "image/jpeg"
+  },
+  {
+   "fn": "image_mime",
+   "name": "474946383961",
+   "args": [
+    "474946383961"
+   ],
+   "want": "image/gif"
+  },
+  {
+   "fn": "image_mime",
+   "name": "474946383761",
+   "args": [
+    "474946383761"
+   ],
+   "want": "image/gif"
+  },
+  {
+   "fn": "image_mime",
+   "name": "52494646000000005745425000",
+   "args": [
+    "52494646000000005745425000"
+   ],
+   "want": "image/webp"
+  },
+  {
+   "fn": "image_mime",
+   "name": "5249464600000000574542",
+   "args": [
+    "5249464600000000574542"
+   ],
+   "want": ""
+  },
+  {
+   "fn": "image_mime",
+   "name": "52494646",
+   "args": [
+    "52494646"
+   ],
+   "want": ""
+  },
+  {
+   "fn": "image_mime",
+   "name": "00",
+   "args": [
+    "00"
+   ],
+   "want": ""
+  },
+  {
+   "fn": "image_mime",
+   "name": "",
+   "args": [
+    ""
+   ],
+   "want": ""
+  },
+  {
+   "fn": "image_mime",
+   "name": "89504e47",
+   "args": [
+    "89504e47"
+   ],
+   "want": ""
+  },
+  {
+   "fn": "user",
+   "name": "user-0",
+   "args": [
+    [
+     {
+      "type": "input_text",
+      "text": "hi"
+     }
+    ]
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "hi"
+     }
+    ]
+   }
+  },
+  {
+   "fn": "user",
+   "name": "user-1",
+   "args": [
+    [
+     {
+      "type": "input_text",
+      "text": "see"
+     },
+     {
+      "type": "input_image",
+      "image_url": "data:image/png;base64,iVBORw0KGgo="
+     }
+    ]
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "see"
+     },
+     {
+      "type": "image",
+      "source": {
+       "type": "base64",
+       "media_type": "image/png",
+       "data": "iVBORw0KGgo="
+      }
+     }
+    ]
+   }
+  },
+  {
+   "fn": "user",
+   "name": "user-2",
+   "args": [
+    [
+     {
+      "type": "input_image",
+      "image_url": "https://x/y.png"
+     }
+    ]
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     }
+    ]
+   }
+  },
+  {
+   "fn": "user",
+   "name": "user-3",
+   "args": [
+    [
+     {
+      "type": "input_image",
+      "image_url": "data:image/png,abc"
+     },
+     {
+      "type": "x"
+     }
+    ]
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     },
+     {
+      "type": "text",
+      "text": ""
+     }
+    ]
+   }
+  },
+  {
+   "fn": "user",
+   "name": "user-4",
+   "args": [
+    []
+   ],
+   "want": {
+    "role": "user",
+    "content": []
+   }
+  },
+  {
+   "fn": "note",
+   "name": "note",
+   "args": [
+    "a note \u00e9"
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "a note \u00e9"
+     }
+    ]
+   }
+  },
+  {
+   "fn": "tool_result",
+   "name": "tool_result",
+   "args": [
+    "id1",
+    "output"
+   ],
+   "want": {
+    "role": "user",
+    "content": [
+     {
+      "type": "tool_result",
+      "tool_use_id": "id1",
+      "content": "output"
+     }
+    ]
+   }
+  },
+  {
+   "fn": "clean_block",
+   "name": "clean",
+   "args": [
+    {
+     "type": "text",
+     "text": "x",
+     "citations": null,
+     "n": 0,
+     "f": false
+    }
+   ],
+   "want": {
+    "type": "text",
+    "text": "x",
+    "n": 0,
+    "f": false
+   }
+  },
+  {
+   "fn": "digest",
+   "name": "text-True",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "text",
+       "text": "ab",
+       "citations": null
+      },
+      {
+       "type": "text",
+       "text": "cd"
+      }
+     ]
+    },
+    true
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "ab"
+       },
+       {
+        "type": "text",
+        "text": "cd"
+       }
+      ]
+     }
+    ],
+    [],
+    "abcd"
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "text-False",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "text",
+       "text": "ab",
+       "citations": null
+      },
+      {
+       "type": "text",
+       "text": "cd"
+      }
+     ]
+    },
+    false
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "ab"
+       },
+       {
+        "type": "text",
+        "text": "cd"
+       }
+      ]
+     }
+    ],
+    [],
+    "abcd"
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "tool-True",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      },
+      {
+       "type": "text",
+       "text": "x"
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {
+        "command": "ls \u00e9",
+        "n": 1.0,
+        "big": 1180591620717411303424
+       }
+      }
+     ],
+     "stop_reason": "tool_use"
+    },
+    true
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "text",
+        "text": "x"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "ls \u00e9",
+         "n": 1.0,
+         "big": 1180591620717411303424
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls \\u00e9\", \"n\": 1.0, \"big\": 1180591620717411303424}",
+      "invalid": null
+     }
+    ],
+    "x"
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "tool-False",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      },
+      {
+       "type": "text",
+       "text": "x"
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {
+        "command": "ls \u00e9",
+        "n": 1.0,
+        "big": 1180591620717411303424
+       }
+      }
+     ],
+     "stop_reason": "tool_use"
+    },
+    false
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "ls \u00e9",
+         "n": 1.0,
+         "big": 1180591620717411303424
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls \\u00e9\", \"n\": 1.0, \"big\": 1180591620717411303424}",
+      "invalid": null
+     }
+    ],
+    "x"
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "cut-True",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {
+        "command": "ls"
+       }
+      }
+     ],
+     "stop_reason": "max_tokens"
+    },
+    true
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "ls"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "cut-False",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {
+        "command": "ls"
+       }
+      }
+     ],
+     "stop_reason": "max_tokens"
+    },
+    false
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "ls"
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_1",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "refusal-True",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {
+        "command": "ls"
+       }
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_3",
+       "name": "bash",
+       "input": {}
+      }
+     ],
+     "stop_reason": "refusal"
+    },
+    true
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {
+         "command": "ls"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_2",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     },
+     {
+      "call_id": "toolu_3",
+      "name": "bash",
+      "arguments": "{}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "refusal-False",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {
+        "command": "ls"
+       }
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_3",
+       "name": "bash",
+       "input": {}
+      }
+     ],
+     "stop_reason": "refusal"
+    },
+    false
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {
+         "command": "ls"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "toolu_2",
+      "name": "bash",
+      "arguments": "{\"command\": \"ls\"}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     },
+     {
+      "call_id": "toolu_3",
+      "name": "bash",
+      "arguments": "{}",
+      "invalid": "the response was cut off before this call was complete; it was not run"
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "empty-True",
+   "args": [
+    {
+     "output": []
+    },
+    true
+   ],
+   "want": [
+    [],
+    [],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "empty-False",
+   "args": [
+    {
+     "output": []
+    },
+    false
+   ],
+   "want": [
+    [],
+    [],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "none-True",
+   "args": [
+    {},
+    true
+   ],
+   "want": [
+    [],
+    [],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "none-False",
+   "args": [
+    {},
+    false
+   ],
+   "want": [
+    [],
+    [],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "noinput-True",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "a",
+       "name": "b"
+      }
+     ]
+    },
+    true
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "a",
+        "name": "b"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "a",
+      "name": "b",
+      "arguments": "null",
+      "invalid": null
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "digest",
+   "name": "noinput-False",
+   "args": [
+    {
+     "output": [
+      {
+       "type": "tool_use",
+       "id": "a",
+       "name": "b"
+      }
+     ]
+    },
+    false
+   ],
+   "want": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "a",
+        "name": "b"
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "call_id": "a",
+      "name": "b",
+      "arguments": "null",
+      "invalid": null
+     }
+    ],
+    ""
+   ]
+  },
+  {
+   "fn": "open_calls",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {
+         "command": "b"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {
+         "command": "c"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    "toolu_2",
+    "toolu_3"
+   ]
+  },
+  {
+   "fn": "open_calls",
+   "name": "empty",
+   "args": [
+    []
+   ],
+   "want": []
+  },
+  {
+   "fn": "pair_calls",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {
+         "command": "b"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {
+         "command": "c"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "[harness] crashed"
+   ],
+   "want": {
+    "n": 2,
+    "items": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {
+         "command": "b"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "[harness] crashed",
+        "is_error": true
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {
+         "command": "c"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_3",
+        "content": "[harness] crashed",
+        "is_error": true
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fn": "pair_calls",
+   "name": "none",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "[harness] crashed"
+   ],
+   "want": {
+    "n": 0,
+    "items": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fn": "pair_calls",
+   "name": "all",
+   "args": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     }
+    ],
+    "[harness] crashed"
+   ],
+   "want": {
+    "n": 3,
+    "items": [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "[harness] crashed",
+        "is_error": true
+       },
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "[harness] crashed",
+        "is_error": true
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_3",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_3",
+        "content": "[harness] crashed",
+        "is_error": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fn": "pair_calls",
+   "name": "answered-later",
+   "args": [
+    [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "mid"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     }
+    ],
+    "[harness] crashed"
+   ],
+   "want": {
+    "n": 0,
+    "items": [
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "mid"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "fn": "strip_images",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "image",
+        "source": {
+         "type": "base64",
+         "media_type": "image/png",
+         "data": "iVBORw0KGgo="
+        }
+       },
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "t",
+        "content": [
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         },
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "s"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "plain"
+     }
+    ]
+   ],
+   "want": {
+    "n": 3,
+    "items": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "[harness] an attached image was removed because the API rejected it as invalid image data]"
+       },
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "t",
+        "content": [
+         {
+          "type": "text",
+          "text": "[harness] an attached image was removed because the API rejected it as invalid image data]"
+         },
+         {
+          "type": "text",
+          "text": "[harness] an attached image was removed because the API rejected it as invalid image data]"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "s"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "plain"
+     }
+    ]
+   }
+  },
+  {
+   "fn": "strip_reasoning",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "image",
+        "source": {
+         "type": "base64",
+         "media_type": "image/png",
+         "data": "iVBORw0KGgo="
+        }
+       },
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "t",
+        "content": [
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         },
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "",
+        "signature": "s"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "plain"
+     }
+    ]
+   ],
+   "want": {
+    "n": 1,
+    "items": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "image",
+        "source": {
+         "type": "base64",
+         "media_type": "image/png",
+         "data": "iVBORw0KGgo="
+        }
+       },
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "t",
+        "content": [
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         },
+         {
+          "type": "image",
+          "source": {
+           "type": "base64",
+           "media_type": "image/png",
+           "data": "iVBORw0KGgo="
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "plain"
+     }
+    ]
+   }
+  },
+  {
+   "fn": "sendable",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": ""
+     },
+     {
+      "role": "user",
+      "content": []
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "x",
+        "signature": ""
+       },
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "x",
+        "signature": "s"
+       },
+       {
+        "type": "text",
+        "text": ""
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "redacted_thinking",
+        "data": ""
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "redacted_thinking",
+        "data": "d"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": "str"
+     },
+     {
+      "role": "user",
+      "content": [
+       5,
+       "s",
+       {
+        "type": "image"
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "x",
+       "signature": "s"
+      },
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "redacted_thinking",
+       "data": "d"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": "str"
+    },
+    {
+     "role": "user",
+     "content": [
+      5,
+      "s",
+      {
+       "type": "image"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "joined_results",
+   "name": "mixed",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "two"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_3",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": []
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_4",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_5",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_9",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_6",
+        "content": "out"
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_1",
+       "content": "out"
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_2",
+       "content": "two"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_3",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": []
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_4",
+       "content": "out"
+      },
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_5",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_9",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_6",
+       "content": "out"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "tools",
+   "name": "specs",
+   "args": [
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     },
+     {
+      "name": "x",
+      "description": "",
+      "parameters": {
+       "type": "object"
+      }
+     }
+    ]
+   ],
+   "want": [
+    {
+     "name": "bash",
+     "description": "Run a command",
+     "input_schema": {
+      "type": "object",
+      "properties": {
+       "command": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "command"
+      ]
+     },
+     "eager_input_streaming": true
+    },
+    {
+     "name": "x",
+     "description": "",
+     "input_schema": {
+      "type": "object"
+     },
+     "eager_input_streaming": true
+    }
+   ]
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-0",
+   "args": [
+    {
+     "type": "url",
+     "url": "http://x"
+    }
+   ],
+   "want": true
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-1",
+   "args": [
+    {
+     "type": "url",
+     "url": ""
+    }
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-2",
+   "args": [
+    {
+     "type": "url"
+    }
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-3",
+   "args": [
+    {
+     "type": "base64",
+     "media_type": "image/png",
+     "data": "iVBORw0KGgo="
+    }
+   ],
+   "want": true
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-4",
+   "args": [
+    {
+     "type": "base64",
+     "media_type": "image/bmp",
+     "data": "iVBORw0KGgo="
+    }
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-5",
+   "args": [
+    {
+     "type": "base64",
+     "media_type": "image/png",
+     "data": ""
+    }
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-6",
+   "args": [
+    "str"
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-7",
+   "args": [
+    null
+   ],
+   "want": false
+  },
+  {
+   "fn": "valid_image_source",
+   "name": "src-8",
+   "args": [
+    {
+     "type": "file",
+     "file_id": "x"
+    }
+   ],
+   "want": false
+  },
+  {
+   "fn": "materialize_images",
+   "name": "unavailable",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "image",
+        "source": {
+         "type": "base64",
+         "media_type": "image/png",
+         "data": "iVBORw0KGgo="
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "image"
+       },
+       {
+        "type": "image",
+        "cache_control": {
+         "type": "ephemeral"
+        }
+       },
+       {
+        "type": "image",
+        "path": ""
+       },
+       {
+        "type": "image",
+        "path": "a\u0000b"
+       },
+       {
+        "type": "image",
+        "path": "/nonexistent/zz.png",
+        "cache_control": {
+         "type": "ephemeral"
+        }
+       },
+       {
+        "type": "image",
+        "path": "rel/zz.png"
+       },
+       {
+        "type": "image",
+        "path": "/"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "t",
+        "content": [
+         {
+          "type": "image",
+          "path": "/nonexistent/q.png"
+         },
+         {
+          "type": "text",
+          "text": "z"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "plain"
+     }
+    ],
+    "/app"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image",
+       "source": {
+        "type": "base64",
+        "media_type": "image/png",
+        "data": "iVBORw0KGgo="
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "[harness] image not sent: missing or invalid source and no local image path."
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: missing or invalid source and no local image path.",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: missing or invalid source and no local image path."
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: local image path contains a NUL byte."
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: '/nonexistent/zz.png' does not exist or is not a regular file.",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: 'rel/zz.png' does not exist or is not a regular file."
+      },
+      {
+       "type": "text",
+       "text": "[harness] image not sent: '/' does not exist or is not a regular file."
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "t",
+       "content": [
+        {
+         "type": "text",
+         "text": "[harness] image not sent: '/nonexistent/q.png' does not exist or is not a regular file."
+        },
+        {
+         "type": "text",
+         "text": "z"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": "plain"
+    }
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "e234",
+   "args": [
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    1,
+    2
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "e",
+   "args": [
+    [],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": []
+  },
+  {
+   "fn": "cache_points",
+   "name": "e1",
+   "args": [
+    [
+     1
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    0
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "e-big",
+   "args": [
+    [
+     99,
+     5,
+     3,
+     1
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "used",
+   "args": [
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a",
+        "cache_control": {
+         "type": "ephemeral"
+        }
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    1,
+    2
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "dup",
+   "args": [
+    [
+     3,
+     3,
+     2
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    1,
+    2
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "zero",
+   "args": [
+    [
+     0,
+     7
+    ],
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ]
+   ],
+   "want": [
+    5
+   ]
+  },
+  {
+   "fn": "cache_points",
+   "name": "str",
+   "args": [
+    [
+     2
+    ],
+    [
+     {
+      "role": "user",
+      "content": "x"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "y"
+       }
+      ]
+     }
+    ]
+   ],
+   "want": []
+  },
+  {
+   "fn": "mark_cache_points",
+   "name": "[]",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ],
+    []
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_1",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_2",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "mark_cache_points",
+   "name": "[0]",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ],
+    [
+     0
+    ]
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_1",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_2",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "mark_cache_points",
+   "name": "[0, 2]",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_1",
+       "content": "out",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_2",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "mark_cache_points",
+   "name": "[1, 1]",
+   "args": [
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "tool_use",
+        "id": "toolu_2",
+        "name": "bash",
+        "input": {}
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_2",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": ""
+       }
+      ]
+     }
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_1",
+       "name": "bash",
+       "input": {},
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_1",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "hm",
+       "signature": "sig"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "tool_use",
+       "id": "toolu_2",
+       "name": "bash",
+       "input": {}
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "tool_result",
+       "tool_use_id": "toolu_2",
+       "content": "out"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "system-ok-user",
+   "args": [
+    "claude-opus-5-5",
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "role": "system",
+     "content": "[harness] n"
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "system-after-system",
+   "args": [
+    "claude-opus-5-5",
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "s"
+     }
+    ],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "role": "system",
+     "content": "s\n[harness] n"
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "system-after-assistant",
+   "args": [
+    "claude-opus-5-5",
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     }
+    ],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "text",
+       "text": "a"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "[harness] n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "no-system",
+   "args": [
+    "claude-haiku-4-5",
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     }
+    ],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "[harness] n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "empty",
+   "args": [
+    "claude-opus-5-5",
+    [],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "[harness] n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "add_note",
+   "name": "sys-list",
+   "args": [
+    "claude-opus-5-5",
+    [
+     {
+      "role": "system",
+      "content": [
+       1
+      ]
+     }
+    ],
+    "[harness] n"
+   ],
+   "want": [
+    {
+     "role": "system",
+     "content": [
+      1
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "[harness] n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "params",
+   "name": "default",
+   "args": [
+    {
+     "model": "claude-opus-5-5"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "effort-none",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "reasoning_effort": "none"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "effort-off",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "reasoning_effort": "off"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "disabled"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "effort-xhigh-summary",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "reasoning_effort": "xhigh",
+     "reasoning_summary": "auto"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    },
+    "output_config": {
+     "effort": "xhigh"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "old",
+   "args": [
+    {
+     "model": "claude-haiku-4-5",
+     "reasoning_effort": "high"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-haiku-4-5",
+    "max_tokens": 64000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "old-max",
+   "args": [
+    {
+     "model": "claude-sonnet-4-5",
+     "max_output_tokens": 1000
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-sonnet-4-5",
+    "max_tokens": 1000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "max-tokens",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "max_output_tokens": 5000
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 5000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "serial",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "parallel_tool_calls": false
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    },
+    "tool_choice": {
+     "type": "auto",
+     "disable_parallel_tool_use": true
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "accounts",
+   "args": [
+    {
+     "model": "gw-claude-opus-5-5",
+     "accounts": {
+      "gw-": "acct"
+     }
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "gw/claude-opus-5-5@acct",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "nosystem",
+   "args": [
+    {
+     "model": "deepseek-v4-pro"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "deepseek-v4-pro",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "effort-empty",
+   "args": [
+    {
+     "model": "claude-opus-5-5",
+     "reasoning_effort": ""
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "go"
+       }
+      ]
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "thinking",
+        "thinking": "hm",
+        "signature": "sig"
+       },
+       {
+        "type": "tool_use",
+        "id": "toolu_1",
+        "name": "bash",
+        "input": {
+         "command": "a"
+        }
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "tool_result",
+        "tool_use_id": "toolu_1",
+        "content": "out"
+       }
+      ]
+     },
+     {
+      "role": "user",
+      "content": "mid"
+     },
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "u"
+       }
+      ]
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "params",
+   "name": "system-positions",
+   "args": [
+    {
+     "model": "claude-opus-5-5"
+    },
+    [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "s1"
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "s2"
+     }
+    ],
+    "PROMPT",
+    [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      }
+     }
+    ]
+   ],
+   "want": {
+    "model": "claude-opus-5-5",
+    "max_tokens": 128000,
+    "system": "PROMPT",
+    "messages": [
+     {
+      "role": "user",
+      "content": [
+       {
+        "type": "text",
+        "text": "a"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "s1"
+     },
+     {
+      "role": "assistant",
+      "content": [
+       {
+        "type": "text",
+        "text": "x"
+       }
+      ]
+     },
+     {
+      "role": "system",
+      "content": "s2"
+     }
+    ],
+    "tools": [
+     {
+      "name": "bash",
+      "description": "Run a command",
+      "input_schema": {
+       "type": "object",
+       "properties": {
+        "command": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "command"
+       ]
+      },
+      "eager_input_streaming": true
+     }
+    ],
+    "cache_control": {
+     "type": "ephemeral"
+    },
+    "thinking": {
+     "type": "adaptive"
+    },
+    "output_config": {
+     "effort": "medium"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "think-tool",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"Check the file first.\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"signature_delta\", \"signature\": \"sig-abc\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"tool_use\", \"id\": \"toolu_1\", \"name\": \"bash\", \"input\": {}}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"{\\\"command\\\":\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \" \\\"echo hi\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 1}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"tool_use\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "signature": "sig-abc",
+       "thinking": "Check the file first.",
+       "type": "thinking"
+      },
+      {
+       "id": "toolu_1",
+       "input": {
+        "command": "echo hi"
+       },
+       "name": "bash",
+       "type": "tool_use"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "tool_use",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.reasoning_summary_part.added",
+      {}
+     ],
+     [
+      "response.reasoning_summary_text.delta",
+      {
+       "delta": "Check the file first."
+      }
+     ],
+     [
+      "response.reasoning_summary_part.done",
+      {}
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "text",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "maxtok",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"tool_use\", \"id\": \"toolu_1\", \"name\": \"bash\", \"input\": {}}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"{\\\"command\\\":\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \" \\\"touch x\\\"}\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"max_tokens\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "id": "toolu_1",
+       "input": {
+        "command": "touch x"
+       },
+       "name": "bash",
+       "type": "tool_use"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "max_tokens",
+     "status": "incomplete",
+     "incomplete_details": {
+      "reason": "max_tokens"
+     },
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "refusal",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"refusal\", \"stop_sequence\": null, \"stop_details\": {\"type\": \"refusal\", \"category\": \"cyber\", \"explanation\": null}}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [],
+     "model": "claude-opus-5-5",
+     "stop_reason": "refusal",
+     "status": "completed",
+     "incomplete_details": {
+      "reason": "refusal",
+      "stop_details": {
+       "category": "cyber",
+       "explanation": null,
+       "type": "refusal"
+      }
+     },
+     "refusal": {
+      "category": "cyber",
+      "explanation": null,
+      "type": "refusal"
+     },
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "ctxwin",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"model_context_window_exceeded\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "x",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "model_context_window_exceeded",
+     "status": "incomplete",
+     "incomplete_details": {
+      "reason": "model_context_window_exceeded"
+     },
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "empty-blocks",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "realistic",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"m\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"x\", \"zzz\": 1, \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 3, \"output_tokens\": 1, \"service_tier\": \"standard\", \"cache_creation\": {\"ephemeral_5m_input_tokens\": 0}, \"inference_geo\": \"us\"}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\", \"citations\": null, \"zed\": 5}}\n\nevent: ping\ndata: {\"type\": \"ping\"}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"hi\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"tool_use\", \"id\": \"t\", \"name\": \"n\", \"input\": {}, \"caller\": {\"type\": \"direct\"}}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 1}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 2, \"content_block\": {\"type\": \"redacted_thinking\", \"data\": \"abc\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 2}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 3, \"content_block\": {\"type\": \"tool_use\", \"id\": \"t2\", \"name\": \"n\", \"input\": {}}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 3, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \"{\\\"a\\\": 1, \\\"b\\\":\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 3, \"delta\": {\"type\": \"input_json_delta\", \"partial_json\": \" [1.0, \\\"\\u00e9\\\", 1e3]}\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 3}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"tool_use\", \"stop_sequence\": null, \"stop_details\": null}, \"usage\": {\"output_tokens\": 9, \"input_tokens\": null, \"cache_read_input_tokens\": 7}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "citations": null,
+       "text": "hi",
+       "type": "text",
+       "zed": 5
+      },
+      {
+       "id": "t",
+       "input": {},
+       "name": "n",
+       "type": "tool_use",
+       "caller": {
+        "type": "direct"
+       }
+      },
+      {
+       "data": "abc",
+       "type": "redacted_thinking"
+      },
+      {
+       "id": "t2",
+       "input": {
+        "a": 1,
+        "b": [
+         1.0,
+         "\u00e9",
+         1000.0
+        ]
+       },
+       "name": "n",
+       "type": "tool_use"
+      }
+     ],
+     "model": "x",
+     "stop_reason": "tool_use",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 10,
+      "input_tokens_details": {
+       "cached_tokens": 7,
+       "cache_write_tokens": 0
+      },
+      "output_tokens": 9,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "hi"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "cut",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"thinking\", \"thinking\": \"\", \"signature\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"thinking_delta\", \"thinking\": \"a\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"signature_delta\", \"signature\": \"s\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 1, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 1, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 1}\n\n"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "StreamInterrupted"
+    },
+    "events": [
+     [
+      "response.reasoning_summary_part.added",
+      {}
+     ],
+     [
+      "response.reasoning_summary_text.delta",
+      {
+       "delta": "a"
+      }
+     ],
+     [
+      "response.reasoning_summary_part.done",
+      {}
+     ],
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ]
+    ],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "cut-nostop",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\n"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "StreamInterrupted"
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ]
+    ],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "ping-comments",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": ": comment\n\nevent: ping\ndata: {\"type\": \"ping\"}\n\nevent: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "x",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "crlf",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\r\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\r\n\r\nevent: content_block_start\r\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\r\n\r\nevent: content_block_delta\r\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\r\n\r\nevent: content_block_stop\r\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\r\n\r\nevent: message_delta\r\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\r\n\r\nevent: message_stop\r\ndata: {\"type\": \"message_stop\"}\r\n\r\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "x",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "multi-data",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"m\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"x\",\ndata: \"content\": [], \"stop_reason\": null, \"usage\": {\"input_tokens\": 1, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "x",
+       "type": "text"
+      }
+     ],
+     "model": "x",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1,
+      "input_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "sse-error",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: error\ndata: {\"type\": \"error\", \"error\": {\"type\": \"overloaded_error\", \"message\": \"Overloaded\"}}\n\n"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 200,
+     "body": "{\"type\": \"error\", \"error\": {\"type\": \"overloaded_error\", \"message\": \"Overloaded\"}}",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "sse-error-text",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: error\ndata: plain failure\n\n"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 200,
+     "body": "plain failure",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "usage-cache",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 5, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"x\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "x",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 5,
+      "input_tokens_details": {
+       "cached_tokens": 0,
+       "cache_write_tokens": 0
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "x"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "request-bytes",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}",
+      "reasoning_effort": "low",
+      "parallel_tool_calls": false,
+      "reasoning_summary": true
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go \u00e9\ud83d\ude00 \u2028"
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "thinking",
+         "thinking": "hm",
+         "signature": "sig"
+        },
+        {
+         "type": "tool_use",
+         "id": "toolu_1",
+         "name": "bash",
+         "input": {
+          "command": "a",
+          "n": 1.5,
+          "e": 1e+22,
+          "big": 18446744073709551616
+         }
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "tool_result",
+         "tool_use_id": "toolu_1",
+         "content": "out"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "tool_result",
+         "tool_use_id": "toolu_2",
+         "content": "b"
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "ok"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "two"
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "ok2"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "three"
+        }
+       ]
+      },
+      {
+       "role": "assistant",
+       "content": [
+        {
+         "type": "text",
+         "text": "ok3"
+        }
+       ]
+      },
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "four"
+        }
+       ]
+      }
+     ],
+     "request_ends": [
+      2,
+      4,
+      6
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     4,
+     6,
+     9
+    ],
+    "sent": {
+     "key": "messages",
+     "points": [
+      1,
+      3,
+      5
+     ]
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go \u00e9\ud83d\ude00 \u2028\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"thinking\",\"thinking\":\"hm\",\"signature\":\"sig\"},{\"type\":\"tool_use\",\"id\":\"toolu_1\",\"name\":\"bash\",\"input\":{\"command\":\"a\",\"n\":1.5,\"e\":1e+22,\"big\":18446744073709551616},\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_1\",\"content\":\"out\"},{\"type\":\"tool_result\",\"tool_use_id\":\"toolu_2\",\"content\":\"b\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"two\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok2\",\"cache_control\":{\"type\":\"ephemeral\"}}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"three\"}]},{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"ok3\"}]},{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"four\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"low\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\",\"display\":\"summarized\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"tool_choice\":{\"type\":\"auto\",\"disable_parallel_tool_use\":true},\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "old-model",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-haiku-4-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n",
+     "token": "key-2"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "key-2"
+     },
+     "body": "{\"max_tokens\":64000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-haiku-4-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"system\":\"PROMPT\",\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "gateway-account",
+   "args": [
+    {
+     "cfg": {
+      "model": "my-gw-claude-opus-5-5",
+      "api_base": "{URL}",
+      "accounts": {
+       "my-gw-": "a1"
+      }
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"my-gw/claude-opus-5-5@a1\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "vertex",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}/v1/projects/proj-1/locations/us-east5",
+      "auth": "google"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n",
+     "token": "ya29.tok"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/projects/proj-1/locations/us-east5/publishers/anthropic/models/claude-opus-5-5:streamRawPredict",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer ya29.tok",
+      "content-type": "application/json"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true,\"anthropic_version\":\"vertex-2023-10-16\"}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "vertex-slash",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}/v1/projects/p/locations/global/",
+      "auth": "google"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n",
+     "token": "t"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/projects/p/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict",
+     "headers": {
+      "accept": "application/json",
+      "authorization": "Bearer t",
+      "content-type": "application/json"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true,\"anthropic_version\":\"vertex-2023-10-16\"}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "vertex-bad-base",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}/not-vertex",
+      "auth": "google"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "ValueError"
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": null,
+    "request": {
+     "path": null,
+     "headers": {},
+     "body": null
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "base-trailing-slash",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}/"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_stream",
+   "name": "base-path",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}/gw/anthropic"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "resp_body": "event: message_start\ndata: {\"type\": \"message_start\", \"message\": {\"id\": \"msg_1\", \"type\": \"message\", \"role\": \"assistant\", \"model\": \"claude-opus-5-5\", \"content\": [], \"stop_reason\": null, \"stop_sequence\": null, \"usage\": {\"input_tokens\": 100, \"cache_creation_input_tokens\": 50, \"cache_read_input_tokens\": 850, \"output_tokens\": 1}}}\n\nevent: content_block_start\ndata: {\"type\": \"content_block_start\", \"index\": 0, \"content_block\": {\"type\": \"text\", \"text\": \"\"}}\n\nevent: content_block_delta\ndata: {\"type\": \"content_block_delta\", \"index\": 0, \"delta\": {\"type\": \"text_delta\", \"text\": \"printed \\u00e9\\ud83d\\ude00\"}}\n\nevent: content_block_stop\ndata: {\"type\": \"content_block_stop\", \"index\": 0}\n\nevent: message_delta\ndata: {\"type\": \"message_delta\", \"delta\": {\"stop_reason\": \"end_turn\", \"stop_sequence\": null}, \"usage\": {\"output_tokens\": 40}}\n\nevent: message_stop\ndata: {\"type\": \"message_stop\"}\n\n"
+    }
+   ],
+   "want": {
+    "result": {
+     "output": [
+      {
+       "text": "printed \u00e9\ud83d\ude00",
+       "type": "text"
+      }
+     ],
+     "model": "claude-opus-5-5",
+     "stop_reason": "end_turn",
+     "status": "completed",
+     "incomplete_details": null,
+     "refusal": null,
+     "input_transformations": null,
+     "usage": {
+      "input_tokens": 1000,
+      "input_tokens_details": {
+       "cached_tokens": 850,
+       "cache_write_tokens": 50
+      },
+      "output_tokens": 40,
+      "output_tokens_details": {
+       "reasoning_tokens": 0
+      }
+     }
+    },
+    "events": [
+     [
+      "response.output_text.delta",
+      {
+       "delta": "printed \u00e9\ud83d\ude00"
+      }
+     ],
+     [
+      "response.output_item.done",
+      {}
+     ],
+     [
+      "response.completed",
+      {}
+     ]
+    ],
+    "request_ends": [
+     1
+    ],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/gw/anthropic/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "529-json",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 529,
+     "resp_body": "{\"type\": \"error\", \"error\": {\"type\": \"overloaded_error\", \"message\": \"Overloaded \\u00e9\"}}",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 529,
+     "body": "{\"type\": \"error\", \"error\": {\"type\": \"overloaded_error\", \"message\": \"Overloaded \\u00e9\"}}",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-json",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"bad\"}}",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "{\"error\": {\"type\": \"invalid_request_error\", \"message\": \"bad\"}}",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "429-retry-after",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 429,
+     "resp_body": "{\"error\": {\"type\": \"rate_limit_error\", \"message\": \"slow\"}}",
+     "resp_headers": {
+      "Retry-After": "7"
+     },
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 429,
+     "body": "{\"error\": {\"type\": \"rate_limit_error\", \"message\": \"slow\"}}",
+     "retry_after": 7.0
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "429-retry-date",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 429,
+     "resp_body": "{}",
+     "resp_headers": {
+      "Retry-After": "Wed, 21 Oct 2015 07:28:00 GMT"
+     },
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 429,
+     "body": "{}",
+     "retry_after": 0.0
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "500-text",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 500,
+     "resp_body": "  upstream exploded\n",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 500,
+     "body": "upstream exploded",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "502-empty",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 502,
+     "resp_body": "",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 502,
+     "body": "Error code: 502",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-null",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "null",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "Error code: 400 - None",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-zero",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "0",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "Error code: 400 - 0",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-number",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "12",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "12",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-string",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "\"quoted\"",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "quoted",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "400-list",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 400,
+     "resp_body": "[1, 2, {\"a\": \"\u00e9\"}]",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 400,
+     "body": "[1, 2, {\"a\": \"\\u00e9\"}]",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  },
+  {
+   "fn": "send_error",
+   "name": "401-nested",
+   "args": [
+    {
+     "cfg": {
+      "model": "claude-opus-5-5",
+      "api_base": "{URL}"
+     },
+     "items": [
+      {
+       "role": "user",
+       "content": [
+        {
+         "type": "text",
+         "text": "go"
+        }
+       ]
+      }
+     ],
+     "status": 401,
+     "resp_body": "{\"error\": {\"type\": \"authentication_error\", \"message\": \"x\"}, \"n\": 1.5, \"t\": true}",
+     "resp_headers": {},
+     "content_type": "application/json"
+    }
+   ],
+   "want": {
+    "error": {
+     "type": "HTTPStatusError",
+     "status": 401,
+     "body": "{\"error\": {\"type\": \"authentication_error\", \"message\": \"x\"}, \"n\": 1.5, \"t\": true}",
+     "retry_after": null
+    },
+    "events": [],
+    "request_ends": [],
+    "sent": {
+     "key": "messages",
+     "points": []
+    },
+    "request": {
+     "path": "/v1/messages?beta=true",
+     "headers": {
+      "accept": "application/json",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "sk-ant-test"
+     },
+     "body": "{\"max_tokens\":128000,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"go\"}]}],\"model\":\"claude-opus-5-5\",\"cache_control\":{\"type\":\"ephemeral\"},\"output_config\":{\"effort\":\"medium\"},\"system\":\"PROMPT\",\"thinking\":{\"type\":\"adaptive\"},\"tools\":[{\"name\":\"bash\",\"description\":\"Run a command\",\"input_schema\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]},\"eager_input_streaming\":true}],\"stream\":true}"
+    }
+   }
+  }
+ ]
+}

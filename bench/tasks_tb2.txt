@@ -1,0 +1,13 @@
+# Terminal-Bench 2.0 subset (Harbor registry `terminal-bench@2.0`, downloaded to bench/datasets/terminal-bench-2/terminal-bench-2).
+# Context only: Z.ai published GLM-5 at 56.2% on TB 2.0 with the Terminus-2 harness. This is a different harness, a hand-picked
+# 5-task subset and N=1 per task, so it is NOT comparable to that number.
+# Selection: TB2.0 has only 4 tasks rated "easy" (cobol-modernization, fix-git, overfull-hbox, prove-plus-comm); all 4 are used,
+# plus 1 "medium" task (openssl-selfsigned-cert) for category spread. All: single container, <=2 CPU / <=4 GB, no GPU, no compose,
+# images 42-468 MB (docker_image from Docker Hub), no external services. Categories: software-engineering x3, debugging, security.
+# TLS to api.portkey.ai verified in every image BEFORE running, with the injected CA bundle (static Go probe where the image has
+# no curl/python: Portkey answered 401/403 = TLS ok).
+cobol-modernization
+fix-git
+overfull-hbox
+prove-plus-comm
+openssl-selfsigned-cert

@@ -1,0 +1,29 @@
+# Slow (several minutes): runs the full offline verifier against the pinned upstream. Manual or weekly.
+name: Parity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: GoHand
+      - name: Pinned upstream Freehand (read-only oracle)
+        run: |
+          git clone https://github.com/microsoft/FreeHand.git freehand
+          git -C freehand checkout 67a9683
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: GoHand/go.mod
+      - uses: astral-sh/setup-uv@v5
+      - name: make parity
+        working-directory: GoHand
+        run: make parity
+      - if: always()
+        run: tail -n 30 GoHand/parity/STATUS.md

@@ -1,0 +1,160 @@
+{
+    "id": "7bcea8db-5d89-4c3a-87f5-a5e757cd6727",
+    "task_name": "terminal-bench/photonic-waveguide-routing",
+    "trial_name": "photonic-waveguide-routing__2BJLatu",
+    "trial_uri": "file://<repo>/bench/jobs/barehand/2026-12-12__03-29-15/photonic-waveguide-routing__2BJLatu",
+    "task_id": {
+        "path": "bench/datasets/terminal-bench/photonic-waveguide-routing"
+    },
+    "source": null,
+    "task_checksum": "6adfe82f8b7736414535fa491affb554aa91856bda9571ad54910c83b9dd12c8",
+    "config": {
+        "task": {
+            "path": "bench/datasets/terminal-bench/photonic-waveguide-routing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "photonic-waveguide-routing__2BJLatu",
+        "trials_dir": "bench/jobs/barehand/2026-12-12__03-29-15",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 0.125,
+        "verifier_timeout_multiplier": 3.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "adapter:BarehandAgent",
+            "import_path": null,
+            "model_name": "zai.glm-5",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "provider": "openai-chat",
+                "api_base": "https://api.portkey.ai/v1",
+                "api_key_env": "PORTKEY_API_KEY",
+                "max_cost_usd": 3
+            },
+            "env": {
+                "PORTKEY_API_KEY": "${PORTKEY_API_KEY}"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "55b8ea73-66c8-49ac-95ff-784904402bfd",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "barehand",
+        "version": "go-0.1.5",
+        "model_info": {
+            "name": "zai.glm-5",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 175493,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 29386,
+        "cost_usd": 3.22423,
+        "rollout_details": null,
+        "metadata": {
+            "harness": "barehand",
+            "version": "0.1.5",
+            "turn": 9,
+            "status": "stopped_max_cost",
+            "finish_summary": "max_cost_usd=3 reached",
+            "model_calls": 9,
+            "input_tokens": 175493,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "output_tokens": 29386,
+            "reasoning_tokens": 0,
+            "cost_usd": 3.22423,
+            "last_context_tokens": 42597,
+            "model_latency_s": 203.7,
+            "throttle_waits": 0,
+            "throttle_wait_s": 0.0,
+            "tool_calls": 9,
+            "bash_calls": 9,
+            "patches": 0,
+            "images": 0,
+            "restarts": 0,
+            "crashes": 0,
+            "transcript_edits": 0,
+            "config_reloads": 0,
+            "prompt_reloads": 0,
+            "src_hash": "bac8ae92fcb6bc9ea20338b4b3dee754d3474fb6168e192e61430b5f6930f28d",
+            "transcript_sha": "647e356af43db875279875e07452feafbc624fd9228a247708a4d5c48a300c27",
+            "cost_known": true,
+            "session_id": "e94d63c1594a4911b8c1c48284602e79",
+            "auth": "api_key",
+            "transcript_edit_pending": false,
+            "elapsed_s": 247.7,
+            "run_elapsed_s": 249.4,
+            "logs": "bench/jobs/barehand/2026-12-12__03-29-15/photonic-waveguide-routing__2BJLatu/agent/harness"
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-11T21:59:15.614048Z",
+    "finished_at": "2026-12-11T22:03:56.796000Z",
+    "environment_setup": {
+        "started_at": "2026-12-11T21:59:15.773343Z",
+        "finished_at": "2026-12-11T21:59:17.526480Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-11T21:59:17.526643Z",
+        "finished_at": "2026-12-11T21:59:18.223720Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-11T21:59:18.224066Z",
+        "finished_at": "2026-12-11T22:03:27.938555Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-11T22:03:40.538002Z",
+        "finished_at": "2026-12-11T22:03:56.795940Z"
+    },
+    "step_results": null
+}

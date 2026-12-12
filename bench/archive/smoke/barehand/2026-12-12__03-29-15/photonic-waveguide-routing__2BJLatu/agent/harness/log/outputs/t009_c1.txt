@@ -1,0 +1,417 @@
+$ cat > /app/router.py << 'ENDOFFILE'
+import json
+import math
+from typing import List, Tuple, Dict
+
+# Load spec
+with open('/app/layout_spec.json', 'r') as f:
+    spec = json.load(f)
+
+bend_radius = spec['bend_radius']
+net_width = spec['net_width']
+clearance = spec['clearance']
+min_separation = spec['min_separation']
+straight_cost = spec['straight_cost']
+bend_cost = spec['bend_cost']
+sbend_cost = spec['sbend_cost']
+
+layout = spec['layouts']['1']
+board = layout['board']
+obstacles = layout['obstacles']
+nets_spec = layout['nets']
+
+board_margin = net_width / 2
+obstacle_margin = clearance + net_width / 2
+
+expanded_obstacles = []
+for obs in obstacles:
+    expanded_obstacles.append([
+        obs[0] - obstacle_margin,
+        obs[1] - obstacle_margin,
+        obs[2] + obstacle_margin,
+        obs[3] + obstacle_margin
+    ])
+
+NEEDED_SEP = min_separation
+
+def is_valid_point(p: Tuple[float, float]) -> bool:
+    x, y = p
+    if x < board[0] + board_margin or x > board[2] - board_margin:
+        return False
+    if y < board[1] + board_margin or y > board[3] - board_margin:
+        return False
+    for obs in expanded_obstacles:
+        if x >= obs[0] and x <= obs[2] and y >= obs[1] and y <= obs[3]:
+            return False
+    return True
+
+def is_valid_segment(p1: Tuple[float, float], p2: Tuple[float, float]) -> bool:
+    if not is_valid_point(p1) or not is_valid_point(p2):
+        return False
+    x1, y1 = p1
+    x2, y2 = p2
+    
+    for obs in expanded_obstacles:
+        ox0, oy0, ox1, oy1 = obs
+        
+        if abs(y2 - y1) < 1e-9:  # Horizontal
+            y = y1
+            seg_x0, seg_x1 = min(x1, x2), max(x1, x2)
+            if y >= oy0 and y <= oy1 and seg_x1 >= ox0 and seg_x0 <= ox1:
+                return False
+        elif abs(x2 - x1) < 1e-9:  # Vertical
+            x = x1
+            seg_y0, seg_y1 = min(y1, y2), max(y1, y2)
+            if x >= ox0 and x <= ox1 and seg_y1 >= oy0 and seg_y0 <= oy1:
+                return False
+    return True
+
+def check_path(waypoints: List[Tuple[float, float]], name: str = "") -> bool:
+    all_valid = True
+    for i, p in enumerate(waypoints):
+        if not is_valid_point(p):
+            print(f"  {name} Point {i}: ({p[0]:.1f}, {p[1]:.1f}) - INVALID")
+            all_valid = False
+    for i in range(len(waypoints) - 1):
+        if not is_valid_segment(waypoints[i], waypoints[i+1]):
+            print(f"  {name} Segment {i}-{i+1}: INVALID")
+            all_valid = False
+    return all_valid
+
+# Strategy: Route each net through unique lanes
+# - Upper lane: y > 990 (above obstacle 4)
+# - Lower lane: y < 11 (below obstacle 6), limited width
+# - Each net uses different y for top lane and different x for descents
+
+# Key: y=992 is clear across entire board
+# Each net will use different x values for vertical segments
+# And different y values for horizontal traverses where possible
+
+# Safe routing parameters:
+SAFE_X_LEFT = 350   # In left clear zone (x < 443)
+SAFE_Y_TOP = 992    # Above all obstacles
+
+def route_net(name: str, start: Tuple[float, float], target: Tuple[float, float],
+              order: int) -> List[Tuple[float, float]]:
+    """
+    Route with unique coordinates for each net.
+    Separation achieved by using different x/y values.
+    """
+    start_x, start_y = start
+    target_x, target_y = target
+    
+    # Spacing between nets
+    SPACING = 12  # 12um > 8um required
+    
+    waypoints = []
+    
+    # Calculate unique routing parameters based on order
+    # Use different x positions for vertical routing
+    x1 = SAFE_X_LEFT + order * SPACING
+    x2 = 2362 + order * SPACING  # Right side descent position
+    
+    # Use slight y offset for top lane too
+    y_top = SAFE_Y_TOP - order * 0.5  # Slight y variation
+    
+    if name == 'net_00':  # [12, 460] -> [2412, 150]
+        waypoints = [
+            (12, 460),
+            (x1, 460),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 150),
+            (2412, 150),
+        ]
+    
+    elif name == 'net_01':  # [12, 470] -> [2412, 250]
+        waypoints = [
+            (12, 470),
+            (x1, 470),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 250),
+            (2412, 250),
+        ]
+    
+    elif name == 'net_02':  # [12, 480] -> [2412, 350]
+        waypoints = [
+            (12, 480),
+            (x1, 480),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 350),
+            (2412, 350),
+        ]
+    
+    elif name == 'net_03':  # [12, 490] -> [902, 900]
+        # Different strategy - target is left side
+        x3 = 852 - order * SPACING  # Adjusted position
+        waypoints = [
+            (12, 490),
+            (x1, 490),
+            (x1, y_top),
+            (x3, y_top),
+            (x3, 900),
+            (902, 900),
+        ]
+    
+    elif name == 'net_04':  # [12, 500] -> [2412, 500]
+        waypoints = [
+            (12, 500),
+            (x1, 500),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 500),
+            (2412, 500),
+        ]
+    
+    elif name == 'net_05':  # [12, 510] -> [2412, 650]
+        waypoints = [
+            (12, 510),
+            (x1, 510),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 650),
+            (2412, 650),
+        ]
+    
+    elif name == 'net_06':  # [12, 520] -> [2412, 750]
+        waypoints = [
+            (12, 520),
+            (x1, 520),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 750),
+            (2412, 750),
+        ]
+    
+    elif name == 'net_07':  # [12, 530] -> [2412, 850]
+        waypoints = [
+            (12, 530),
+            (x1, 530),
+            (x1, y_top),
+            (x2, y_top),
+            (x2, 850),
+            (2412, 850),
+        ]
+    
+    elif name == 'net_08':  # [12, 450] -> [1112, 991]
+        x3 = 1062 + order * SPACING
+        waypoints = [
+            (12, 450),
+            (x1, 450),
+            (x1, y_top),
+            (x3, y_top),
+            (x3, 991),
+            (1112, 991),
+        ]
+    
+    return waypoints
+
+print("="*60)
+print("PHOTONIC WAVEGUIDE ROUTER")
+print("="*60)
+print(f"Board: {board}")
+print(f"Bend radius: {bend_radius}")
+print(f"Min separation: {min_separation}")
+print(f"Expanded obstacles:")
+for i, obs in enumerate(expanded_obstacles):
+    print(f"  {i}: x=[{obs[0]:.1f}, {obs[2]:.1f}], y=[{obs[1]:.1f}, {obs[3]:.1f}]")
+
+# Route all nets
+print("\n" + "="*60)
+print("ROUTING")
+print("="*60)
+
+routed_nets = {}
+all_valid = True
+
+for order, (name, net) in enumerate(nets_spec.items()):
+    start = tuple(net['start'])
+    target = tuple(net['target'])
+    path = route_net(name, start, target, order)
+    
+    print(f"\n{name}: {start} -> {target}")
+    valid = check_path(path, name)
+    if not valid:
+        all_valid = False
+    
+    routed_nets[name] = [list(p) for p in path]
+    print(f"  Path valid: {valid}")
+    print(f"  Waypoints: {path}")
+
+# Calculate minimum distance between paths
+def min_dist_paths(path1: List[Tuple[float, float]], 
+                   path2: List[Tuple[float, float]]) -> float:
+    """Find minimum distance between two waypoint paths"""
+    min_dist = float('inf')
+    
+    for i in range(len(path1) - 1):
+        s1x, s1y = path1[i]
+        s2x, s2y = path1[i+1]
+        
+        for j in range(len(path2) - 1):
+            t1x, t1y = path2[j]
+            t2x, t2y = path2[j+1]
+            
+            # Sample along both segments
+            len1 = math.sqrt((s2x-s1x)**2 + (s2y-s1y)**2)
+            len2 = math.sqrt((t2x-t1x)**2 + (t2y-t1y)**2)
+            
+            steps1 = max(int(len1 / 3) + 1, 10)
+            steps2 = max(int(len2 / 3) + 1, 10)
+            
+            for ii in range(steps1 + 1):
+                px = s1x + (ii/steps1) * (s2x - s1x)
+                py = s1y + (ii/steps1) * (s2y - s1y)
+                
+                for jj in range(steps2 + 1):
+                    qx = t1x + (jj/steps2) * (t2x - t1x)
+                    qy = t1y + (jj/steps2) * (t2y - t1y)
+                    
+                    d = math.sqrt((px-qx)**2 + (py-qy)**2)
+                    min_dist = min(min_dist, d)
+    
+    return min_dist
+
+print("\n" + "="*60)
+print("SEPARATION CHECK")
+print("="*60)
+
+sep_ok = True
+min_found = float('inf')
+net_names = list(routed_nets.keys())
+
+for i in range(len(net_names)):
+    for j in range(i+1, len(net_names)):
+        n1, n2 = net_names[i], net_names[j]
+        path1 = [(p[0], p[1]) for p in routed_nets[n1]]
+        path2 = [(p[0], p[1]) for p in routed_nets[n2]]
+        d = min_dist_paths(path1, path2)
+        min_found = min(min_found, d)
+        if d < min_separation:
+            print(f"  {n1} vs {n2}: {d:.2f} < {min_separation} - FAIL")
+            sep_ok = False
+
+print(f"\nMinimum separation found: {min_found:.2f}")
+print(f"Required: {min_separation}")
+print(f"Separation OK: {sep_ok}")
+
+# Write result
+result = {"nets": routed_nets}
+with open('/app/routing_result_1.json', 'w') as f:
+    json.dump(result, f, indent=2)
+
+print(f"\nAll valid: {all_valid}")
+print(f"Result written to /app/routing_result_1.json")
+ENDOFFILE
+python3 /app/router.py
+============================================================
+PHOTONIC WAVEGUIDE ROUTER
+============================================================
+Board: [0, 0, 2500, 1000]
+Bend radius: 50
+Min separation: 8
+Expanded obstacles:
+  0: x=[443.0, 557.0], y=[73.0, 487.0]
+  1: x=[443.0, 557.0], y=[513.0, 927.0]
+  2: x=[1903.0, 2017.0], y=[123.0, 498.5]
+  3: x=[1903.0, 2017.0], y=[503.0, 858.5]
+  4: x=[933.0, 1047.0], y=[673.0, 990.0]
+  5: x=[973.0, 1087.0], y=[43.0, 482.0]
+  6: x=[1343.0, 1544.0], y=[11.0, 627.0]
+
+============================================================
+ROUTING
+============================================================
+
+net_00: (12, 460) -> (2412, 150)
+  Path valid: True
+  Waypoints: [(12, 460), (350, 460), (350, 992.0), (2362, 992.0), (2362, 150), (2412, 150)]
+
+net_01: (12, 470) -> (2412, 250)
+  Path valid: True
+  Waypoints: [(12, 470), (362, 470), (362, 991.5), (2374, 991.5), (2374, 250), (2412, 250)]
+
+net_02: (12, 480) -> (2412, 350)
+  Path valid: True
+  Waypoints: [(12, 480), (374, 480), (374, 991.0), (2386, 991.0), (2386, 350), (2412, 350)]
+
+net_03: (12, 490) -> (902, 900)
+  Path valid: True
+  Waypoints: [(12, 490), (386, 490), (386, 990.5), (816, 990.5), (816, 900), (902, 900)]
+
+net_04: (12, 500) -> (2412, 500)
+  net_04 Segment 2-3: INVALID
+  Path valid: False
+  Waypoints: [(12, 500), (398, 500), (398, 990.0), (2410, 990.0), (2410, 500), (2412, 500)]
+
+net_05: (12, 510) -> (2412, 650)
+  net_05 Segment 2-3: INVALID
+  Path valid: False
+  Waypoints: [(12, 510), (410, 510), (410, 989.5), (2422, 989.5), (2422, 650), (2412, 650)]
+
+net_06: (12, 520) -> (2412, 750)
+  net_06 Segment 2-3: INVALID
+  Path valid: False
+  Waypoints: [(12, 520), (422, 520), (422, 989.0), (2434, 989.0), (2434, 750), (2412, 750)]
+
+net_07: (12, 530) -> (2412, 850)
+  net_07 Segment 2-3: INVALID
+  Path valid: False
+  Waypoints: [(12, 530), (434, 530), (434, 988.5), (2446, 988.5), (2446, 850), (2412, 850)]
+
+net_08: (12, 450) -> (1112, 991)
+  net_08 Point 1: (446.0, 450.0) - INVALID
+  net_08 Segment 0-1: INVALID
+  net_08 Segment 1-2: INVALID
+  net_08 Segment 2-3: INVALID
+  Path valid: False
+  Waypoints: [(12, 450), (446, 450), (446, 988.0), (1158, 988.0), (1158, 991), (1112, 991)]
+
+============================================================
+SEPARATION CHECK
+============================================================
+  net_00 vs net_01: 0.50 < 8 - FAIL
+  net_00 vs net_02: 0.92 < 8 - FAIL
+  net_00 vs net_03: 0.15 < 8 - FAIL
+  net_00 vs net_04: 1.00 < 8 - FAIL
+  net_00 vs net_05: 0.50 < 8 - FAIL
+  net_00 vs net_06: 0.04 < 8 - FAIL
+  net_00 vs net_07: 0.51 < 8 - FAIL
+  net_00 vs net_08: 1.00 < 8 - FAIL
+  net_01 vs net_02: 0.50 < 8 - FAIL
+  net_01 vs net_03: 0.98 < 8 - FAIL
+  net_01 vs net_04: 0.10 < 8 - FAIL
+  net_01 vs net_05: 0.99 < 8 - FAIL
+  net_01 vs net_06: 0.49 < 8 - FAIL
+  net_01 vs net_07: 0.04 < 8 - FAIL
+  net_01 vs net_08: 0.50 < 8 - FAIL
+  net_02 vs net_03: 0.50 < 8 - FAIL
+  net_02 vs net_04: 0.92 < 8 - FAIL
+  net_02 vs net_05: 0.15 < 8 - FAIL
+  net_02 vs net_06: 1.00 < 8 - FAIL
+  net_02 vs net_07: 0.50 < 8 - FAIL
+  net_02 vs net_08: 0.00 < 8 - FAIL
+  net_03 vs net_04: 0.50 < 8 - FAIL
+  net_03 vs net_05: 0.98 < 8 - FAIL
+  net_03 vs net_06: 0.09 < 8 - FAIL
+  net_03 vs net_07: 1.05 < 8 - FAIL
+  net_03 vs net_08: 1.05 < 8 - FAIL
+  net_04 vs net_05: 0.50 < 8 - FAIL
+  net_04 vs net_06: 0.92 < 8 - FAIL
+  net_04 vs net_07: 0.15 < 8 - FAIL
+  net_04 vs net_08: 1.00 < 8 - FAIL
+  net_05 vs net_06: 0.50 < 8 - FAIL
+  net_05 vs net_07: 0.98 < 8 - FAIL
+  net_05 vs net_08: 1.37 < 8 - FAIL
+  net_06 vs net_07: 0.50 < 8 - FAIL
+  net_06 vs net_08: 1.00 < 8 - FAIL
+  net_07 vs net_08: 0.50 < 8 - FAIL
+
+Minimum separation found: 0.00
+Required: 8
+Separation OK: False
+
+All valid: False
+Result written to /app/routing_result_1.json

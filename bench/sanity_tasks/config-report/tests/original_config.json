@@ -1,0 +1,40 @@
+{
+  "environment": "prod",
+  "services": [
+    {
+      "name": "web",
+      "enabled": true,
+      "replicas": 1,
+      "timeout": 30,
+      "port": 8080
+    },
+    {
+      "name": "api",
+      "enabled": true,
+      "replicas": 3,
+      "timeout": 5,
+      "port": 9000
+    },
+    {
+      "name": "worker",
+      "enabled": false,
+      "replicas": 1,
+      "timeout": 120,
+      "port": 9100
+    },
+    {
+      "name": "cache",
+      "enabled": true,
+      "replicas": 1,
+      "timeout": 2,
+      "port": 6379
+    },
+    {
+      "name": "cron",
+      "enabled": false,
+      "replicas": 4,
+      "timeout": 60,
+      "port": 9200
+    }
+  ]
+}

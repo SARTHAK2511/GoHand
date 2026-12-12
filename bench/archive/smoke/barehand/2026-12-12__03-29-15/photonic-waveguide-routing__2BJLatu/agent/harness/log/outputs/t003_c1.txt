@@ -1,0 +1,956 @@
+$ cat > /app/router.py << 'ENDOFFILE'
+import json
+import math
+from typing import List, Tuple, Dict, Optional, Set
+from dataclasses import dataclass
+from heapq import heappush, heappop
+import itertools
+
+# Load spec
+with open('/app/layout_spec.json', 'r') as f:
+    spec = json.load(f)
+
+bend_radius = spec['bend_radius']  # 50 um
+net_width = spec['net_width']  # 2 um
+clearance = spec['clearance']  # 6 um
+min_separation = spec['min_separation']  # 8 um
+straight_cost = spec['straight_cost']  # 1
+bend_cost = spec['bend_cost']  # 4
+sbend_cost = spec['sbend_cost']  # 13
+
+layout = spec['layouts']['1']
+board = layout['board']  # [0, 0, 2500, 1000]
+obstacles = layout['obstacles']
+nets_spec = layout['nets']
+
+board_margin = net_width / 2  # 1 um
+obstacle_margin = clearance + net_width / 2  # 7 um
+
+def point_inside_rect(p: Tuple[float, float], rect: List[float], margin: float = 0) -> bool:
+    x, y = p
+    x_min, y_min, x_max, y_max = rect
+    return x >= x_min - margin and x <= x_max + margin and y >= y_min - margin and y <= y_max + margin
+
+def is_point_valid(p: Tuple[float, float]) -> bool:
+    """Check if point is valid (inside board with margin, outside obstacles with clearance)"""
+    if not point_inside_rect(p, board, -board_margin):
+        return False
+    for obs in obstacles:
+        if point_inside_rect(p, obs, obstacle_margin):
+            return False
+    return True
+
+def line_segment_intersects_rect(p1: Tuple[float, float], p2: Tuple[float, float],
+                                  rect: List[float], margin: float) -> bool:
+    """Check if a horizontal or vertical segment intersects a rectangle"""
+    rx_min, ry_min, rx_max, ry_max = rect
+    rx_min -= margin
+    ry_min -= margin
+    rx_max += margin
+    ry_max += margin
+    
+    x1, y1 = p1
+    x2, y2 = p2
+    
+    if abs(x2 - x1) < 1e-9:  # Vertical segment
+        x = x1
+        if x < rx_min or x > rx_max:
+            return False
+        seg_y_min = min(y1, y2)
+        seg_y_max = max(y1, y2)
+        return seg_y_max >= ry_min and seg_y_min <= ry_max
+    elif abs(y2 - y1) < 1e-9:  # Horizontal segment
+        y = y1
+        if y < ry_min or y > ry_max:
+            return False
+        seg_x_min = min(x1, x2)
+        seg_x_max = max(x1, x2)
+        return seg_x_max >= rx_min and seg_x_min <= rx_max
+    return False
+
+def is_segment_valid(p1: Tuple[float, float], p2: Tuple[float, float]) -> bool:
+    """Check if a horizontal/vertical segment is valid"""
+    if not is_point_valid(p1) or not is_point_valid(p2):
+        return False
+    
+    for obs in obstacles:
+        if line_segment_intersects_rect(p1, p2, obs, obstacle_margin):
+            return False
+    return True
+
+def is_bend_valid(corner: Tuple[float, float], incoming_dir: str, outgoing_dir: str) -> bool:
+    """Check if a bend location is valid (the 50um straight sections before/after must be valid)"""
+    x, y = corner
+    
+    # Direction vectors
+    dirs = {
+        'right': (bend_radius, 0),
+        'left': (-bend_radius, 0),
+        'up': (0, bend_radius),
+        'down': (0, -bend_radius)
+    }
+    
+    # Check the straight segment leading into the bend
+    dx1, dy1 = dirs[incoming_dir]
+    p1 = (x - dx1, y - dy1)
+    
+    # Check the straight segment leading out of the bend
+    dx2, dy2 = dirs[outgoing_dir]
+    p2 = (x + dx2, y + dy2)
+    
+    return is_segment_valid((x, y), p1) and is_segment_valid((x, y), p2)
+
+def get_sbend_params(lateral_offset: float) -> Optional[Tuple[float, float]]:
+    """
+    Get s-bend parameters for lateral offset d.
+    Returns (theta, forward_span) or None if invalid.
+    Valid for 0 < |d| < 2 * bend_radius
+    """
+    d = abs(lateral_offset)
+    if d <= 1e-9 or d >= 2 * bend_radius - 1e-9:
+        return None
+    theta = math.acos(1 - d / (2 * bend_radius))
+    forward_span = 2 * bend_radius * math.sin(theta)
+    return (theta, forward_span)
+
+# A* pathfinding with bend constraints
+# State: (x, y, direction)
+# Directions: 'right' (0), 'up' (1), 'left' (2), 'down' (3)
+
+DIR_NAMES = ['right', 'up', 'left', 'down']
+DIR_VECTORS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+
+def opposite_dir(d: int) -> int:
+    return (d + 2) % 4
+
+def turn_90(dir1: int, dir2: int) -> bool:
+    """Check if turn from dir1 to dir2 is 90 degrees"""
+    return abs(dir1 - dir2) % 2 == 1
+
+def heuristic(p: Tuple[float, float], target: Tuple[float, float]) -> float:
+    """Heuristic for A* (Manhattan distance)"""
+    return abs(p[0] - target[0]) + abs(p[1] - target[1])
+
+def find_route_astar(start: Tuple[float, float], target: Tuple[float, float],
+                    existing_paths: Dict[str, List[Tuple[float, float]]] = None,
+                    net_name: str = None) -> Optional[List[Tuple[float, float]]]:
+    """
+    Find a route from start to target using A* with bend constraints.
+    Returns list of waypoints.
+    """
+    # We'll work on a discretized grid for efficiency
+    # But we need high enough resolution
+    
+    # Grid resolution
+    grid_size = 10  # um
+    
+    def to_grid(p: Tuple[float, float]) -> Tuple[int, int]:
+        return (int(round(p[0] / grid_size)), int(round(p[1] / grid_size)))
+    
+    def from_grid(g: Tuple[int, int]) -> Tuple[float, float]:
+        return (g[0] * grid_size, g[1] * grid_size)
+    
+    start_grid = to_grid(start)
+    target_grid = to_grid(target)
+    
+    # Start direction is 'right' (nets start from left side going right)
+    start_dir = 0  # right
+    
+    # A* state: (gx, gy, dir)
+    # Priority queue: (f_score, counter, state, path)
+    counter = itertools.count()
+    
+    # Initial state
+    initial_state = (start_grid[0], start_grid[1], start_dir)
+    
+    # Check if we need to adjust target for final direction
+    # Target is exact, we may need s-bend or final approach
+    
+    pq = []
+    heappush(pq, (heuristic(start, target), next(counter), initial_state, [start]))
+    
+    visited = set()
+    visited.add(initial_state)
+    
+    best_path = None
+    best_cost = float('inf')
+    
+    max_iterations = 500000
+    iterations = 0
+    
+    while pq and iterations < max_iterations:
+        iterations += 1
+        f, _, state, path = heappop(pq)
+        gx, gy, dir_idx = state
+        current_pos = from_grid((gx, gy))
+        
+        # Check if we're at target
+        if abs(current_pos[0] - target[0]) < grid_size and abs(current_pos[1] - target[1]) < grid_size:
+            # Found path! Add target as final point
+            final_path = path + [target]
+            path_cost = calculate_path_cost(final_path)
+            if path_cost < best_cost:
+                best_path = final_path
+                best_cost = path_cost
+            continue
+        
+        g = f - heuristic(current_pos, target)
+        
+        # Generate neighbors
+        for new_dir_idx in range(4):
+            if new_dir_idx == opposite_dir(dir_idx):
+                continue  # Can't reverse direction
+            
+            dx, dy = DIR_VECTORS[new_dir_idx]
+            new_gx = gx + dx
+            new_gy = gy + dy
+            new_pos = from_grid((new_gx, new_gy))
+            
+            # Check if valid
+            if not is_point_valid(new_pos):
+                continue
+            
+            # Check segment validity
+            if not is_segment_valid(current_pos, new_pos):
+                continue
+            
+            new_state = (new_gx, new_gy, new_dir_idx)
+            if new_state in visited:
+                continue
+            visited.add(new_state)
+            
+            # Calculate move cost
+            move_dist = grid_size
+            move_cost = move_dist * straight_cost
+            
+            # Add bend cost if direction changed
+            if new_dir_idx != dir_idx and turn_90(dir_idx, new_dir_idx):
+                move_cost += bend_cost
+            
+            new_g = g + move_cost
+            new_f = new_g + heuristic(new_pos, target)
+            
+            new_path = path + [new_pos]
+            heappush(pq, (new_f, next(counter), new_state, new_path))
+    
+    return best_path
+
+def calculate_path_cost(waypoints: List[Tuple[float, float]]) -> float:
+    """Calculate the cost of a path given waypoints"""
+    cost = 0
+    prev_dir = None
+    
+    for i in range(len(waypoints) - 1):
+        p1 = waypoints[i]
+        p2 = waypoints[i + 1]
+        
+        dx = p2[0] - p1[0]
+        dy = p2[1] - p1[1]
+        length = math.sqrt(dx*dx + dy*dy)
+        
+        # Determine direction
+        if abs(dx) > abs(dy):
+            curr_dir = 'right' if dx > 0 else 'left'
+            is_straight = True
+        elif abs(dy) > abs(dx):
+            curr_dir = 'up' if dy > 0 else 'down'
+            is_straight = True
+        else:
+            # Diagonal - could be s-bend
+            is_straight = False
+        
+        if prev_dir is not None and is_straight:
+            if curr_dir != prev_dir:
+                # Bend
+                cost += bend_cost
+        
+        if is_straight:
+            cost += length * straight_cost
+        else:
+            # S-bend segment
+            lateral_offset = abs(dy) if abs(dx) > abs(dy) else abs(dx)
+            params = get_sbend_params(lateral_offset)
+            if params:
+                theta, _ = params
+                cost += sbend_cost * theta
+        
+        prev_dir = curr_dir if is_straight else None
+    
+    return cost
+
+def simplify_path(waypoints: List[Tuple[float, float]]) -> List[Tuple[float, float]]:
+    """Remove unnecessary waypoints while keeping path valid"""
+    if len(waypoints) <= 2:
+        return waypoints
+    
+    result = [waypoints[0]]
+    i = 0
+    
+    while i < len(waypoints) - 1:
+        # Try to skip waypoints
+        j = len(waypoints) - 1
+        while j > i + 1:
+            p1 = waypoints[i]
+            p2 = waypoints[j]
+            
+            # Check if we can connect directly
+            dx = p2[0] - p1[0]
+            dy = p2[1] - p1[1]
+            
+            # Only allow horizontal or vertical
+            if abs(dx) < 1e-9 or abs(dy) < 1e-9:
+                if is_segment_valid(p1, p2):
+                    break
+            j -= 1
+        
+        result.append(waypoints[j])
+        i = j
+    
+    return result
+
+def route_with_bend_constraints(start: Tuple[float, float], target: Tuple[float, float]) -> List[Tuple[float, float]]:
+    """
+    Route considering bend constraints:
+    - 90 degree bends need 50um clearance on each side
+    - S-bends can handle lateral offsets < 100um
+    - Path must maintain minimum separation from other paths
+    """
+    
+    # Let's design paths manually based on obstacle layout
+    # Start points are clustered at x=12, y=450-530
+    # Targets vary
+    
+    # Find clear paths through obstacles
+    
+    # For most nets: go right, then up/down, then right again
+    # Avoid obstacles by routing through gaps
+    
+    start_x, start_y = start
+    target_x, target_y = target
+    
+    waypoints = [start]
+    
+    # Identify obstacle-free channels
+    # Obstacles:
+    # 0: [450, 550] x [80, 480]   - gap below: y<80-7=73, gap above: y>480+7=487
+    # 1: [450, 550] x [520, 920]  - gap below: y<520-7=513, gap above: y>920+7=927
+    # 5: [980, 1080] x [50, 475] - gap below: y<43, gap above: y>482
+    # 6: [1350, 1537] x [18, 620] - gap below: y<11, gap above: y>627
+    # 2: [1910, 2010] x [130, 491.5] - gap below: y<123, gap above: y>498.5
+    # 3: [1910, 2010] x [510, 851.5] - gap below: y<503, gap above: y>858.5
+    # 4: [940, 1040] x [680, 983] - gap below: y<673, gap above: y>990
+    
+    # Key vertical corridors (x positions that avoid obstacles):
+    # Left section: x < 450-7 = 443
+    # Middle section: between x=550+7=557 and x=940-7=933 (but obstacle at 980)
+    # Right section: x > 2010+7 = 2017
+    
+    # Let's use a routing strategy based on target location
+    
+    if target_y < 80:  # Below all obstacles
+        # Route down at start, then right along bottom
+        waypoints.append((start_x, max(80 - obstacle_margin - bend_radius, board_margin + bend_radius)))
+        waypoints.append((target_x, waypoints[-1][1]))
+        waypoints.append((target_x, target_y))
+    
+    elif target_y > 920:  # Above all obstacles
+        # Route up at start, then right along top
+        y_top = min(920 + obstacle_margin + bend_radius, board[3] - board_margin - bend_radius)
+        waypoints.append((start_x, y_top))
+        waypoints.append((target_x, waypoints[-1][1]))
+        waypoints.append((target_x, target_y))
+    
+    else:
+        # Route through middle
+        # Go right first, then adjust y
+        waypoints.append((400, start_y))  # Go right to before first obstacle
+        
+        # Determine routing through obstacles
+        if target_x < 1000:  # Going to left side targets
+            if target_y > 500:
+                # Route above middle obstacles
+                waypoints.append((400, min(target_y, 520 - obstacle_margin - bend_radius)))
+                waypoints.append((target_x - bend_radius, waypoints[-1][1]))
+                waypoints.append((target_x, target_y))
+            else:
+                waypoints.append((400, max(target_y, 480 + obstacle_margin + bend_radius)))
+                waypoints.append((target_x - bend_radius, waypoints[-1][1]))
+                waypoints.append((target_x, target_y))
+        else:  # Going to right side targets
+            # Route around obstacles
+            pass
+    
+    return waypoints
+
+# Analyze board and find good routing channels
+print("Finding routing channels...")
+
+# Define safe routing channels (y-ranges at different x positions)
+# These are paths that avoid all obstacles with proper clearance
+
+# Channel 1: y <= 73 (below obstacle 0)
+# Channel 2: 487 <= y <= 513 (between obstacles 0 and 1)
+# Channel 3: y >= 927 (above obstacle 1)
+
+# Let's compute valid y-ranges at key x positions
+
+def get_clear_y_ranges(x: float) -> List[Tuple[float, float]]:
+    """Get valid y-ranges at a given x position"""
+    y_min = board[1] + board_margin
+    y_max = board[3] - board_margin
+    
+    blocked = []
+    for obs in obstacles:
+        x0, y0, x1, y1 = obs
+        if x >= x0 - obstacle_margin and x <= x1 + obstacle_margin:
+            blocked.append((y0 - obstacle_margin, y1 + obstacle_margin))
+    
+    # Sort blocked ranges
+    blocked.sort()
+    
+    # Compute clear ranges
+    clear = []
+    current_y = y_min
+    for by0, by1 in blocked:
+        if by0 > current_y:
+            clear.append((current_y, by0))
+        current_y = max(current_y, by1)
+    if current_y < y_max:
+        clear.append((current_y, y_max))
+    
+    return clear
+
+# Print clear y-ranges at key x positions
+for x in [100, 500, 1000, 1500, 2000, 2400]:
+    ranges = get_clear_y_ranges(x)
+    print(f"x={x}: clear y-ranges = {ranges}")
+
+print("\nRouting nets...")
+
+# Manual routing based on obstacle analysis
+# Key insight: obstacles create vertical "walls" at certain x positions
+# We need to route around them
+
+# Safe horizontal routing lanes (y coordinates):
+# Bottom lane: y ≈ 40-50 (below obstacle 0, 5, 6)
+# Mid-low lane: y ≈ 490 (between obstacles 0 and 1)
+# Mid-high lane: y ≈ 625 (above obstacle 6)
+# Top lane: y ≈ 940 (above obstacles)
+
+# Net routing strategies:
+# net_00: start=[12, 460] -> target=[2412, 150] (going down to bottom)
+# net_01: start=[12, 470] -> target=[2412, 250] (going down)
+# net_02: start=[12, 480] -> target=[2412, 350] (going down to mid-low)
+# net_03: start=[12, 490] -> target=[902, 900] (going up, target left)
+# net_04: start=[12, 500] -> target=[2412, 500] (straight through middle)
+# net_05: start=[12, 510] -> target=[2412, 650] (going up to mid)
+# net_06: start=[12, 520] -> target=[2412, 750] (going up)
+# net_07: start=[12, 530] -> target=[2412, 850] (going up)
+# net_08: start=[12, 450] -> target=[1112, 991] (going up to top-left)
+
+def route_net_manually(name: str, start: Tuple[float, float], target: Tuple[float, float]) -> List[Tuple[float, float]]:
+    """
+    Hand-crafted routing for each net.
+    """
+    start_x, start_y = start
+    target_x, target_y = target
+    
+    # Constants
+    R = bend_radius  # 50
+    OBS_M = obstacle_margin  # 7
+    
+    # Safe routing Y-levels
+    Y_BOTTOM = 50  # Below obstacles 0, 5, 6
+    Y_MID_LOW = 490  # Between obstacles 0 and 1 at x=450-550
+    Y_MID = 625  # Above obstacle 6, below obstacle 4
+    Y_HIGH = 940  # Above most obstacles
+    
+    waypoints = []
+    
+    if name == 'net_00':
+        # start=[12, 460] -> target=[2412, 150]
+        # Go right, then down through gap below obstacle 0, then right to target
+        waypoints = [
+            (12, 460),
+            (350, 460),  # Go right before obstacle 0
+            (350, 50),   # Go down to bottom lane
+            (2100, 50),  # Go right past obstacles
+            (2100, 150), # Go down/up to target y
+            (2412, 150)  # Go to target
+        ]
+    
+    elif name == 'net_01':
+        # start=[12, 470] -> target=[2412, 250]
+        waypoints = [
+            (12, 470),
+            (350, 470),
+            (350, 70),   # Down to avoid obstacles
+            (2100, 70),
+            (2100, 250),
+            (2412, 250)
+        ]
+    
+    elif name == 'net_02':
+        # start=[12, 480] -> target=[2412, 350]
+        # Use mid-low lane
+        waypoints = [
+            (12, 480),
+            (350, 480),
+            (350, 350),  # Partially down
+            (2100, 350),
+            (2412, 350)
+        ]
+    
+    elif name == 'net_03':
+        # start=[12, 490] -> target=[902, 900]
+        # Go right then up, target is in upper left area
+        waypoints = [
+            (12, 490),
+            (350, 490),  # Right before obstacle 0/1
+            (350, 940),  # Up to top lane
+            (802, 940),  # Right (leaving room for 100um bend)
+            (802, 900),  # Down to y
+            (902, 900)   # Right to target
+        ]
+    
+    elif name == 'net_04':
+        # start=[12, 500] -> target=[2412, 500]
+        # Nearly straight - needs to navigate between obstacles
+        # At x=450-550: obstacle 0 (y=80-480) and obstacle 1 (y=520-920)
+        # Gap is y=487-513, but start is y=500 which is in gap
+        # But obstacles at x=980-1080 (obs 5) and x=1350-1537 (obs 6) block y=500
+        # Need to go around
+        waypoints = [
+            (12, 500),
+            (350, 500),  # Right before obstacle 0/1
+            (350, 940),  # Up to top lane
+            (2100, 940), # Right past all obstacles
+            (2100, 500), # Down to target y
+            (2412, 500)  # Right to target
+        ]
+    
+    elif name == 'net_05':
+        # start=[12, 510] -> target=[2412, 650]
+        waypoints = [
+            (12, 510),
+            (350, 510),
+            (350, 650),  # Up slightly
+            (2100, 650),
+            (2412, 650)
+        ]
+    
+    elif name == 'net_06':
+        # start=[12, 520] -> target=[2412, 750]
+        waypoints = [
+            (12, 520),
+            (350, 520),
+            (350, 750),  # Up
+            (2100, 750),
+            (2412, 750)
+        ]
+    
+    elif name == 'net_07':
+        # start=[12, 530] -> target=[2412, 850]
+        waypoints = [
+            (12, 530),
+            (350, 530),
+            (350, 850),  # Up
+            (2100, 850),
+            (2412, 850)
+        ]
+    
+    elif name == 'net_08':
+        # start=[12, 450] -> target=[1112, 991]
+        # Go right then up to top
+        waypoints = [
+            (12, 450),
+            (350, 450),
+            (350, 950),  # Up to top lane (just below board top)
+            (1012, 950), # Right (with 100um for bends)
+            (1012, 991), # Down/up to target y
+            (1112, 991)  # Right to target
+        ]
+    
+    return waypoints
+
+# Validate and adjust paths
+def validate_and_fix_path(name: str, waypoints: List[Tuple[float, float]]) -> List[Tuple[float, float]]:
+    """Validate path and fix any issues"""
+    print(f"\nValidating {name}...")
+    
+    for i, p in enumerate(waypoints):
+        valid = is_point_valid(p)
+        print(f"  Point {i}: {p} - Valid: {valid}")
+        if not valid:
+            print(f"    INVALID - needs fix")
+    
+    # Check segments
+    for i in range(len(waypoints) - 1):
+        p1, p2 = waypoints[i], waypoints[i+1]
+        valid = is_segment_valid(p1, p2)
+        print(f"  Segment {i}-{i+1}: Valid: {valid}")
+    
+    return waypoints
+
+# Create initial routing
+routed_nets = {}
+for name, net in nets_spec.items():
+    start = tuple(net['start'])
+    target = tuple(net['target'])
+    path = route_net_manually(name, start, target)
+    path = validate_and_fix_path(name, path)
+    routed_nets[name] = [list(p) for p in path]
+
+# Write result
+result = {"nets": routed_nets}
+with open('/app/routing_result_1.json', 'w') as f:
+    json.dump(result, f, indent=2)
+
+print("\n\nInitial routing written to /app/routing_result_1.json")
+print(json.dumps(result, indent=2))
+ENDOFFILE
+python3 /app/router.py
+Finding routing channels...
+x=100: clear y-ranges = [(1.0, 999.0)]
+x=500: clear y-ranges = [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+x=1000: clear y-ranges = [(1.0, 43.0), (482.0, 673.0), (990.0, 999.0)]
+x=1500: clear y-ranges = [(1.0, 11.0), (627.0, 999.0)]
+x=2000: clear y-ranges = [(1.0, 123.0), (498.5, 503.0), (858.5, 999.0)]
+x=2400: clear y-ranges = [(1.0, 999.0)]
+
+Routing nets...
+
+Validating net_00...
+  Point 0: (12, 460) - Valid: True
+  Point 1: (350, 460) - Valid: True
+  Point 2: (350, 50) - Valid: True
+  Point 3: (2100, 50) - Valid: True
+  Point 4: (2100, 150) - Valid: True
+  Point 5: (2412, 150) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+  Segment 4-5: Valid: True
+
+Validating net_01...
+  Point 0: (12, 470) - Valid: True
+  Point 1: (350, 470) - Valid: True
+  Point 2: (350, 70) - Valid: True
+  Point 3: (2100, 70) - Valid: True
+  Point 4: (2100, 250) - Valid: True
+  Point 5: (2412, 250) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+  Segment 4-5: Valid: True
+
+Validating net_02...
+  Point 0: (12, 480) - Valid: True
+  Point 1: (350, 480) - Valid: True
+  Point 2: (350, 350) - Valid: True
+  Point 3: (2100, 350) - Valid: True
+  Point 4: (2412, 350) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+
+Validating net_03...
+  Point 0: (12, 490) - Valid: True
+  Point 1: (350, 490) - Valid: True
+  Point 2: (350, 940) - Valid: True
+  Point 3: (802, 940) - Valid: True
+  Point 4: (802, 900) - Valid: True
+  Point 5: (902, 900) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: True
+  Segment 3-4: Valid: True
+  Segment 4-5: Valid: True
+
+Validating net_04...
+  Point 0: (12, 500) - Valid: True
+  Point 1: (350, 500) - Valid: True
+  Point 2: (350, 940) - Valid: True
+  Point 3: (2100, 940) - Valid: True
+  Point 4: (2100, 500) - Valid: True
+  Point 5: (2412, 500) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+  Segment 4-5: Valid: True
+
+Validating net_05...
+  Point 0: (12, 510) - Valid: True
+  Point 1: (350, 510) - Valid: True
+  Point 2: (350, 650) - Valid: True
+  Point 3: (2100, 650) - Valid: True
+  Point 4: (2412, 650) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+
+Validating net_06...
+  Point 0: (12, 520) - Valid: True
+  Point 1: (350, 520) - Valid: True
+  Point 2: (350, 750) - Valid: True
+  Point 3: (2100, 750) - Valid: True
+  Point 4: (2412, 750) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+
+Validating net_07...
+  Point 0: (12, 530) - Valid: True
+  Point 1: (350, 530) - Valid: True
+  Point 2: (350, 850) - Valid: True
+  Point 3: (2100, 850) - Valid: True
+  Point 4: (2412, 850) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: True
+
+Validating net_08...
+  Point 0: (12, 450) - Valid: True
+  Point 1: (350, 450) - Valid: True
+  Point 2: (350, 950) - Valid: True
+  Point 3: (1012, 950) - Valid: False
+    INVALID - needs fix
+  Point 4: (1012, 991) - Valid: True
+  Point 5: (1112, 991) - Valid: True
+  Segment 0-1: Valid: True
+  Segment 1-2: Valid: True
+  Segment 2-3: Valid: False
+  Segment 3-4: Valid: False
+  Segment 4-5: Valid: True
+
+
+Initial routing written to /app/routing_result_1.json
+{
+  "nets": {
+    "net_00": [
+      [
+        12,
+        460
+      ],
+      [
+        350,
+        460
+      ],
+      [
+        350,
+        50
+      ],
+      [
+        2100,
+        50
+      ],
+      [
+        2100,
+        150
+      ],
+      [
+        2412,
+        150
+      ]
+    ],
+    "net_01": [
+      [
+        12,
+        470
+      ],
+      [
+        350,
+        470
+      ],
+      [
+        350,
+        70
+      ],
+      [
+        2100,
+        70
+      ],
+      [
+        2100,
+        250
+      ],
+      [
+        2412,
+        250
+      ]
+    ],
+    "net_02": [
+      [
+        12,
+        480
+      ],
+      [
+        350,
+        480
+      ],
+      [
+        350,
+        350
+      ],
+      [
+        2100,
+        350
+      ],
+      [
+        2412,
+        350
+      ]
+    ],
+    "net_03": [
+      [
+        12,
+        490
+      ],
+      [
+        350,
+        490
+      ],
+      [
+        350,
+        940
+      ],
+      [
+        802,
+        940
+      ],
+      [
+        802,
+        900
+      ],
+      [
+        902,
+        900
+      ]
+    ],
+    "net_04": [
+      [
+        12,
+        500
+      ],
+      [
+        350,
+        500
+      ],
+      [
+        350,
+        940
+      ],
+      [
+        2100,
+        940
+      ],
+      [
+        2100,
+        500
+      ],
+      [
+        2412,
+        500
+      ]
+    ],
+    "net_05": [
+      [
+        12,
+        510
+      ],
+      [
+        350,
+        510
+      ],
+      [
+        350,
+        650
+      ],
+      [
+        2100,
+        650
+      ],
+      [
+        2412,
+        650
+      ]
+    ],
+    "net_06": [
+      [
+        12,
+        520
+      ],
+      [
+        350,
+        520
+      ],
+      [
+        350,
+        750
+      ],
+      [
+        2100,
+        750
+      ],
+      [
+        2412,
+        750
+      ]
+    ],
+    "net_07": [
+      [
+        12,
+        530
+      ],
+      [
+        350,
+        530
+      ],
+      [
+        350,
+        850
+      ],
+      [
+        2100,
+        850
+      ],
+      [
+        2412,
+        850
+      ]
+    ],
+    "net_08": [
+      [
+        12,
+        450
+      ],
+      [
+        350,
+        450
+      ],
+      [
+        350,
+        950
+      ],
+      [
+        1012,
+        950
+      ],
+      [
+        1012,
+        991
+      ],
+      [
+        1112,
+        991
+      ]
+    ]
+  }
+}

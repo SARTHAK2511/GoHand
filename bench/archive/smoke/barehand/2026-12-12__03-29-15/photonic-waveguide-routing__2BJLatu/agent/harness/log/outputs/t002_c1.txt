@@ -1,0 +1,165 @@
+$ cat > /app/router.py << 'EOF'
+import json
+import math
+from typing import List, Tuple, Dict, Optional
+from dataclasses import dataclass
+from collections import deque
+
+# Load spec
+with open('/app/layout_spec.json', 'r') as f:
+    spec = json.load(f)
+
+bend_radius = spec['bend_radius']  # 50 um
+net_width = spec['net_width']  # 2 um
+clearance = spec['clearance']  # 6 um
+min_separation = spec['min_separation']  # 8 um
+straight_cost = spec['straight_cost']  # 1
+bend_cost = spec['bend_cost']  # 4
+sbend_cost = spec['sbend_cost']  # 13
+
+layout = spec['layouts']['1']
+board = layout['board']  # [0, 0, 2500, 1000]
+obstacles = layout['obstacles']
+nets_spec = layout['nets']
+
+print(f"Board: {board}")
+print(f"Bend radius: {bend_radius}")
+print(f"Number of nets: {len(nets_spec)}")
+print(f"Number of obstacles: {len(obstacles)}")
+
+# Margin from board edge
+board_margin = net_width / 2  # 1 um
+
+# Clearance from obstacle edges (centerline must stay this far away)
+obstacle_margin = clearance + net_width / 2  # 6 + 1 = 7 um
+
+def point_inside_rect(p: Tuple[float, float], rect: List[float], margin: float = 0) -> bool:
+    """Check if point is inside rectangle with margin"""
+    x, y = p
+    x_min, y_min, x_max, y_max = rect
+    return x >= x_min - margin and x <= x_max + margin and y >= y_min - margin and y <= y_max + margin
+
+def segment_intersects_rect(p1: Tuple[float, float], p2: Tuple[float, float], 
+                            rect: List[float], margin: float = 0) -> bool:
+    """Check if a horizontal or vertical segment intersects a rectangle"""
+    x_min, y_min, x_max, y_max = rect
+    x_min -= margin
+    y_min -= margin
+    x_max += margin
+    y_max += margin
+    
+    x1, y1 = p1
+    x2, y2 = p2
+    
+    if x1 == x2:  # Vertical segment
+        if x1 < x_min or x1 > x_max:
+            return False
+        seg_y_min = min(y1, y2)
+        seg_y_max = max(y1, y2)
+        return seg_y_max >= y_min and seg_y_min <= y_max
+    elif y1 == y2:  # Horizontal segment
+        if y1 < y_min or y1 > y_max:
+            return False
+        seg_x_min = min(x1, x2)
+        seg_x_max = max(x1, x2)
+        return seg_x_max >= x_min and seg_x_x_min <= x_max
+    return False
+
+def is_valid_straight_segment(p1: Tuple[float, float], p2: Tuple[float, float], 
+                               check_obstacles: bool = True) -> bool:
+    """Check if a straight segment is valid (inside board, avoids obstacles)"""
+    x1, y1 = p1
+    x2, y2 = p2
+    
+    # Check both endpoints are inside board
+    if not point_inside_rect(p1, board, -board_margin):
+        return False
+    if not point_inside_rect(p2, board, -board_margin):
+        return False
+    
+    if not check_obstacles:
+        return True
+    
+    # Sample points along segment to check obstacle clearance
+    length = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+    if length == 0:
+        return True
+    
+    steps = max(int(length / 5) + 1, 10)
+    for i in range(steps + 1):
+        t = i / steps
+        x = x1 + t * (x2 - x1)
+        y = y1 + t * (y2 - y1)
+        for obs in obstacles:
+            if point_inside_rect((x, y), obs, obstacle_margin):
+                return False
+    return True
+
+def get_sbend_params(d: float) -> Optional[Tuple[float, float]]:
+    """Get s-bend parameters for lateral offset d
+    Returns (sweep_angle, forward_span) or None if invalid
+    """
+    abs_d = abs(d)
+    if abs_d <= 0 or abs_d >= 2 * bend_radius:
+        return None
+    theta = math.acos(1 - abs_d / (2 * bend_radius))
+    forward_span = 2 * bend_radius * math.sin(theta)
+    return (theta, forward_span)
+
+def compute_sbend_points(start: Tuple[float, float], end: Tuple[float, float], 
+                         incoming_dir: str) -> Optional[List[Tuple[float, float]]]:
+    """Compute s-bend diagonal segment
+    incoming_dir: 'left', 'right', 'up', 'down'
+    Returns list of points [start, corner1, corner2, end] or None
+    """
+    dx = end[0] - start[0]
+    dy = end[1] - start[1]
+    
+    # S-bend preserves incoming heading
+    if incoming_dir == 'right':
+        d = dy  # lateral offset
+        params = get_sbend_params(d)
+        if params is None:
+            return None
+        theta, fwd = params
+        # For right-going s-bend, forward span is in x direction
+        # But we need to check if the diagonal matches
+        return 'sbend'
+    return None
+
+print("Analysis complete, routing...")
+
+# Let's identify the structure of the board:
+# Obstacles block certain regions
+# Nets go from left edge (x=12) to various targets
+
+# Print obstacle positions
+for i, obs in enumerate(obstacles):
+    print(f"Obstacle {i}: x=[{obs[0]}, {obs[2]}], y=[{obs[1]}, {obs[3]}]")
+
+# Print net endpoints
+for name, net in nets_spec.items():
+    print(f"{name}: start={net['start']}, target={net['target']}")
+EOF
+python3 /app/router.py
+Board: [0, 0, 2500, 1000]
+Bend radius: 50
+Number of nets: 9
+Number of obstacles: 7
+Analysis complete, routing...
+Obstacle 0: x=[450, 550], y=[80, 480]
+Obstacle 1: x=[450, 550], y=[520, 920]
+Obstacle 2: x=[1910, 2010], y=[130, 491.5]
+Obstacle 3: x=[1910, 2010], y=[510, 851.5]
+Obstacle 4: x=[940, 1040], y=[680, 983]
+Obstacle 5: x=[980, 1080], y=[50, 475]
+Obstacle 6: x=[1350, 1537], y=[18, 620]
+net_00: start=[12, 460], target=[2412, 150]
+net_01: start=[12, 470], target=[2412, 250]
+net_02: start=[12, 480], target=[2412, 350]
+net_03: start=[12, 490], target=[902, 900]
+net_04: start=[12, 500], target=[2412, 500]
+net_05: start=[12, 510], target=[2412, 650]
+net_06: start=[12, 520], target=[2412, 750]
+net_07: start=[12, 530], target=[2412, 850]
+net_08: start=[12, 450], target=[1112, 991]

@@ -1,0 +1,4 @@
+barehand: container user root, root /freehand
+barehand: model=zai.glm-5 effort=high api=https://api.portkey.ai/v1
+barehand: exited 1
+Collecting main service artifacts

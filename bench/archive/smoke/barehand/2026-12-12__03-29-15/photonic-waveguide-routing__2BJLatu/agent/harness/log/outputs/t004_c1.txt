@@ -1,0 +1,529 @@
+$ cat > /app/router.py << 'ENDOFFILE'
+import json
+import math
+from typing import List, Tuple, Dict, Optional, Set
+from dataclasses import dataclass
+from heapq import heappush, heappop
+import itertools
+
+# Load spec
+with open('/app/layout_spec.json', 'r') as f:
+    spec = json.load(f)
+
+bend_radius = spec['bend_radius']  # 50 um
+net_width = spec['net_width']  # 2 um
+clearance = spec['clearance']  # 6 um
+min_separation = spec['min_separation']  # 8 um  
+straight_cost = spec['straight_cost']  # 1
+bend_cost = spec['bend_cost']  # 4
+sbend_cost = spec['sbend_cost']  # 13
+
+layout = spec['layouts']['1']
+board = layout['board']  # [0, 0, 2500, 1000]
+obstacles = layout['obstacles']
+nets_spec = layout['nets']
+
+board_margin = net_width / 2  # 1 um
+obstacle_margin = clearance + net_width / 2  # 7 um
+
+print(f"Board: {board}")
+print(f"Bend radius: {bend_radius}")
+print(f"Obstacle margin: {obstacle_margin}")
+
+# Expand obstacles with margin
+expanded_obstacles = []
+for obs in obstacles:
+    expanded_obstacles.append([
+        obs[0] - obstacle_margin,
+        obs[1] - obstacle_margin,
+        obs[2] + obstacle_margin,
+        obs[3] + obstacle_margin
+    ])
+print("\nExpanded obstacles:")
+for i, obs in enumerate(expanded_obstacles):
+    print(f"  {i}: x=[{obs[0]:.1f}, {obs[2]:.1f}], y=[{obs[1]:.1f}, {obs[3]:.1f}]")
+
+def point_inside_expanded_obstacle(p: Tuple[float, float]) -> bool:
+    """Check if point is inside any expanded obstacle"""
+    x, y = p
+    for obs in expanded_obstacles:
+        if x >= obs[0] and x <= obs[2] and y >= obs[1] and y <= obs[3]:
+            return True
+    return False
+
+def segment_intersects_expanded_obstacle(p1: Tuple[float, float], p2: Tuple[float, float]) -> bool:
+    """Check if axis-aligned segment intersects any expanded obstacle"""
+    x1, y1 = p1
+    x2, y2 = p2
+    
+    # Make sure segment is axis-aligned
+    if abs(x2 - x1) > 1e-9 and abs(y2 - y1) > 1e-9:
+        return True  # Non-axis-aligned, treat as intersecting for safety
+    
+    seg_x_min = min(x1, x2)
+    seg_x_max = max(x1, x2)
+    seg_y_min = min(y1, y2)
+    seg_y_max = max(y1, y2)
+    
+    for obs in expanded_obstacles:
+        ox_min, oy_min, ox_max, oy_max = obs
+        
+        # Check if segment overlaps with obstacle in both axes
+        x_overlap = seg_x_max >= ox_min and seg_x_min <= ox_max
+        y_overlap = seg_y_max >= oy_min and seg_y_min <= oy_max
+        
+        if x_overlap and y_overlap:
+            return True
+    
+    return False
+
+def is_point_on_board(p: Tuple[float, float]) -> bool:
+    """Check if point is inside board with margin"""
+    x, y = p
+    return x >= board[0] + board_margin and x <= board[2] - board_margin and \
+           y >= board[1] + board_margin and y <= board[3] - board_margin
+
+def is_valid_point(p: Tuple[float, float]) -> bool:
+    """Check if point is valid for routing"""
+    return is_point_on_board(p) and not point_inside_expanded_obstacle(p)
+
+def is_valid_segment(p1: Tuple[float, float], p2: Tuple[float, float]) -> bool:
+    """Check if axis-aligned segment is valid"""
+    return is_valid_point(p1) and is_valid_point(p2) and \
+           not segment_intersects_expanded_obstacle(p1, p2)
+
+def get_clear_y_at_x(x: float) -> List[Tuple[float, float]]:
+    """Get valid y-ranges at a given x position"""
+    y_min = board[1] + board_margin
+    y_max = board[3] - board_margin
+    
+    blocked = []
+    for obs in expanded_obstacles:
+        if x >= obs[0] and x <= obs[2]:
+            blocked.append((obs[1], obs[3]))
+    
+    blocked.sort()
+    
+    clear = []
+    current_y = y_min
+    for by0, by1 in blocked:
+        if by0 > current_y:
+            clear.append((current_y, min(by0, y_max)))
+        current_y = max(current_y, by1)
+    if current_y < y_max:
+        clear.append((current_y, y_max))
+    
+    return [r for r in clear if r[0] < r[1]]
+
+def get_clear_x_at_y(y: float) -> List[Tuple[float, float]]:
+    """Get valid x-ranges at a given y position"""
+    x_min = board[0] + board_margin
+    x_max = board[2] - board_margin
+    
+    blocked = []
+    for obs in expanded_obstacles:
+        if y >= obs[1] and y <= obs[3]:
+            blocked.append((obs[0], obs[2]))
+    
+    blocked.sort()
+    
+    clear = []
+    current_x = x_min
+    for bx0, bx1 in blocked:
+        if bx0 > current_x:
+            clear.append((current_x, min(bx0, x_max)))
+        current_x = max(current_x, bx1)
+    if current_x < x_max:
+        clear.append((current_x, x_max))
+    
+    return [r for r in clear if r[0] < r[1]]
+
+def check_path(waypoints: List[Tuple[float, float]], name: str = "") -> bool:
+    """Check if a path is valid"""
+    all_valid = True
+    for i, p in enumerate(waypoints):
+        if not is_valid_point(p):
+            print(f"  {name} Point {i}: {p} - INVALID POINT")
+            all_valid = False
+    
+    for i in range(len(waypoints) - 1):
+        p1, p2 = waypoints[i], waypoints[i+1]
+        if not is_valid_segment(p1, p2):
+            print(f"  {name} Segment {i}-{i+1}: {p1} -> {p2} - INVALID SEGMENT")
+            all_valid = False
+    
+    return all_valid
+
+# Define routing based on detailed obstacle analysis
+# Expanded obstacles:
+# 0: x=[443, 557], y=[73, 487]
+# 1: x=[443, 557], y=[513, 927]
+# 2: x=[1903, 2017], y=[123, 498.5]
+# 3: x=[1903, 2017], y=[503, 858.5]
+# 4: x=[933, 1047], y=[673, 990]
+# 5: x=[973, 1087], y=[43, 482]
+# 6: x=[1343, 1544], y=[11, 627]
+
+# Clear corridors:
+# Top corridor: y > 927 and y > 990 -> y >= 992
+# Upper-middle: y between 627 and 673 -> y in [627, 673] but obstacle 4 blocks
+# Middle: y between 487 and 513 -> y in [487, 513] (narrow!)
+# Lower: y between 43 and 73 -> y in [43, 73] (very narrow)
+# Bottom: y < 11 -> basically nothing
+
+# For x routing:
+# Left: x < 443
+# Middle-left: 557 < x < 933 BUT obstacle 5 at x=[973, 1087], so 557 < x < 973
+# Middle: 1087 < x < 1343
+# Right: x > 2017
+
+print("\n" + "="*60)
+print("ROUTING NETS")
+print("="*60)
+
+def route_net(name: str, start: Tuple[float, float], target: Tuple[float, float]) -> List[Tuple[float, float]]:
+    """
+    Route a single net using hand-crafted path.
+    """
+    start_x, start_y = start
+    target_x, target_y = target
+    R = bend_radius
+    
+    print(f"\nRouting {name}: {start} -> {target}")
+    
+    waypoints = []
+    
+    # Strategy: Route through clear corridors
+    # Available Y corridors:
+    # - y in [43, 73] - very narrow, below obstacle 0,5,6
+    # - y in [487, 513] - narrow, between obstacle 0 and 1
+    # - y >= 992 - top of board (above obstacle 4)
+    
+    # Available X ranges for horizontal runs:
+    # - x in [1, 443] - left section
+    # - x in [557, 973] - middle-left (but obstacle 5 at 973-1087)
+    # - x in [1087, 1343] - middle (above obstacle 6)
+    # - x in [1544, 1903] - right-middle
+    # - x >= 2017 - right section
+    
+    # Actually, let's recompute clear y at key x positions
+    print(f"  Clear Y at x=50: {get_clear_y_at_x(50)}")
+    print(f"  Clear Y at x=300: {get_clear_y_at_x(300)}")
+    print(f"  Clear Y at x=500: {get_clear_y_at_x(500)}")
+    print(f"  Clear Y at x=700: {get_clear_y_at_x(700)}")
+    print(f"  Clear Y at x=1100: {get_clear_y_at_x(1100)}")
+    print(f"  Clear Y at x=1600: {get_clear_y_at_x(1600)}")
+    print(f"  Clear Y at x=2050: {get_clear_y_at_x(2050)}")
+    print(f"  Clear Y at x=2400: {get_clear_y_at_x(2400)}")
+    
+    # Let me find safe horizontal routing lanes
+    # Bottom safe y: need y < 43 and y < 11 -> y < 11 (almost nothing)
+    # Actually, obstacle 6 goes down to y=11, obstacle 5 to y=43
+    # So bottom lane must be y < 11, which is only 10um wide - too narrow!
+    
+    # Alternative: use y close to board bottom
+    # Board is [0, 0, 2500, 1000], so y_min with margin = 1
+    # y_max = 999
+    # But obstacle 6 starts at y=11, so y in [1, 11] is clear at x around obstacle 6
+    
+    # Better approach: route around obstacles individually
+    # For each net, find the path that stays clear of expanded obstacles
+    
+    # Let's try simpler routing
+    
+    if name == 'net_00':  # [12, 460] -> [2412, 150]
+        # Start at y=460, need to get to y=150
+        # Obstacles at x=[443, 557] block y=[73, 487]
+        # So from start, go right to x~400, then down to y~60, then right to target area
+        # But y<73 is blocked by obstacle 5 (y=43-482) at x=[973, 1087]
+        # Need to go further down: y < 43
+        # y=40 should work
+        
+        waypoints = [
+            (12, 460),
+            (350, 460),    # Go right before obstacles
+            (350, 35),     # Go down below all obstacles (y < 43)
+            (2400, 35),    # Go right past all obstacles  
+            (2400, 150),   # Go up near target
+            (2412, 150),   # Go to target
+        ]
+    
+    elif name == 'net_01':  # [12, 470] -> [2412, 250]
+        waypoints = [
+            (12, 470),
+            (350, 470),
+            (350, 35),
+            (2400, 35),
+            (2400, 250),
+            (2412, 250),
+        ]
+    
+    elif name == 'net_02':  # [12, 480] -> [2412, 350]
+        # Target y=350 - can use mid-low lane
+        # y=350 is below obstacle 0 (y ends at 487) but above obstacle 5 lower bound
+        # Need to check if y=350 is clear at x=973-1087: obstacle 5 is y=[43, 482], so NO
+        # y=350 is blocked by obstacle 5
+        waypoints = [
+            (12, 480),
+            (350, 480),
+            (350, 25),   # Go below all obstacles
+            (2400, 25),
+            (2400, 350),
+            (2412, 350),
+        ]
+    
+    elif name == 'net_03':  # [12, 490] -> [902, 900]
+        # Target is upper middle-left
+        # Use top lane: y > 927, but obstacle 4 blocks y > 673 at x=[933, 1047]
+        # Need y > 990 to clear obstacle 4
+        waypoints = [
+            (12, 490),
+            (350, 490),
+            (350, 992),     # Go up to top lane (above obstacle 4)
+            (852, 992),     # Go right (leaving 50 for bend radius)
+            (852, 900),     # Go down to target y
+            (902, 900),     # Go to target
+        ]
+    
+    elif name == 'net_04':  # [12, 500] -> [2412, 500]
+        # Straight through middle? No, multiple obstacles block
+        # Use top lane
+        waypoints = [
+            (12, 500),
+            (350, 500),
+            (350, 992),
+            (2400, 992),
+            (2400, 500),
+            (2412, 500),
+        ]
+    
+    elif name == 'net_05':  # [12, 510] -> [2412, 650]
+        # Target y=650 - above obstacle 6 (y up to 627)
+        # Need y > 673 to clear obstacle 4 at x=933-1047
+        # Or y > 627 and y < 673 at that x range
+        # Check: at x=1000, y=650 is inside expanded obstacle 5? No, obstacle 5 is y=[43, 482]
+        # But obstacle 4 is y=[673, 990] - so y=650 < 673 should be clear!
+        # Wait, check obstacle 6: x=[1343, 1544], y=[11, 627], so y > 627 clears it
+        # And obstacle 2/3 at right side: y=[123, 498.5] and y=[503, 858.5]
+        # y=650 would be inside obstacle 3!
+        # Use y > 858.5 for right side
+        waypoints = [
+            (12, 510),
+            (350, 510),
+            (350, 660),     # Go up to y=660 (above obstacle 6)
+            (1850, 660),    # Go right (before obstacle 2/3)
+            (1850, 860),    # Go up to clear obstacle 2/3
+            (2400, 860),
+            (2400, 650),
+            (2412, 650),
+        ]
+    
+    elif name == 'net_06':  # [12, 520] -> [2412, 750]
+        # y=750 - inside obstacle 3 (y up to 858.5)
+        # Need y > 858.5 for right side, or y < 503
+        waypoints = [
+            (12, 520),
+            (350, 520),
+            (350, 750),     # Go up 
+            (1850, 750),    # Go right
+            (1850, 860),    # Go up to clear obstacle 3
+            (2400, 860),
+            (2400, 750),
+            (2412, 750),
+        ]
+    
+    elif name == 'net_07':  # [12, 530] -> [2412, 850]
+        # y=850 - inside obstacle 3 (y up to 858.5)
+        waypoints = [
+            (12, 530),
+            (350, 530),
+            (350, 860),     # Go up above obstacle 3
+            (2400, 860),
+            (2400, 850),
+            (2412, 850),
+        ]
+    
+    elif name == 'net_08':  # [12, 450] -> [1112, 991]
+        # Target near top
+        waypoints = [
+            (12, 450),
+            (350, 450),
+            (350, 992),     # Go up to top lane
+            (1062, 992),    # Go right (leaving 50 for bends)
+            (1062, 991),    # Go down/up to target y
+            (1112, 991),
+        ]
+    
+    # Validate path
+    valid = check_path(waypoints, name)
+    if not valid:
+        print(f"  PATH INVALID - attempting fix")
+        waypoints = fix_path(waypoints, name, start, target)
+    
+    return waypoints
+
+def fix_path(waypoints: List[Tuple[float, float]], name: str, 
+             start: Tuple[float, float], target: Tuple[float, float]) -> List[Tuple[float, float]]:
+    """Attempt to fix an invalid path"""
+    # For now, just return the path and we'll manually fix
+    return waypoints
+
+# Route all nets
+routed_nets = {}
+for name, net in nets_spec.items():
+    start = tuple(net['start'])
+    target = tuple(net['target'])
+    path = route_net(name, start, target)
+    routed_nets[name] = [list(p) for p in path]
+
+# Final validation
+print("\n" + "="*60)
+print("FINAL VALIDATION")
+print("="*60)
+
+all_valid = True
+for name, waypoints in routed_nets.items():
+    path = [(p[0], p[1]) for p in waypoints]
+    if not check_path(path, name):
+        all_valid = False
+
+# Write result
+result = {"nets": routed_nets}
+with open('/app/routing_result_1.json', 'w') as f:
+    json.dump(result, f, indent=2)
+
+print(f"\nResult written to /app/routing_result_1.json")
+print(f"All valid: {all_valid}")
+ENDOFFILE
+python3 /app/router.py
+Board: [0, 0, 2500, 1000]
+Bend radius: 50
+Obstacle margin: 7.0
+
+Expanded obstacles:
+  0: x=[443.0, 557.0], y=[73.0, 487.0]
+  1: x=[443.0, 557.0], y=[513.0, 927.0]
+  2: x=[1903.0, 2017.0], y=[123.0, 498.5]
+  3: x=[1903.0, 2017.0], y=[503.0, 858.5]
+  4: x=[933.0, 1047.0], y=[673.0, 990.0]
+  5: x=[973.0, 1087.0], y=[43.0, 482.0]
+  6: x=[1343.0, 1544.0], y=[11.0, 627.0]
+
+============================================================
+ROUTING NETS
+============================================================
+
+Routing net_00: (12, 460) -> (2412, 150)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_00 Segment 2-3: (350, 35) -> (2400, 35) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_01: (12, 470) -> (2412, 250)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_01 Segment 2-3: (350, 35) -> (2400, 35) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_02: (12, 480) -> (2412, 350)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_02 Segment 2-3: (350, 25) -> (2400, 25) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_03: (12, 490) -> (902, 900)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+
+Routing net_04: (12, 500) -> (2412, 500)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+
+Routing net_05: (12, 510) -> (2412, 650)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_05 Segment 2-3: (350, 660) -> (1850, 660) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_06: (12, 520) -> (2412, 750)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_06 Segment 2-3: (350, 750) -> (1850, 750) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_07: (12, 530) -> (2412, 850)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+  net_07 Segment 2-3: (350, 860) -> (2400, 860) - INVALID SEGMENT
+  PATH INVALID - attempting fix
+
+Routing net_08: (12, 450) -> (1112, 991)
+  Clear Y at x=50: [(1.0, 999.0)]
+  Clear Y at x=300: [(1.0, 999.0)]
+  Clear Y at x=500: [(1.0, 73.0), (487.0, 513.0), (927.0, 999.0)]
+  Clear Y at x=700: [(1.0, 999.0)]
+  Clear Y at x=1100: [(1.0, 999.0)]
+  Clear Y at x=1600: [(1.0, 999.0)]
+  Clear Y at x=2050: [(1.0, 999.0)]
+  Clear Y at x=2400: [(1.0, 999.0)]
+
+============================================================
+FINAL VALIDATION
+============================================================
+  net_00 Segment 2-3: (350, 35) -> (2400, 35) - INVALID SEGMENT
+  net_01 Segment 2-3: (350, 35) -> (2400, 35) - INVALID SEGMENT
+  net_02 Segment 2-3: (350, 25) -> (2400, 25) - INVALID SEGMENT
+  net_05 Segment 2-3: (350, 660) -> (1850, 660) - INVALID SEGMENT
+  net_06 Segment 2-3: (350, 750) -> (1850, 750) - INVALID SEGMENT
+  net_07 Segment 2-3: (350, 860) -> (2400, 860) - INVALID SEGMENT
+
+Result written to /app/routing_result_1.json
+All valid: False

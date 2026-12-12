@@ -1,0 +1,12 @@
+21:54:47 start: model=zai.glm-5 effort=high api=https://api.portkey.ai/v1
+21:54:49 turn 1 | context 1,227 tokens | total in 1,227 (cached 0) out 25 | $0.01 | 0.0 min elapsed | 1 tool calls | 4 items
+21:55:35 turn 2 | context 2,330 tokens | total in 3,557 (cached 0) out 7,226 | $0.40 | 0.8 min elapsed | 1 tool calls | 7 items
+21:55:36 turn 3 | context 9,769 tokens | total in 13,326 (cached 0) out 7,253 | $0.50 | 0.8 min elapsed | 1 tool calls | 10 items
+21:55:58 turn 4 | context 10,432 tokens | total in 23,758 (cached 0) out 10,728 | $0.77 | 1.2 min elapsed | 1 tool calls | 13 items
+21:56:19 turn 5 | context 14,294 tokens | total in 38,052 (cached 0) out 13,739 | $1.07 | 1.5 min elapsed | 1 tool calls | 16 items
+21:56:45 turn 6 | context 18,631 tokens | total in 56,683 (cached 0) out 17,367 | $1.44 | 2.0 min elapsed | 1 tool calls | 19 items
+21:57:14 turn 7 | context 23,606 tokens | total in 80,289 (cached 0) out 21,560 | $1.88 | 2.5 min elapsed | 1 tool calls | 22 items
+21:57:46 turn 8 | context 29,621 tokens | total in 109,910 (cached 0) out 26,056 | $2.40 | 3.0 min elapsed | 1 tool calls | 25 items
+21:58:13 turn 9 | context 35,926 tokens | total in 145,836 (cached 0) out 29,796 | $2.95 | 3.4 min elapsed | 1 tool calls | 28 items
+21:58:37 turn 10 | context 40,104 tokens | total in 185,940 (cached 0) out 32,848 | $3.50 | 3.8 min elapsed | 1 tool calls | 31 items
+21:58:37 finished: stopped_max_cost after 10 turns, $3.50

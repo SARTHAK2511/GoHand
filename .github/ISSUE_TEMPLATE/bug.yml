@@ -1,0 +1,15 @@
+name: Bug report
+description: GoHand behaves differently from Python Freehand, or crashes
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: "Expected (Python Freehand at the pinned commit) vs actual."}
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes: {label: How to reproduce, description: "Config (no keys), provider, minimal session. Attach log/stderr.log if relevant."}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: "Version / OS / arch"}

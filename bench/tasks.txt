@@ -1,0 +1,12 @@
+# The user's ORIGINAL 5 Terminal-Bench 4.0.0 tasks, picked 2026-12-12 for lowest local load:
+# 2 CPUs / 4 GB for both agent and verifier containers, single container (no compose), no GPU,
+# then shortest expert_time_estimate with small images. Biased toward shorter tasks on purpose;
+# this is a harness-equivalence check, not a leaderboard number.
+# bun-sourcemap-leak's image has no usable CA bundle, so it initially failed for both harnesses (TLS to api.portkey.ai).
+# Fix: bench/cabundle.py uploads certifi's cacert.pem into the container and run_tasks.sh passes SSL_CERT_FILE etc., identically
+# for both harnesses. freecad-platform-drawing was tried as an interim swap (jobs in bench/extra_jobs/, not reported); swap reverted.
+photonic-waveguide-routing
+music-harmony
+foodstuff-beta-activity
+bun-sourcemap-leak
+cargo-flight-dispatch

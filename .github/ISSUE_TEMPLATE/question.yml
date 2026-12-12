@@ -1,0 +1,8 @@
+name: Question
+description: Ask how to use GoHand
+labels: [question]
+body:
+  - type: textarea
+    id: q
+    attributes: {label: Question}
+    validations: {required: true}

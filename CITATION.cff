@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use GoHand, please cite it as below. GoHand is an unofficial port of Microsoft Freehand's runtime."
+title: "GoHand: a Go port of Microsoft Freehand's agent runtime"
+type: software
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+repository-code: "https://github.com/SARTHAK2511/GoHand"
+keywords: [go, agent-runtime, llm-agents, terminal-bench, evals]
+authors:
+  - family-names: Bhatore
+    given-names: Sarthak
+    website: "https://www.linkedin.com/in/sarthak-bhatore-004aaa1ba/"
+    alias: SARTHAK2511

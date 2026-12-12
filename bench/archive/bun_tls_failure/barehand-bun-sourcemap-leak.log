@@ -1,0 +1,24 @@
+barehand: container user root, root /freehand
+barehand: model=zai.glm-5 effort=high api=https://api.portkey.ai/v1
+barehand: exited 1
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:44 0:00:00
+adhoc • barehand • zai.glm-5
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 44s
+Results written to bench/jobs/barehand/2026-12-12__03-59-39/result.json
+Inspect results by running `harbor view bench/jobs/barehand`
+Share results by running `harbor upload 
+bench/jobs/barehand/2026-12-12__03-59-39`
+

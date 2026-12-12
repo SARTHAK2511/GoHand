@@ -1,0 +1,4 @@
+* text=auto eol=lf
+parity/golden/*.json linguist-generated=true
+parity/golden/** -diff
+bench/archive/** linguist-vendored=true

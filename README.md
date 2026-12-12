@@ -90,8 +90,10 @@ fails. The verifier needs the pinned upstream checkout next to this repo (`../fr
 
 ## Results
 
-Harbor 0.22.0, one trial per task, model GLM-5 (`zai.glm-5`) through a simple OpenAI-compatible chat connection (Freehand's `openai-chat` provider), identical
-settings for both harnesses. Per-task tables, costs and caveats are in [docs/results/REPORT.md](docs/results/REPORT.md).
+I didn't have the budget to run the full evals and cover the LLM cost, so I tested GoHand on a small set of tasks with
+GLM-5 and these are the results. I'll add more later. Setup: Harbor 0.22.0, one run per task, GLM-5 (`zai.glm-5`)
+through a simple OpenAI-compatible chat connection (Freehand's `openai-chat` provider), identical settings for both
+harnesses. Per-task tables, costs and caveats are in [docs/results/REPORT.md](docs/results/REPORT.md).
 
 | Section | Python Freehand | GoHand |
 |---|---|---|
@@ -100,11 +102,13 @@ settings for both harnesses. Per-task tables, costs and caveats are in [docs/res
 | 5 Terminal-Bench 2.0 tasks | 2/5 | 3/5 |
 
 The two harnesses are equal on the original TB4 tasks: the tasks are hard, and the failures are the model giving up or
-hitting its cost or time stop, not harness faults. On the TB 2.0 subset, 3/5 vs 2/5 is a single-trial difference
-within run-to-run model variance. It is not a claim that GoHand is better; the evidence of equivalence is
-`make parity`, not these outcomes. GoHand had zero harness-caused failures in 14 trials. Real GLM-5 spend for the
-counted runs was about $10.7 (Bedrock list price; roughly $7 more went to discarded runs). Five-task subsets have very
-wide error bars and lean toward short tasks.
+hitting its cost or time stop, not harness faults. On the TB 2.0 subset, 3/5 vs 2/5 is a single-run difference within
+run-to-run model variance, so I don't read it as GoHand being better. GoHand had zero harness-caused failures in 14
+trials. Real GLM-5 spend for the counted runs was about $10.7 (Bedrock list price; roughly $7 more went to discarded
+runs).
+
+These numbers come from a small sample. Read them as a sanity check that the port works end to end, not a leaderboard
+score; the evidence that GoHand matches Freehand is `make parity`.
 
 To reproduce: `make bench-oracle`, `make bench-smoke`, `make bench`, `make report`. See
 [docs/benchmarks.md](docs/benchmarks.md).

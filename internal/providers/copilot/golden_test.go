@@ -207,6 +207,10 @@ func TestIdleCloseKillsBridgeAndRestartsOnNextRequest(t *testing.T) {
 	if b.running() {
 		t.Fatal("idle timer did not close the bridge")
 	}
+	// the process is signalled first and reaped a moment later: wait for it to be gone
+	for syscall.Kill(pid, 0) == nil && time.Now().Before(deadline.Add(3*time.Second)) {
+		time.Sleep(20 * time.Millisecond)
+	}
 	if err := syscall.Kill(pid, 0); err == nil {
 		t.Fatal("bridge process still alive after idle close")
 	}

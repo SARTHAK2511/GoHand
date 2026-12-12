@@ -6,6 +6,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
 
@@ -219,6 +220,29 @@ func TestGolden(t *testing.T) {
 			got = nilOr(KeyEnv(golden.Obj(a[0]), p))
 		case "to_responses":
 			got = AnthropicToResponses(a[0].([]any))
+		case "to_anthropic":
+			got = ToAnthropic(a[0].([]any))
+		case "anthropic_id":
+			mp := map[string]string{}
+			ids := []any{}
+			for _, raw := range a[0].([]any) {
+				ids = append(ids, anthropicID(raw, mp))
+			}
+			m := jsonx.NewObject()
+			keys := make([]string, 0, len(mp))
+			for k := range mp {
+				keys = append(keys, k)
+			}
+			sort.Strings(keys)
+			for _, k := range keys {
+				m.Set(k, mp[k])
+			}
+			got = jsonx.Obj("ids", ids, "map", m)
+		case "convert":
+			r, ok := Convert(a[0].([]any), a[1].(string), a[2].(string))
+			if ok {
+				got = r
+			}
 		default:
 			t.Fatalf("unknown fn %q", c.Fn)
 		}

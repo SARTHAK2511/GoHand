@@ -491,49 +491,49 @@ go = "internal/compaction.Prompt"
 go = "internal/compaction.Overflow"
 
 ["copilot.py::CopilotError"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Error"
 
 ["copilot.py::CopilotError.__init__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.NewError"
 
 ["copilot.py::available"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Available"
 
 ["copilot.py::cached_status"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.CachedStatus"
 
 ["copilot.py::remember"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Remember"
 
 ["copilot.py::storage"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Storage"
 
 ["copilot.py::storage_notice"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.StorageNotice"
 
 ["copilot.py::ready"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Ready"
 
 ["copilot.py::Bridge"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Bridge"
 
 ["copilot.py::Bridge.__init__"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.NewBridge"
 
 ["copilot.py::Bridge.start"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Bridge.start"
 
 ["copilot.py::Bridge.request"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Bridge.Request"
 
 ["copilot.py::Bridge._idle_close"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Bridge.idleClose"
 
 ["copilot.py::Bridge.close"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Bridge.Close"
 
 ["copilot.py::invoke"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Invoke"
 
 ["progress.py::Reminder"]
 go = "internal/progress.Reminder"
@@ -858,18 +858,20 @@ pending = "no Go symbol found by name: map it to the Go counterpart or port it"
 go = "internal/providers/anthropic.relay"
 
 ["providers.py::Copilot"]
-go = "internal/providers/common.COPILOT"
+go = "internal/providers/copilot.Provider"
 wire = "loop"
 
 ["providers.py::Copilot.__init__"]
-go = "internal/providers/common.COPILOT"
+go = "internal/providers/copilot.Provider"
 wire = "loop"
 
 ["providers.py::Copilot.close"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Provider.Close"
+wire = "loop"
 
 ["providers.py::Copilot.send"]
-pending = "no Go symbol found by name: map it to the Go counterpart or port it"
+go = "internal/providers/copilot.Provider.Send"
+wire = "loop"
 
 ["providers.py::_anthropic_id"]
 pending = "no Go symbol found by name: map it to the Go counterpart or port it"

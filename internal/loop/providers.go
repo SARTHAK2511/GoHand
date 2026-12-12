@@ -67,7 +67,7 @@ func GetProvider(name any) (Provider, error) {
 	case ANTHROPIC:
 		return anthProvider{}, nil
 	case COPILOT:
-		return nil, &ValueError{"the copilot provider is not part of gohand"}
+		return &copilotProvider{}, nil
 	}
 	return nil, &ValueError{"unknown provider " + pyx.Repr(n) + "; choose one of openai-responses, openai-chat, anthropic, copilot"}
 }

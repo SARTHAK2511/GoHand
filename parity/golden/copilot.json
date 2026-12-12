@@ -1,0 +1,3210 @@
+{
+ "package": "copilot",
+ "upstream": "67a968330f376e5b3791e2778caf27cd908c5781",
+ "cases": [
+  {
+   "fn": "error",
+   "name": "error_0",
+   "args": [
+    "m",
+    null
+   ],
+   "want": [
+    "m",
+    400
+   ]
+  },
+  {
+   "fn": "error",
+   "name": "error_1",
+   "args": [
+    "m",
+    500
+   ],
+   "want": [
+    "m",
+    500
+   ]
+  },
+  {
+   "fn": "error",
+   "name": "error_2",
+   "args": [
+    "",
+    0
+   ],
+   "want": [
+    "",
+    0
+   ]
+  },
+  {
+   "fn": "error",
+   "name": "error_3",
+   "args": [
+    "\u00e9",
+    408
+   ],
+   "want": [
+    "\u00e9",
+    408
+   ]
+  },
+  {
+   "fn": "error",
+   "name": "error_4",
+   "args": [
+    "a\nb",
+    400
+   ],
+   "want": [
+    "a\nb",
+    400
+   ]
+  },
+  {
+   "fn": "paths",
+   "name": "paths",
+   "args": [],
+   "want": {
+    "storage_notice": "Freehand runs the official Copilot runtime with its system keychain turned off, so your GitHub sign-in is kept in a file under <HOME>/copilot-sdk instead of the keychain.",
+    "storage": "<HOME>/copilot-sdk"
+   }
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_0",
+   "args": [
+    null
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_none",
+   "args": [
+    {},
+    null
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    null
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    null
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    null
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    null
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_0_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    null
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_1",
+   "args": [
+    ""
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_none",
+   "args": [
+    {},
+    ""
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    ""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    ""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    ""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    ""
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_1_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    ""
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_2",
+   "args": [
+    "{"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_none",
+   "args": [
+    {},
+    "{"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_2_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_3",
+   "args": [
+    "[]"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_none",
+   "args": [
+    {},
+    "[]"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "[]"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "[]"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "[]"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "[]"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_3_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "[]"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_4",
+   "args": [
+    "null"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_none",
+   "args": [
+    {},
+    "null"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "null"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "null"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "null"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "null"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_4_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "null"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_5",
+   "args": [
+    "7"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_none",
+   "args": [
+    {},
+    "7"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "7"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "7"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "7"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "7"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_5_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "7"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_6",
+   "args": [
+    "\"s\""
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_none",
+   "args": [
+    {},
+    "\"s\""
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "\"s\""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "\"s\""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "\"s\""
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "\"s\""
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_6_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "\"s\""
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_7",
+   "args": [
+    "{}"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_none",
+   "args": [
+    {},
+    "{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_7_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_8",
+   "args": [
+    "{\"authenticated\": true}"
+   ],
+   "want": {
+    "authenticated": true
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_none",
+   "args": [
+    {},
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_8_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": true}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_9",
+   "args": [
+    "{\"authenticated\": false}"
+   ],
+   "want": {
+    "authenticated": false
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_none",
+   "args": [
+    {},
+    "{\"authenticated\": false}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": false}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": false}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": false}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": false}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_9_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": false}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_10",
+   "args": [
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": {
+    "authenticated": 1,
+    "login": "octo"
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_none",
+   "args": [
+    {},
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_10_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": 1, \"login\": \"octo\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_11",
+   "args": [
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": {
+    "authenticated": "yes",
+    "login": null
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_none",
+   "args": [
+    {},
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_11_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": \"yes\", \"login\": null}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_12",
+   "args": [
+    "{\"authenticated\": 0}"
+   ],
+   "want": {
+    "authenticated": 0
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_none",
+   "args": [
+    {},
+    "{\"authenticated\": 0}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": 0}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": 0}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": 0}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": 0}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_12_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": 0}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_13",
+   "args": [
+    "{\"authenticated\": []}"
+   ],
+   "want": {
+    "authenticated": []
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_none",
+   "args": [
+    {},
+    "{\"authenticated\": []}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"authenticated\": []}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": []}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"authenticated\": []}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"authenticated\": []}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_13_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"authenticated\": []}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_14",
+   "args": [
+    "{\"x\": 1,}"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_none",
+   "args": [
+    {},
+    "{\"x\": 1,}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"x\": 1,}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"x\": 1,}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"x\": 1,}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"x\": 1,}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_14_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"x\": 1,}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_15",
+   "args": [
+    "\ufeff{}"
+   ],
+   "want": {}
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_none",
+   "args": [
+    {},
+    "\ufeff{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "\ufeff{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "\ufeff{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "\ufeff{}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "\ufeff{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_15_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "\ufeff{}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_16",
+   "args": [
+    "{\"a\": NaN}"
+   ],
+   "want": {
+    "a": NaN
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_none",
+   "args": [
+    {},
+    "{\"a\": NaN}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"a\": NaN}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"a\": NaN}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"a\": NaN}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"a\": NaN}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_16_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"a\": NaN}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "cached_status",
+   "name": "cached_17",
+   "args": [
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": {
+    "login": "\u00e9"
+   }
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_none",
+   "args": [
+    {},
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": "t"
+    },
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_GITHUB_TOKEN",
+   "args": [
+    {
+     "GITHUB_TOKEN": "t"
+    },
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_COPILOT_GITHUB_TOKEN",
+   "args": [
+    {
+     "COPILOT_GITHUB_TOKEN": "t"
+    },
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": true
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_GH_TOKEN",
+   "args": [
+    {
+     "GH_TOKEN": ""
+    },
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "ready",
+   "name": "ready_17_OTHER",
+   "args": [
+    {
+     "OTHER": "x"
+    },
+    "{\"login\": \"\u00e9\"}"
+   ],
+   "want": false
+  },
+  {
+   "fn": "remember",
+   "name": "remember_0",
+   "args": [
+    {}
+   ],
+   "want": {
+    "file": "{\"authenticated\": false, \"login\": \"\"}",
+    "cached": {
+     "authenticated": false,
+     "login": ""
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_1",
+   "args": [
+    {
+     "authenticated": true
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": true, \"login\": \"\"}",
+    "cached": {
+     "authenticated": true,
+     "login": ""
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_2",
+   "args": [
+    {
+     "authenticated": false,
+     "login": "octo"
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": false, \"login\": \"octo\"}",
+    "cached": {
+     "authenticated": false,
+     "login": "octo"
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_3",
+   "args": [
+    {
+     "authenticated": 1,
+     "login": 5
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": true, \"login\": \"5\"}",
+    "cached": {
+     "authenticated": true,
+     "login": "5"
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_4",
+   "args": [
+    {
+     "authenticated": "x",
+     "login": null
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": true, \"login\": \"\"}",
+    "cached": {
+     "authenticated": true,
+     "login": ""
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_5",
+   "args": [
+    {
+     "authenticated": [],
+     "login": ""
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": false, \"login\": \"\"}",
+    "cached": {
+     "authenticated": false,
+     "login": ""
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_6",
+   "args": [
+    {
+     "login": "\u00e9\u4e2d",
+     "authenticated": true,
+     "extra": {
+      "k": 1
+     }
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": true, \"login\": \"\\u00e9\\u4e2d\"}",
+    "cached": {
+     "authenticated": true,
+     "login": "\u00e9\u4e2d"
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_7",
+   "args": [
+    {
+     "authenticated": 0.0,
+     "login": 0
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": false, \"login\": \"\"}",
+    "cached": {
+     "authenticated": false,
+     "login": ""
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "remember",
+   "name": "remember_8",
+   "args": [
+    {
+     "authenticated": null,
+     "login": "a b"
+    }
+   ],
+   "want": {
+    "file": "{\"authenticated\": false, \"login\": \"a b\"}",
+    "cached": {
+     "authenticated": false,
+     "login": "a b"
+    },
+    "leftover": [
+     "copilot-status.json"
+    ]
+   }
+  },
+  {
+   "fn": "bridge",
+   "name": "ok__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "hi"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "hi"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "ok__call_none_data",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "hi"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      null,
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "hi"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "ok__status_op",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "hi"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "status",
+      {},
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "hi"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "events__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        },
+        {
+         "event": "x"
+        },
+        {
+         "noise": 1
+        },
+        {
+         "event": "response.completed",
+         "data": null
+        }
+       ],
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "done"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "done"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      },
+      {
+       "event": "x"
+      },
+      {
+       "noise": 1
+      },
+      {
+       "event": "response.completed",
+       "data": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "events__status_op",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        },
+        {
+         "event": "x"
+        },
+        {
+         "noise": 1
+        },
+        {
+         "event": "response.completed",
+         "data": null
+        }
+       ],
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "done"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "status",
+      {},
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "done"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      },
+      {
+       "event": "x"
+      },
+      {
+       "noise": 1
+      },
+      {
+       "event": "response.completed",
+       "data": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_default_status__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "boom"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "boom",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_status__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "slow down",
+       "status": 429
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "slow down",
+     "status": 429,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_status_str__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "odd",
+       "status": "503"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "odd",
+     "status": 503,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_status_zero__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "zero",
+       "status": 0
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "zero",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_non_string__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": {
+        "a": [
+         1,
+         null
+        ]
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "{'a': [1, None]}",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_null__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": null
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "None",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "invalid_json__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "raw": "nope\n"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter sent an invalid response.",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "blank_line__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "raw": "\n"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter sent an invalid response.",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "non_object__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "raw": "[1]\n"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter sent an invalid response.",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "non_object_string__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "raw": "\"s\"\n"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter sent an invalid response.",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "exit_silently__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "exit": true
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter stopped. Check its installation. Install Copilot support with Python 3.11+: uv tool install --python 3.12 \"freehand-ai[copilot]\".",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "exit_after_event__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        }
+       ],
+       "exit": true
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "The Copilot adapter stopped. Check its installation. Install Copilot support with Python 3.11+: uv tool install --python 3.12 \"freehand-ai[copilot]\".",
+     "status": 400,
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "two_calls__seq2",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "one"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      },
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "two"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "n": 1
+      },
+      3
+     ],
+     [
+      "call",
+      {
+       "n": 2
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "one"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    },
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "two"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_then_ok__seq2",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "first",
+       "status": 500
+      },
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "second"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "n": 1
+      },
+      3
+     ],
+     [
+      "call",
+      {
+       "n": 2
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "first",
+     "status": 500,
+     "events": []
+    },
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "second"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "timeout__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "sleep": 2,
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "late"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "Copilot timed out; retry or check your connection.",
+     "status": 408,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "event_resets_timeout__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        }
+       ],
+       "sleep": 0.3,
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "ok"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "ok"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "event_resets_timeout__status_op",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        }
+       ],
+       "sleep": 0.3,
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "ok"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "status",
+      {},
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "ok"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "unicode__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "h\u00e9llo \u4e2d\u6587 \ud83d\ude00"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "h\u00e9llo \u4e2d\u6587 \ud83d\ude00"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "result_null__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": null
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": null,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "result_scalar__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": 7
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": 7,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "result_and_error__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "raw": "{\"result\": 1, \"error\": \"both\"}\n"
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "both",
+     "status": 400,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "error_wins_over_events__call",
+   "args": [
+    {
+     "calls": [
+      {
+       "events": [
+        {
+         "event": "response.output_text.delta",
+         "data": {
+          "delta": "a"
+         }
+        }
+       ],
+       "error": "late failure",
+       "status": 502
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "late failure",
+     "status": 502,
+     "events": [
+      {
+       "event": "response.output_text.delta",
+       "data": {
+        "delta": "a"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "script_exhausted__call",
+   "args": [
+    {
+     "calls": []
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "items": [
+        1,
+        2
+       ]
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "script exhausted",
+     "status": 500,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "script_exhausted__seq2",
+   "args": [
+    {
+     "calls": []
+    },
+    [
+     [
+      "call",
+      {
+       "n": 1
+      },
+      3
+     ],
+     [
+      "call",
+      {
+       "n": 2
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "error": "script exhausted",
+     "status": 500,
+     "events": []
+    },
+    {
+     "error": "script exhausted",
+     "status": 500,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "echo__echo_args",
+   "args": [
+    {
+     "calls": [
+      {
+       "echo": true,
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "e"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "model": "m",
+       "prompt": "p",
+       "items": [
+        {
+         "role": "user",
+         "content": "hi"
+        }
+       ],
+       "tools": [
+        {
+         "name": "bash"
+        }
+       ],
+       "effort": null
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "e {\"operation\": \"call\", \"keys\": [\"operation\", \"model\", \"prompt\", \"items\", \"tools\", \"effort\"], \"model\": \"m\", \"effort\": null, \"items\": 1, \"tools\": [\"bash\"], \"env\": [], \"last\": {\"role\": \"user\", \"content\": \"hi\"}}"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "echo__operation_override",
+   "args": [
+    {
+     "calls": [
+      {
+       "echo": true,
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "e"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "operation": "login",
+       "a": "\u00e9"
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "e {\"operation\": \"login\", \"keys\": [\"operation\", \"a\"], \"model\": null, \"effort\": null, \"items\": 0, \"tools\": [], \"env\": [], \"last\": null}"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "bridge",
+   "name": "two_calls__seq3",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "one"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      },
+      {
+       "result": {
+        "output": {
+         "role": "assistant",
+         "content": "two"
+        },
+        "model": "m",
+        "status": "completed"
+       }
+      }
+     ]
+    },
+    [
+     [
+      "call",
+      {
+       "n": 1
+      },
+      3
+     ],
+     [
+      "call",
+      {
+       "n": 2
+      },
+      3
+     ],
+     [
+      "status",
+      {
+       "n": 3
+      },
+      3
+     ]
+    ]
+   ],
+   "want": [
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "one"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    },
+    {
+     "result": {
+      "output": {
+       "role": "assistant",
+       "content": "two"
+      },
+      "model": "m",
+      "status": "completed"
+     },
+     "events": []
+    },
+    {
+     "error": "script exhausted",
+     "status": 500,
+     "events": []
+    }
+   ]
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_login_ok",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "authenticated": true,
+        "login": "octo"
+       }
+      }
+     ]
+    },
+    "login"
+   ],
+   "want": {
+    "result": {
+     "authenticated": true,
+     "login": "octo"
+    },
+    "status_file": "{\"authenticated\": true, \"login\": \"octo\"}"
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_login_fail",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "nope",
+       "status": 401
+      }
+     ]
+    },
+    "login"
+   ],
+   "want": {
+    "error": "nope",
+    "status": 401,
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_status_ok",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "authenticated": false,
+        "login": ""
+       }
+      }
+     ]
+    },
+    "status"
+   ],
+   "want": {
+    "result": {
+     "authenticated": false,
+     "login": ""
+    },
+    "status_file": "{\"authenticated\": false, \"login\": \"\"}"
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_status_fail",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "nope",
+       "status": 401
+      }
+     ]
+    },
+    "status"
+   ],
+   "want": {
+    "error": "nope",
+    "status": 401,
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_logout_ok",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "authenticated": false
+       }
+      }
+     ]
+    },
+    "logout"
+   ],
+   "want": {
+    "result": {
+     "authenticated": false
+    },
+    "status_file": "{\"authenticated\": false, \"login\": \"\"}"
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_logout_fail",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "nope",
+       "status": 401
+      }
+     ]
+    },
+    "logout"
+   ],
+   "want": {
+    "error": "nope",
+    "status": 401,
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_call_ok",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "authenticated": true
+       }
+      }
+     ]
+    },
+    "call"
+   ],
+   "want": {
+    "result": {
+     "authenticated": true
+    },
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_call_fail",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "nope",
+       "status": 401
+      }
+     ]
+    },
+    "call"
+   ],
+   "want": {
+    "error": "nope",
+    "status": 401,
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_other_ok",
+   "args": [
+    {
+     "calls": [
+      {
+       "result": {
+        "x": 1
+       }
+      }
+     ]
+    },
+    "other"
+   ],
+   "want": {
+    "result": {
+     "x": 1
+    },
+    "status_file": null
+   }
+  },
+  {
+   "fn": "invoke",
+   "name": "invoke_other_fail",
+   "args": [
+    {
+     "calls": [
+      {
+       "error": "nope",
+       "status": 401
+      }
+     ]
+    },
+    "other"
+   ],
+   "want": {
+    "error": "nope",
+    "status": 401,
+    "status_file": null
+   }
+  }
+ ]
+}
